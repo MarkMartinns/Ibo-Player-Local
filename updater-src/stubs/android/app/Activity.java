@@ -2,6 +2,7 @@ package android.app;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.AssetManager;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
@@ -12,6 +13,7 @@ public class Activity extends Context {
     public java.io.File getExternalFilesDir(String type) { return null; }
     public java.io.File getCacheDir() { return null; }
     public AssetManager getAssets() { return null; }
+    public Resources getResources() { return null; }
     public void startActivity(Intent intent) {}
     public boolean isFinishing() { return false; }
     public boolean isDestroyed() { return false; }

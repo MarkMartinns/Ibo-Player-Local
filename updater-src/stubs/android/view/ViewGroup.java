@@ -1,0 +1,23 @@
+package android.view;
+public abstract class ViewGroup extends View {
+    public static class LayoutParams {
+        public static final int MATCH_PARENT = -1;
+        public static final int WRAP_CONTENT = -2;
+        public int width;
+        public int height;
+        public LayoutParams(int w, int h) {}
+    }
+    public static class MarginLayoutParams extends LayoutParams {
+        public int leftMargin;
+        public int topMargin;
+        public int rightMargin;
+        public int bottomMargin;
+        public MarginLayoutParams(int w, int h) { super(w, h); }
+        public int getMarginStart() { return 0; }
+        public int getMarginEnd() { return 0; }
+        public void setMarginStart(int start) {}
+        public void setMarginEnd(int end) {}
+    }
+    public int getChildCount() { return 0; }
+    public View getChildAt(int index) { return null; }
+}

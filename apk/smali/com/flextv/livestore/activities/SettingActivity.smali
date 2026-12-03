@@ -3129,57 +3129,17 @@
     .line 8
     iget-object p1, p0, Lcom/flextv/livestore/activities/SettingActivity;->txt_mac_address:Landroid/widget/TextView;
 
-    new-instance v0, Ljava/lang/StringBuilder;
+    if-eqz p1, :cond_hide_mac_done
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v1, p0, Lcom/flextv/livestore/activities/SettingActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/WordModels;->getMac_address()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v1, ": "
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v2, p0, Lcom/flextv/livestore/activities/SettingActivity;->preferenceHelper:Lcom/flextv/livestore/helper/PreferenceHelper;
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceMacAddress()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v2, "\n"
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v2, p0, Lcom/flextv/livestore/activities/SettingActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/WordModels;->getDevice_key()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v1, p0, Lcom/flextv/livestore/activities/SettingActivity;->preferenceHelper:Lcom/flextv/livestore/helper/PreferenceHelper;
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceDeviceKey()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
+    const-string v0, ""
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/16 v0, 0x8
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_hide_mac_done
 
     .line 9
     iget-object p1, p0, Lcom/flextv/livestore/activities/SettingActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;

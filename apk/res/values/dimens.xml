@@ -950,12 +950,12 @@
     <dimen name="hint_alpha_material_light">0.38</dimen>
     <dimen name="hint_pressed_alpha_material_dark">0.7</dimen>
     <dimen name="hint_pressed_alpha_material_light">0.54</dimen>
-    <dimen name="home_text_size">@dimen/_11sdp</dimen>
-    <dimen name="item_number_size">@dimen/_7sdp</dimen>
+    <dimen name="home_text_size">@dimen/_12sdp</dimen>
+    <dimen name="item_number_size">@dimen/_9sdp</dimen>
     <dimen name="item_season_height">@dimen/_100sdp</dimen>
     <dimen name="item_season_image_height">@dimen/_80sdp</dimen>
     <dimen name="item_season_width">@dimen/_60sdp</dimen>
-    <dimen name="item_text_size">@dimen/_8sdp</dimen>
+    <dimen name="item_text_size">@dimen/_10sdp</dimen>
     <dimen name="item_touch_helper_max_drag_scroll_per_frame">20.0dp</dimen>
     <dimen name="item_touch_helper_swipe_escape_max_velocity">800.0dp</dimen>
     <dimen name="item_touch_helper_swipe_escape_velocity">120.0dp</dimen>
@@ -1753,12 +1753,12 @@
     <dimen name="tooltip_vertical_padding">6.5dp</dimen>
     <dimen name="tooltip_y_offset_non_touch">0.0dp</dimen>
     <dimen name="tooltip_y_offset_touch">16.0dp</dimen>
-    <dimen name="txt_button_font">@dimen/_7sdp</dimen>
-    <dimen name="txt_header_font">@dimen/_13sdp</dimen>
-    <dimen name="txt_large_font">@dimen/_15sdp</dimen>
-    <dimen name="txt_live_epg_font">@dimen/_7sdp</dimen>
-    <dimen name="txt_live_home_font">@dimen/_9sdp</dimen>
-    <dimen name="txt_live_item_font">@dimen/_7sdp</dimen>
-    <dimen name="txt_middle_font">@dimen/_11sdp</dimen>
-    <dimen name="txt_small_font">@dimen/_9sdp</dimen>
+    <dimen name="txt_button_font">@dimen/_9sdp</dimen>
+    <dimen name="txt_header_font">@dimen/_14sdp</dimen>
+    <dimen name="txt_large_font">@dimen/_16sdp</dimen>
+    <dimen name="txt_live_epg_font">@dimen/_9sdp</dimen>
+    <dimen name="txt_live_home_font">@dimen/_11sdp</dimen>
+    <dimen name="txt_live_item_font">@dimen/_9sdp</dimen>
+    <dimen name="txt_middle_font">@dimen/_12sdp</dimen>
+    <dimen name="txt_small_font">@dimen/_11sdp</dimen>
 </resources>

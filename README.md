@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Vers%C3%A3o-v4.4%20Oficial-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Versão v4.4 Oficial" />
+    <img src="https://img.shields.io/badge/Vers%C3%A3o-v4.5%20Oficial-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Versão v4.5 Oficial" />
     <img src="https://img.shields.io/badge/Android-5.0%2B-10B981?style=for-the-badge&logo=android&logoColor=white" alt="Android 5.0+" />
     <img src="https://img.shields.io/badge/Listas-M3U%20%E2%80%A2%20Xtream%20Codes-DC1424?style=for-the-badge&logo=vlcmediaplayer&logoColor=white" alt="M3U e Xtream Codes" />
     <img src="https://img.shields.io/badge/Temas-26%20Offline-8B5CF6?style=for-the-badge&logo=materialdesign&logoColor=white" alt="26 Temas Offline" />
@@ -24,7 +24,7 @@
   <br />
 
   <p>
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.4/IBO-Player-Pro-v4.4.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Baixar%20APK-v4.4%20Oficial%20(Celular%20%26%20TV)-DC1424?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v4.4 Oficial" height="42" /></a>
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.5/IBO-Player-Pro-v4.5.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Baixar%20APK-v4.5%20Oficial%20(Celular%20%26%20TV)-DC1424?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v4.5 Oficial" height="42" /></a>
     &nbsp;
     <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20%C3%9Altima%20Release-GitHub%20Releases-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Última Release" height="42" /></a>
     &nbsp;
@@ -196,6 +196,7 @@ O **IBO Player Pro — Edição Local (`Ibo-Player-Local`)** é a nossa edição
 
 | Versão | Status | `code` | Principais Entregas |
 | :--- | :---: | :---: | :--- |
+| **`v4.5`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `45` | **Interface limpa sem MAC/Chave + Telas Iniciais maiores no Celular + Fontes ampliadas**: removidos todos os textos de **Endereço MAC** e **Chave do dispositivo** em Ajustes, Conta, Login e Descrições; ampliação automática proporcional de todos os **26 temas iniciais no modo Celular** (cartões, botões de topo e logo sem alterar Android TV); aumento suave e equilibrado nas fontes de categorias, canais, EPG, botões e menus em todos os tamanhos de tela |
 | **`v4.4`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `44` | **Correção completa da Tela de Login / Adicionar Playlist (Xtream Codes & Link M3U)**: restauradas as abas **Xtream Codes** e **Link M3U**, liberado o campo de **URL do Servidor / Link M3U** e o **Nome da Lista** (antes ocultos/bloqueados pelo mod antigo), adicionados botões diretos **`+ Xtream Codes`** e **`+ Link M3U`** na tela inicial, conexão automática ao servidor após salvar, normalização de parâmetros M3U (`username`/`password`) e tradução completa em Português |
 | **`v4.3`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `43` | **Identidade Oficial `IBO Player Pro` + Seletor de 26 Temas nas Configurações**: ícone oficial multi-densidade, banner Android TV 16:9 HD (`1280×720`), logo interno transparente, padronização do nome oficial **IBO Player Pro** nos **13 idiomas** e layouts, opção oficial **Mudar tema** no topo das Configurações com lista rolável corrigida para celular/TV e endpoint OTA atualizado para `MarkMartinns/Ibo-Player-Local` |
 | **`v4.2`** | ![Inicial](https://img.shields.io/badge/INICIAL-0EA5E9?style=flat-square) | `42` | **Edição 100% Independente**: remoção total do painel PHP, gerenciador local de playlists **M3U + Xtream Codes**, 13 idiomas offline, 26 temas offline e motor de Auto-Update integrado ao GitHub Releases + CI/CD com assinatura persistente |
@@ -207,7 +208,8 @@ O **IBO Player Pro — Edição Local (`Ibo-Player-Local`)** é a nossa edição
 
 | Versão | APK Universal — Celular, Tablet, TV Box & Android TV | Release |
 | :--- | :---: | :---: |
-| **`v4.4`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Login Xtream Codes + Link M3U completo + Conexão automática)* | [![Baixar APK v4.4](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.4-DC1424?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.4/IBO-Player-Pro-v4.4.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.4) |
+| **`v4.5`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Sem MAC/Chave + Temas maiores no Celular + Fontes ampliadas)* | [![Baixar APK v4.5](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.5-DC1424?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.5/IBO-Player-Pro-v4.5.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.5) |
+| **`v4.4`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Login Xtream Codes + Link M3U completo + Conexão automática)* | [![Baixar APK v4.4](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.4-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.4/IBO-Player-Pro-v4.4.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.4) |
 | **`v4.3`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Visual Oficial IBO Player Pro + 26 Temas nas Configurações)* | [![Baixar APK v4.3](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.3-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.3/IBO-Player-Pro-v4.3.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.3) |
 | **`v4.2`** ![Inicial](https://img.shields.io/badge/INICIAL-0EA5E9?style=flat-square) *(Versão Inicial Independente)* | [![Baixar APK v4.2](https://img.shields.io/badge/Baixar%20APK-v4.2%20Inicial-0EA5E9?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.2/IBO-26-Temas-v4.2.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.2) |
 

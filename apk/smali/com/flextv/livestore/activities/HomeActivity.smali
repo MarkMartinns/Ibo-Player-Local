@@ -1773,6 +1773,8 @@
 
     invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
 
+    invoke-static {p0}, Lcom/iboupdate/StandaloneHelper;->enhanceHomeForMobile(Landroid/app/Activity;)V
+
     const/4 v0, 0x0
 
     invoke-static {p0, v0}, Lcom/iboupdate/GithubUpdater;->checkForUpdate(Landroidx/fragment/app/FragmentActivity;Z)V

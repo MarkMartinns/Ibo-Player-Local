@@ -553,15 +553,63 @@
 
     .line 19
     :goto_1
+    const/16 v0, 0x8
+
+    iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->str_mac:Landroid/widget/TextView;
+
+    if-eqz p2, :cond_h_mac1
+
+    invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_h_mac1
     iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->txt_mac:Landroid/widget/TextView;
 
-    iget-object p3, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->sharedPreferenceHelper:Lcom/flextv/livestore/helper/PreferenceHelper;
+    if-eqz p2, :cond_h_mac2
 
-    invoke-virtual {p3}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceMacAddress()Ljava/lang/String;
+    invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
 
-    move-result-object p3
+    :cond_h_mac2
+    iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->str_device_key:Landroid/widget/TextView;
 
-    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    if-eqz p2, :cond_h_dk1
+
+    invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_h_dk1
+    iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->txt_device_key:Landroid/widget/TextView;
+
+    if-eqz p2, :cond_h_dk2
+
+    invoke-virtual {p2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_h_dk2
+    iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->txt_username:Landroid/widget/TextView;
+
+    if-eqz p2, :cond_h_usr
+
+    invoke-virtual {p2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_h_usr
+
+    invoke-interface {p2}, Ljava/lang/CharSequence;->length()I
+
+    move-result p2
+
+    if-lez p2, :cond_h_usr
+
+    const/4 p3, 0x0
+
+    iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->str_username:Landroid/widget/TextView;
+
+    invoke-virtual {p2, p3}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->txt_username:Landroid/widget/TextView;
+
+    invoke-virtual {p2, p3}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_h_usr
 
     .line 20
     iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AccountDlgFragment;->appInfoModel:Lcom/flextv/livestore/models/AppInfoModel;

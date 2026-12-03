@@ -1,8 +1,16 @@
 package com.iboupdate;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
@@ -28,6 +36,18 @@ import org.json.JSONObject;
 public class StandaloneHelper {
     private static List<LanguageModel> sCachedLanguages = null;
 
+    // Resource IDs verificados em res/values/public.xml
+    private static final int ID_LY_HOME    = 0x7f0b0243;
+    private static final int ID_LY_LIVE    = 0x7f0b0245;
+    private static final int ID_LY_MOVIE   = 0x7f0b0249;
+    private static final int ID_LY_SERIES  = 0x7f0b0250;
+    private static final int ID_LY_ACCOUNT = 0x7f0b022f;
+    private static final int ID_LY_CHANGE  = 0x7f0b0239;
+    private static final int ID_LY_SETTING = 0x7f0b0251;
+    private static final int ID_LY_RELOAD  = 0x7f0b024c;
+    private static final int ID_LY_EXIT    = 0x7f0b0240;
+    private static final int ID_MENU       = 0x7f0b0439;
+
     public static AppInfoModel ensureAppInfo(Context context) {
         PreferenceHelper pref = new PreferenceHelper(context);
         AppInfoModel model = pref.getSharedPreferenceAppInfo();
@@ -40,13 +60,13 @@ public class StandaloneHelper {
                     + "\"is_google_pay\":true,"
                     + "\"is_trial\":0,"
                     + "\"expire_date\":\"2099-12-31\","
-                    + "\"mac_address\":\"PLAYER-LOCAL\","
-                    + "\"device_key\":\"INDEPENDENTE\","
+                    + "\"mac_address\":\"\","
+                    + "\"device_key\":\"\","
                     + "\"pin\":\"0000\","
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"4.4\","
+                    + "\"app_version\":\"4.5\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","
@@ -89,14 +109,6 @@ public class StandaloneHelper {
         if (langCode == null || langCode.trim().length() == 0) {
             pref.setSharedPreferenceLanguageCode("pt");
         }
-        String mac = pref.getSharedPreferenceMacAddress();
-        if (mac == null || mac.trim().length() == 0) {
-            pref.setSharedPreferenceMacAddress("PLAYER-LOCAL");
-        }
-        String key = pref.getSharedPreferenceDeviceKey();
-        if (key == null || key.trim().length() == 0) {
-            pref.setSharedPreferenceDeviceKey("INDEPENDENTE");
-        }
 
         if (changed) {
             pref.setSharedPreferenceAppInfo(model);
@@ -107,6 +119,241 @@ public class StandaloneHelper {
             }
         }
         return model;
+    }
+
+    public static void enhanceHomeForMobile(final Activity activity) {
+        if (activity == null || activity.isFinishing()) {
+            return;
+        }
+        try {
+            if (GetSharedInfo.isTVDevice(activity)) {
+                return;
+            }
+            final View content = activity.findViewById(0x01020002); // android.R.id.content
+            if (!(content instanceof ViewGroup)) {
+                return;
+            }
+            content.post(new Runnable() {
+                @Override
+                public void run() {
+                    applyHomeMobileScale(activity, (ViewGroup) content, 0);
+                }
+            });
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static void applyHomeMobileScale(final Activity activity, final ViewGroup content, final int attempt) {
+        try {
+            if (activity.isFinishing() || content.getChildCount() == 0) {
+                return;
+            }
+            View first = content.getChildAt(0);
+            if (!(first instanceof ViewGroup)) {
+                return;
+            }
+            ViewGroup root = (ViewGroup) first;
+            int screenW = root.getWidth();
+            int screenH = root.getHeight();
+            if (screenW <= 0 || screenH <= 0) {
+                if (attempt < 4) {
+                    new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            applyHomeMobileScale(activity, content, attempt + 1);
+                        }
+                    }, 50L);
+                }
+                return;
+            }
+
+            DisplayMetrics dm = activity.getResources().getDisplayMetrics();
+            float density = (dm != null && dm.density > 0f) ? dm.density : 2.0f;
+            int smallBtnLimitPx = Math.round(52f * density);
+            int topReservedPx = 0;
+
+            // 1) Amplia logo e botões utilitários pequenos no topo (modo Celular)
+            for (int i = 0; i < root.getChildCount(); i++) {
+                View child = root.getChildAt(i);
+                if (child == null || child.getVisibility() != View.VISIBLE) {
+                    continue;
+                }
+                int id = child.getId();
+                if (id == ID_LY_HOME) {
+                    continue;
+                }
+                int cw = child.getWidth();
+                int ch = child.getHeight();
+                // Ignora fundos em tela cheia
+                if (cw >= screenW * 0.85f && ch >= screenH * 0.85f) {
+                    continue;
+                }
+
+                String clsName = child.getClass().getName();
+                if (clsName.endsWith("mATVView") && cw > 0 && ch > 0 && ch < screenH * 0.24f) {
+                    float logoScale = Math.min(1.32f, (screenH * 0.22f) / (float) ch);
+                    if (logoScale > 1.05f) {
+                        scaleSingleViewBounds(child, logoScale, logoScale);
+                        int newBottom = child.getTop() + Math.round(ch * logoScale);
+                        if (child.getTop() < screenH * 0.35f && newBottom > topReservedPx) {
+                            topReservedPx = newBottom;
+                        }
+                    }
+                } else if (isUtilityOrCardButton(id) && cw > 0 && ch > 0
+                        && cw <= smallBtnLimitPx && ch <= smallBtnLimitPx) {
+                    float btnScale = 1.45f;
+                    scaleViewTree(child, btnScale, btnScale, true);
+                    ViewGroup.LayoutParams lp = child.getLayoutParams();
+                    if (lp instanceof ViewGroup.MarginLayoutParams) {
+                        ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
+                        int minTop = Math.round(8f * density);
+                        if (child.getTop() < minTop && mlp.topMargin < minTop) {
+                            mlp.topMargin = minTop;
+                            child.setLayoutParams(mlp);
+                        }
+                    }
+                    int estBottom = Math.max(child.getTop(), Math.round(8f * density)) + Math.round(ch * btnScale);
+                    if (child.getTop() < screenH * 0.35f && estBottom > topReservedPx) {
+                        topReservedPx = estBottom;
+                    }
+                }
+            }
+
+            if (topReservedPx > Math.round(screenH * 0.26f)) {
+                topReservedPx = Math.round(screenH * 0.26f);
+            }
+
+            // 2) Amplia o container principal ly_home com auto-fit proporcional para caber na tela do celular
+            View lyHome = root.findViewById(ID_LY_HOME);
+            if (lyHome instanceof ViewGroup && lyHome.getVisibility() == View.VISIBLE
+                    && lyHome.getWidth() > 0 && lyHome.getHeight() > 0) {
+                int homeW = lyHome.getWidth();
+                int homeH = lyHome.getHeight();
+                ViewGroup.LayoutParams hlp = lyHome.getLayoutParams();
+                boolean isFullWidth = (hlp != null && hlp.width == ViewGroup.LayoutParams.MATCH_PARENT)
+                        || homeW >= screenW * 0.85f;
+
+                int safeTop = (topReservedPx > 0) ? (topReservedPx + Math.round(8f * density)) : Math.round(14f * density);
+                int safeBottom = Math.round(12f * density);
+                float availW = screenW * 0.93f;
+                float availH = (screenH - safeTop - safeBottom) * 0.95f;
+
+                if (!isFullWidth) {
+                    float scaleW = availW / (float) homeW;
+                    float scaleH = availH / (float) homeH;
+                    float scale = Math.min(scaleW, scaleH);
+                    if (scale > 1.75f) scale = 1.75f;
+
+                    if (scale > 1.05f) {
+                        if (hlp instanceof ViewGroup.MarginLayoutParams) {
+                            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) hlp;
+                            int maxBot = Math.round(12f * density);
+                            if (mlp.bottomMargin > maxBot) {
+                                mlp.bottomMargin = maxBot;
+                            }
+                            int maxTop = Math.round(12f * density);
+                            if (mlp.topMargin > maxTop) {
+                                mlp.topMargin = maxTop;
+                            }
+                            lyHome.setLayoutParams(mlp);
+                        }
+                        scaleViewTree(lyHome, scale, scale, false);
+                    }
+                } else {
+                    float scaleH = availH / (float) homeH;
+                    if (scaleH > 1.45f) scaleH = 1.45f;
+                    if (scaleH > 1.06f) {
+                        scaleViewTree(lyHome, 1.0f, scaleH, false);
+                    }
+                }
+            } else {
+                // Temas onde ly_home está oculto e os cartões ficam diretamente no root (ex: Temas 5, 18, 23)
+                for (int i = 0; i < root.getChildCount(); i++) {
+                    View child = root.getChildAt(i);
+                    if (child == null || child.getVisibility() != View.VISIBLE) continue;
+                    int id = child.getId();
+                    if (id == ID_LY_LIVE || id == ID_LY_MOVIE || id == ID_LY_SERIES
+                            || id == ID_LY_ACCOUNT || id == ID_LY_CHANGE || id == ID_LY_EXIT) {
+                        if (child.getWidth() > smallBtnLimitPx || child.getHeight() > smallBtnLimitPx) {
+                            scaleViewTree(child, 1.35f, 1.35f, true);
+                        }
+                    } else if (id == ID_MENU) {
+                        scaleViewTree(child, 1.0f, 1.25f, false);
+                    }
+                }
+            }
+
+            root.requestLayout();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static boolean isUtilityOrCardButton(int id) {
+        return id == ID_LY_ACCOUNT || id == ID_LY_CHANGE || id == ID_LY_SETTING
+                || id == ID_LY_RELOAD || id == ID_LY_EXIT
+                || id == ID_LY_LIVE || id == ID_LY_MOVIE || id == ID_LY_SERIES;
+    }
+
+    private static void scaleSingleViewBounds(View v, float sx, float sy) {
+        ViewGroup.LayoutParams lp = v.getLayoutParams();
+        if (lp == null) return;
+        if (lp.width > 0) lp.width = Math.round(lp.width * sx);
+        if (lp.height > 0) lp.height = Math.round(lp.height * sy);
+        v.setLayoutParams(lp);
+    }
+
+    private static void scaleViewTree(View v, float sx, float sy, boolean includeSelf) {
+        if (v == null || v.getVisibility() == View.GONE) {
+            return;
+        }
+        if (includeSelf) {
+            ViewGroup.LayoutParams lp = v.getLayoutParams();
+            if (lp != null) {
+                if (lp.width > 0) {
+                    // Em modo height-only (sx==1), ícones quadrados escalam juntos para manter proporção
+                    float wFactor = (sx == 1.0f && lp.width == lp.height && lp.width < 220) ? sy : sx;
+                    lp.width = Math.round(lp.width * wFactor);
+                }
+                if (lp.height > 0) {
+                    lp.height = Math.round(lp.height * sy);
+                }
+                if (lp instanceof ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) lp;
+                    int origStart = (Build.VERSION.SDK_INT >= 17) ? mlp.getMarginStart() : 0;
+                    int origEnd = (Build.VERSION.SDK_INT >= 17) ? mlp.getMarginEnd() : 0;
+                    if (mlp.leftMargin != 0) mlp.leftMargin = Math.round(mlp.leftMargin * sx);
+                    if (mlp.rightMargin != 0) mlp.rightMargin = Math.round(mlp.rightMargin * sx);
+                    if (mlp.topMargin != 0) mlp.topMargin = Math.round(mlp.topMargin * sy);
+                    if (mlp.bottomMargin != 0) mlp.bottomMargin = Math.round(mlp.bottomMargin * sy);
+                    if (Build.VERSION.SDK_INT >= 17) {
+                        if (origStart != 0) mlp.setMarginStart(Math.round(origStart * sx));
+                        if (origEnd != 0) mlp.setMarginEnd(Math.round(origEnd * sx));
+                    }
+                }
+                v.setLayoutParams(lp);
+            }
+            int pl = v.getPaddingLeft();
+            int pt = v.getPaddingTop();
+            int pr = v.getPaddingRight();
+            int pb = v.getPaddingBottom();
+            if (pl != 0 || pt != 0 || pr != 0 || pb != 0) {
+                v.setPadding(Math.round(pl * sx), Math.round(pt * sy), Math.round(pr * sx), Math.round(pb * sy));
+            }
+            if (v instanceof TextView) {
+                TextView tv = (TextView) v;
+                float ts = tv.getTextSize();
+                if (ts > 0f) {
+                    float fontScale = Math.min(Math.max(sx, sy), 1.18f);
+                    tv.setTextSize(TypedValue.COMPLEX_UNIT_PX, ts * fontScale);
+                }
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) v;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                scaleViewTree(vg.getChildAt(i), sx, sy, true);
+            }
+        }
     }
 
     public static List<LanguageModel> loadBundledLanguages(Context context) {
@@ -157,12 +404,9 @@ public class StandaloneHelper {
         if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
             url = "http://" + url;
         }
-        // Remove barras duplicadas antes de get.php (caso o usuário digite http://host:8080/)
         while (url.contains("//get.php?")) {
             url = url.replace("//get.php?", "/get.php?");
         }
-        // Garante que username= e password= fiquem nas posições 0 e 1 da query
-        // (BaseActivity.goToLogin lê query.split("&")[0] como user e [1] como password)
         int qIdx = url.indexOf('?');
         if (qIdx > 0 && url.contains("username=") && url.contains("password=")) {
             String base = url.substring(0, qIdx);
