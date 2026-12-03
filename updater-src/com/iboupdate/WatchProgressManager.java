@@ -26,6 +26,7 @@ import com.flextv.livestore.models.ResumeModel;
 import com.flextv.livestore.models.ResumeSeriesModel;
 import com.flextv.livestore.models.SeriesModel;
 import com.google.android.exoplayer2.ExoPlayer;
+import com.google.android.exoplayer2.Player;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -68,7 +69,7 @@ public class WatchProgressManager {
                 sMovies = (m != null && m.length() > 1) ? new JSONObject(m) : new JSONObject();
                 sEpisodes = (e != null && e.length() > 1) ? new JSONObject(e) : new JSONObject();
                 sSeries = (s != null && s.length() > 1) ? new JSONObject(s) : new JSONObject();
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
                 sMovies = new JSONObject();
                 sEpisodes = new JSONObject();
                 sSeries = new JSONObject();
@@ -89,7 +90,7 @@ public class WatchProgressManager {
                     .putString(KEY_EPISODES, sEpisodes.toString())
                     .putString(KEY_SERIES, sSeries.toString())
                     .apply();
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -150,7 +151,7 @@ public class WatchProgressManager {
             if ("en".equalsIgnoreCase(lang)) return "Continue Watching";
             if ("es".equalsIgnoreCase(lang)) return "Seguir viendo";
             if ("fr".equalsIgnoreCase(lang)) return "Continuer \u00e0 regarder";
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return "Continuar assistindo";
     }
@@ -160,7 +161,7 @@ public class WatchProgressManager {
             String lang = new PreferenceHelper(ctx).getSharedPreferenceLanguageCode();
             if ("en".equalsIgnoreCase(lang)) return "Continue watching";
             if ("es".equalsIgnoreCase(lang)) return "Continuar reproducci\u00f3n";
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return "Continuar reprodu\u00e7\u00e3o";
     }
@@ -171,7 +172,7 @@ public class WatchProgressManager {
             String lang = new PreferenceHelper(ctx).getSharedPreferenceLanguageCode();
             if ("en".equalsIgnoreCase(lang)) return "Resume playback from where you stopped (" + timeStr + ")?";
             if ("es".equalsIgnoreCase(lang)) return "\u00bfContinuar desde donde lo dejaste (" + timeStr + ")?";
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return "Deseja continuar de onde parou (" + timeStr + ")?";
     }
@@ -181,7 +182,7 @@ public class WatchProgressManager {
             String lang = new PreferenceHelper(ctx).getSharedPreferenceLanguageCode();
             if ("en".equalsIgnoreCase(lang)) return "Continue";
             if ("es".equalsIgnoreCase(lang)) return "Continuar";
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return "Continuar";
     }
@@ -191,7 +192,7 @@ public class WatchProgressManager {
             String lang = new PreferenceHelper(ctx).getSharedPreferenceLanguageCode();
             if ("en".equalsIgnoreCase(lang)) return "Start over";
             if ("es".equalsIgnoreCase(lang)) return "Desde el inicio";
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return "Do in\u00edcio";
     }
@@ -225,7 +226,7 @@ public class WatchProgressManager {
             }
             // Sincroniza itens salvos com o Realm para nunca ficarem vazios após recarga
             syncRealmProgress(ctx, isMovie);
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -293,7 +294,7 @@ public class WatchProgressManager {
                     }
                 }
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -312,12 +313,13 @@ public class WatchProgressManager {
         long dur = 0L;
         if (player != null) {
             try {
-                pos = player.getCurrentPosition();
-                dur = player.getDuration();
-                if (!forceEnded && player.getPlaybackState() == 4) { // STATE_ENDED
+                Player p = player;
+                pos = p.getCurrentPosition();
+                dur = p.getDuration();
+                if (!forceEnded && p.getPlaybackState() == 4) { // STATE_ENDED
                     forceEnded = true;
                 }
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
         saveMovieState(ctx, movieName, tmdbId, pos, dur, forceEnded);
@@ -376,7 +378,7 @@ public class WatchProgressManager {
                 o.put("ts", System.currentTimeMillis());
                 sMovies.put(key, o);
                 persist(ctx);
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
 
@@ -393,18 +395,18 @@ public class WatchProgressManager {
                                     if (list != null) {
                                         ph.setSharedPreferenceResumeModel(list);
                                     }
-                                } catch (Exception ignored) {
+                                } catch (Throwable ignored) {
                                 }
                             }
                         });
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
 
         if (finished && forceEnded) {
             try {
                 Toast.makeText(ctx, "Filme marcado como assistido \u2713", Toast.LENGTH_SHORT).show();
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
     }
@@ -488,7 +490,7 @@ public class WatchProgressManager {
                 o.put("ts", System.currentTimeMillis());
                 sSeries.put(sKey, o);
                 persist(ctx);
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
         updateSeriesInRealm(ctx, seriesName, true, Math.max(0, seasonPos), Math.max(0, episodePos));
@@ -512,12 +514,13 @@ public class WatchProgressManager {
         long dur = 0L;
         if (player != null) {
             try {
-                pos = player.getCurrentPosition();
-                dur = player.getDuration();
-                if (!forceEnded && player.getPlaybackState() == 4) { // STATE_ENDED
+                Player p = player;
+                pos = p.getCurrentPosition();
+                dur = p.getDuration();
+                if (!forceEnded && p.getPlaybackState() == 4) { // STATE_ENDED
                     forceEnded = true;
                 }
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
         saveEpisodeState(ctx, seriesName, seasonName, episodeTitle, resumeKey,
@@ -617,7 +620,7 @@ public class WatchProgressManager {
                 so.put("ts", System.currentTimeMillis());
                 sSeries.put(norm(seriesName), so);
                 persist(ctx);
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
 
@@ -641,7 +644,7 @@ public class WatchProgressManager {
             rm.setPro(savePro);
             list.add(0, rm);
             ph.setSharedPreferenceSeriesResumeModel(list);
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
 
         updateSeriesInRealm(ctx, seriesName, true, targetSeason, targetEp);
@@ -662,12 +665,12 @@ public class WatchProgressManager {
                                     if (rec != null) {
                                         ph.setSharedPreferenceRecentSeriesNames(rec);
                                     }
-                                } catch (Exception ignored) {
+                                } catch (Throwable ignored) {
                                 }
                             }
                         });
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -707,7 +710,7 @@ public class WatchProgressManager {
                     }
                 }
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return 0L;
     }
@@ -734,7 +737,7 @@ public class WatchProgressManager {
         try {
             DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
             if (dm != null && dm.density > 0f) return dm.density;
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return 2.0f;
     }
@@ -778,11 +781,12 @@ public class WatchProgressManager {
                 lp.endToEnd = target;
             }
             int m = Math.round(4f * d);
-            lp.topMargin = m;
-            lp.bottomMargin = m;
-            lp.rightMargin = m;
+            ViewGroup.MarginLayoutParams mlp = lp;
+            mlp.topMargin = m;
+            mlp.bottomMargin = m;
+            mlp.rightMargin = m;
             if (Build.VERSION.SDK_INT >= 17) {
-                lp.setMarginEnd(m);
+                mlp.setMarginEnd(m);
             }
             vg.addView(tv, lp);
         } else {
@@ -835,7 +839,7 @@ public class WatchProgressManager {
                 if (badge != null) badge.setVisibility(View.GONE);
                 if (seekBar != null) seekBar.setVisibility(View.GONE);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -865,7 +869,7 @@ public class WatchProgressManager {
             } else {
                 if (badge != null) badge.setVisibility(View.GONE);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -908,7 +912,7 @@ public class WatchProgressManager {
                 if (badge != null) badge.setVisibility(View.GONE);
                 if (seekbar != null) seekbar.setVisibility(View.GONE);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -932,7 +936,7 @@ public class WatchProgressManager {
             } else {
                 if (badge != null) badge.setVisibility(View.GONE);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 
@@ -969,7 +973,7 @@ public class WatchProgressManager {
             } else {
                 if (badge != null) badge.setVisibility(View.GONE);
             }
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
     }
 }

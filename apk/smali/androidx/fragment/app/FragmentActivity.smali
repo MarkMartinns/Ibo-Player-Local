@@ -876,7 +876,7 @@
     return-void
 .end method
 
-.method public final onResume()V
+.method public onResume()V
     .locals 1
 
     .line 1

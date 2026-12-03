@@ -39,33 +39,33 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    .line 48
+    .line 49
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     sput-object v0, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
-    .line 49
+    .line 50
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/iboupdate/WatchProgressManager;->sLoaded:Z
-
-    .line 50
-    new-instance v0, Lorg/json/JSONObject;
-
-    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
-
-    sput-object v0, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
     .line 51
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    sput-object v0, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
+    sput-object v0, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
     .line 52
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+
+    sput-object v0, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
+
+    .line 53
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -78,7 +78,7 @@
 .method public constructor <init>()V
     .locals 0
 
-    .line 34
+    .line 35
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -87,26 +87,26 @@
 .method public static decorateEpisodeRow(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
     .locals 5
 
-    .line 879
+    .line 883
     if-nez p0, :cond_0
 
     return-void
 
-    .line 881
+    .line 885
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p5
 
-    .line 882
+    .line 886
     const/4 v0, 0x0
 
     invoke-static {p5, p1, p2, p3, v0}, Lcom/iboupdate/WatchProgressManager;->findEpisodeObj(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p1
 
-    .line 883
+    .line 887
     const/4 p2, 0x1
 
     const/4 p3, 0x0
@@ -128,7 +128,7 @@
     :cond_1
     const/4 p5, 0x0
 
-    .line 884
+    .line 888
     :goto_0
     const/16 v0, 0x64
 
@@ -152,7 +152,7 @@
     :cond_3
     const/4 v1, 0x0
 
-    .line 885
+    .line 889
     :goto_1
     const-wide/16 v2, 0x0
 
@@ -164,7 +164,7 @@
 
     move-result-wide v2
 
-    .line 887
+    .line 891
     :cond_4
     const-string p1, "ibo_ep_badge"
 
@@ -174,29 +174,29 @@
 
     move-result-object p0
 
-    .line 888
+    .line 892
     if-eqz p5, :cond_5
 
-    .line 889
+    .line 893
     const-string p1, "\u2713 Assistido"
 
     const p2, -0x19ef467f
 
     invoke-static {p0, p2, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 890
+    .line 894
     if-eqz p4, :cond_a
 
-    .line 891
+    .line 895
     invoke-virtual {p4, v0}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 892
+    .line 896
     invoke-virtual {p4, p3}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 893
+    .line 897
     nop
 
-    .line 894
+    .line 898
     const p0, -0xef467f
 
     invoke-static {p0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -205,15 +205,15 @@
 
     invoke-virtual {p4, p0}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_3
 
-    .line 897
+    .line 901
     :cond_5
     if-lez v1, :cond_8
 
-    .line 898
+    .line 902
     const-wide/16 p1, 0x1388
 
     const-string p5, "\u25b6 "
@@ -265,24 +265,24 @@
 
     move-result-object p1
 
-    .line 899
+    .line 903
     const p2, -0x1923ebdc
 
     invoke-static {p0, p2, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 900
+    .line 904
     if-eqz p4, :cond_7
 
-    .line 901
+    .line 905
     invoke-virtual {p4, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 902
+    .line 906
     invoke-virtual {p4, p3}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 903
+    .line 907
     nop
 
-    .line 904
+    .line 908
     const p0, -0x23ebdc
 
     invoke-static {p0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -291,11 +291,11 @@
 
     invoke-virtual {p4, p0}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
 
-    .line 907
+    .line 911
     :cond_7
     goto :goto_3
 
-    .line 908
+    .line 912
     :cond_8
     const/16 p1, 0x8
 
@@ -303,24 +303,24 @@
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 909
+    .line 913
     :cond_9
     if-eqz p4, :cond_a
 
     invoke-virtual {p4, p1}, Landroid/widget/ProgressBar;->setVisibility(I)V
     :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 912
+    .line 916
     :cond_a
     :goto_3
     goto :goto_4
 
-    .line 911
-    :catch_0
+    .line 915
+    :catchall_0
     move-exception p0
 
-    .line 913
+    .line 917
     :goto_4
     return-void
 .end method
@@ -328,31 +328,31 @@
 .method public static decorateMovieCard(Landroid/view/View;Lcom/flextv/livestore/models/MovieModel;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
     .locals 3
 
-    .line 809
+    .line 813
     if-eqz p0, :cond_5
 
     if-nez p1, :cond_0
 
     goto/16 :goto_2
 
-    .line 811
+    .line 815
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p3
 
-    .line 812
+    .line 816
     invoke-static {p3, p1}, Lcom/iboupdate/WatchProgressManager;->isMovieWatched(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)Z
 
     move-result v0
 
-    .line 813
+    .line 817
     invoke-static {p3, p1}, Lcom/iboupdate/WatchProgressManager;->getMovieProgress(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)I
 
     move-result p1
 
-    .line 815
+    .line 819
     const-string p3, "ibo_watch_badge"
 
     const/4 v1, 0x1
@@ -363,31 +363,31 @@
 
     move-result-object p0
 
-    .line 816
+    .line 820
     if-eqz v0, :cond_1
 
-    .line 817
+    .line 821
     const-string p1, "\u2713 Assistido"
 
     const p3, -0x19ef467f
 
     invoke-static {p0, p3, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 818
+    .line 822
     if-eqz p2, :cond_4
 
-    .line 819
+    .line 823
     const/16 p0, 0x64
 
     invoke-virtual {p2, p0}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 820
+    .line 824
     invoke-virtual {p2, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 821
+    .line 825
     nop
 
-    .line 822
+    .line 826
     const p0, -0xef467f
 
     invoke-static {p0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -398,11 +398,11 @@
 
     goto :goto_0
 
-    .line 825
+    .line 829
     :cond_1
     if-lez p1, :cond_2
 
-    .line 826
+    .line 830
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -431,19 +431,19 @@
 
     invoke-static {p0, v0, p3}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 827
+    .line 831
     if-eqz p2, :cond_4
 
-    .line 828
+    .line 832
     invoke-virtual {p2, p1}, Landroid/widget/ProgressBar;->setProgress(I)V
 
-    .line 829
+    .line 833
     invoke-virtual {p2, v2}, Landroid/widget/ProgressBar;->setVisibility(I)V
 
-    .line 830
+    .line 834
     nop
 
-    .line 831
+    .line 835
     const p0, -0x23ebdc
 
     invoke-static {p0}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
@@ -454,7 +454,7 @@
 
     goto :goto_0
 
-    .line 835
+    .line 839
     :cond_2
     const/16 p1, 0x8
 
@@ -462,28 +462,28 @@
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 836
+    .line 840
     :cond_3
     if-eqz p2, :cond_4
 
     invoke-virtual {p2, p1}, Landroid/widget/ProgressBar;->setVisibility(I)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 839
+    .line 843
     :cond_4
     :goto_0
     goto :goto_1
 
-    .line 838
-    :catch_0
+    .line 842
+    :catchall_0
     move-exception p0
 
-    .line 840
+    .line 844
     :goto_1
     return-void
 
-    .line 809
+    .line 813
     :cond_5
     :goto_2
     return-void
@@ -492,14 +492,14 @@
 .method public static decorateMovieInfo(Landroid/app/Activity;Lcom/flextv/livestore/models/MovieModel;Landroid/widget/TextView;)V
     .locals 6
 
-    .line 916
+    .line 920
     if-eqz p0, :cond_8
 
     if-nez p1, :cond_0
 
     goto/16 :goto_3
 
-    .line 918
+    .line 922
     :cond_0
     const v0, 0x1020002
 
@@ -508,7 +508,7 @@
 
     move-result-object v0
 
-    .line 919
+    .line 923
     instance-of v1, v0, Landroid/view/ViewGroup;
 
     const/4 v2, 0x0
@@ -525,7 +525,7 @@
 
     if-lez v1, :cond_1
 
-    .line 920
+    .line 924
     check-cast v0, Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -539,23 +539,23 @@
     :cond_1
     move-object v0, v2
 
-    .line 921
+    .line 925
     :goto_0
     invoke-static {p0, p1}, Lcom/iboupdate/WatchProgressManager;->isMovieWatched(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)Z
 
     move-result v1
 
-    .line 922
+    .line 926
     invoke-static {p0, p1}, Lcom/iboupdate/WatchProgressManager;->getMovieResumePosition(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)J
 
     move-result-wide v3
 
-    .line 923
+    .line 927
     invoke-static {p0, p1}, Lcom/iboupdate/WatchProgressManager;->getMovieProgress(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)I
 
     move-result p0
 
-    .line 925
+    .line 929
     if-eqz v0, :cond_2
 
     const-string p1, "ibo_info_badge"
@@ -568,18 +568,18 @@
 
     move-result-object v2
 
-    .line 926
+    .line 930
     :cond_2
     if-eqz v1, :cond_4
 
-    .line 927
+    .line 931
     if-eqz p2, :cond_3
 
     const-string p0, "Assistir novamente"
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 928
+    .line 932
     :cond_3
     const-string p0, "\u2713 Assistido"
 
@@ -589,7 +589,7 @@
 
     goto :goto_1
 
-    .line 929
+    .line 933
     :cond_4
     const-wide/16 v0, 0x1388
 
@@ -597,7 +597,7 @@
 
     if-ltz p1, :cond_6
 
-    .line 930
+    .line 934
     if-eqz p2, :cond_5
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -630,7 +630,7 @@
 
     invoke-virtual {p2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 931
+    .line 935
     :cond_5
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -662,7 +662,7 @@
 
     goto :goto_1
 
-    .line 933
+    .line 937
     :cond_6
     if-eqz v2, :cond_7
 
@@ -670,22 +670,22 @@
 
     invoke-virtual {v2, p0}, Landroid/widget/TextView;->setVisibility(I)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 936
+    .line 940
     :cond_7
     :goto_1
     goto :goto_2
 
-    .line 935
-    :catch_0
+    .line 939
+    :catchall_0
     move-exception p0
 
-    .line 937
+    .line 941
     :goto_2
     return-void
 
-    .line 916
+    .line 920
     :cond_8
     :goto_3
     return-void
@@ -694,34 +694,34 @@
 .method public static decorateSeriesCard(Landroid/view/View;Lcom/flextv/livestore/models/SeriesModel;Landroid/widget/TextView;)V
     .locals 4
 
-    .line 843
+    .line 847
     if-eqz p0, :cond_5
 
     if-nez p1, :cond_0
 
     goto/16 :goto_3
 
-    .line 845
+    .line 849
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p2
 
-    .line 846
+    .line 850
     invoke-static {p2}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 847
+    .line 851
     nop
 
-    .line 848
+    .line 852
     sget-object p2, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter p2
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 849
+    .line 853
     :try_start_1
     sget-object v0, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
@@ -737,12 +737,12 @@
 
     move-result-object v0
 
-    .line 850
+    .line 854
     monitor-exit p2
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 851
+    .line 855
     :try_start_2
     const-string p2, "ibo_watch_badge"
 
@@ -754,7 +754,7 @@
 
     move-result-object p0
 
-    .line 852
+    .line 856
     const p2, -0x19f15a17
 
     if-eqz v0, :cond_2
@@ -767,7 +767,7 @@
 
     if-eqz v3, :cond_2
 
-    .line 853
+    .line 857
     const-string p1, "season_pos"
 
     invoke-virtual {v0, p1, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -776,7 +776,7 @@
 
     add-int/2addr p1, v1
 
-    .line 854
+    .line 858
     const-string v3, "episode_pos"
 
     invoke-virtual {v0, v3, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -785,17 +785,17 @@
 
     add-int/2addr v3, v1
 
-    .line 855
+    .line 859
     const-string v1, "watched"
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result v0
 
-    .line 856
+    .line 860
     if-eqz v0, :cond_1
 
-    .line 857
+    .line 861
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -830,7 +830,7 @@
 
     goto :goto_0
 
-    .line 859
+    .line 863
     :cond_1
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -862,7 +862,7 @@
 
     invoke-static {p0, p2, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 861
+    .line 865
     :goto_0
     goto :goto_1
 
@@ -873,21 +873,21 @@
 
     if-eqz v0, :cond_3
 
-    .line 862
+    .line 866
     invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getSeason_pos()I
 
     move-result v0
 
     add-int/2addr v0, v1
 
-    .line 863
+    .line 867
     invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getEpisode_pos()I
 
     move-result p1
 
     add-int/2addr p1, v1
 
-    .line 864
+    .line 868
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -918,10 +918,10 @@
 
     invoke-static {p0, p2, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 865
+    .line 869
     goto :goto_1
 
-    .line 866
+    .line 870
     :cond_3
     if-eqz p0, :cond_4
 
@@ -929,14 +929,14 @@
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setVisibility(I)V
     :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 869
+    .line 873
     :cond_4
     :goto_1
     goto :goto_2
 
-    .line 850
+    .line 854
     :catchall_0
     move-exception p0
 
@@ -948,17 +948,17 @@
     :try_start_4
     throw p0
     :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
 
-    .line 868
-    :catch_0
+    .line 872
+    :catchall_1
     move-exception p0
 
-    .line 870
+    .line 874
     :goto_2
     return-void
 
-    .line 843
+    .line 847
     :cond_5
     :goto_3
     return-void
@@ -967,26 +967,26 @@
 .method public static decorateSeriesInfo(Landroid/app/Activity;Lcom/flextv/livestore/models/SeriesModel;Landroid/widget/TextView;)V
     .locals 7
 
-    .line 940
+    .line 944
     if-eqz p0, :cond_b
 
     if-nez p1, :cond_0
 
     goto/16 :goto_5
 
-    .line 942
+    .line 946
     :cond_0
     :try_start_0
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 943
+    .line 947
     const v0, 0x1020002
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object p0
 
-    .line 944
+    .line 948
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -1005,7 +1005,7 @@
 
     if-lez v0, :cond_1
 
-    .line 945
+    .line 949
     check-cast p0, Landroid/view/ViewGroup;
 
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -1017,18 +1017,18 @@
     :cond_1
     move-object p0, v1
 
-    .line 946
+    .line 950
     :goto_0
     nop
 
-    .line 947
+    .line 951
     sget-object v0, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 948
+    .line 952
     :try_start_1
     sget-object v3, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
@@ -1044,12 +1044,12 @@
 
     move-result-object v3
 
-    .line 949
+    .line 953
     monitor-exit v0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 950
+    .line 954
     const/4 v0, 0x1
 
     if-eqz p0, :cond_2
@@ -1063,7 +1063,7 @@
 
     move-result-object v1
 
-    .line 951
+    .line 955
     :cond_2
     const p0, -0x19f15a17
 
@@ -1077,7 +1077,7 @@
 
     if-eqz v4, :cond_7
 
-    .line 952
+    .line 956
     const-string p1, "season_pos"
 
     invoke-virtual {v3, p1, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -1086,7 +1086,7 @@
 
     add-int/2addr p1, v0
 
-    .line 953
+    .line 957
     const-string v4, "episode_pos"
 
     invoke-virtual {v3, v4, v2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
@@ -1095,7 +1095,7 @@
 
     add-int/2addr v4, v0
 
-    .line 954
+    .line 958
     const-string v0, "pos"
 
     const-wide/16 v5, 0x0
@@ -1104,17 +1104,17 @@
 
     move-result-wide v5
 
-    .line 955
+    .line 959
     const-string v0, "watched"
 
     invoke-virtual {v3, v0, v2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result v0
 
-    .line 956
+    .line 960
     if-eqz v0, :cond_4
 
-    .line 957
+    .line 961
     if-eqz p2, :cond_3
 
     new-instance p0, Ljava/lang/StringBuilder;
@@ -1153,7 +1153,7 @@
 
     invoke-virtual {p2, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 958
+    .line 962
     :cond_3
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -1189,7 +1189,7 @@
 
     goto :goto_2
 
-    .line 960
+    .line 964
     :cond_4
     const-wide/16 v2, 0x1388
 
@@ -1224,7 +1224,7 @@
     :cond_5
     const-string v0, ""
 
-    .line 961
+    .line 965
     :goto_1
     if-eqz p2, :cond_6
 
@@ -1268,7 +1268,7 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 962
+    .line 966
     :cond_6
     new-instance p2, Ljava/lang/StringBuilder;
 
@@ -1300,7 +1300,7 @@
 
     invoke-static {v1, p0, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 964
+    .line 968
     :goto_2
     goto :goto_3
 
@@ -1311,21 +1311,21 @@
 
     if-eqz v2, :cond_9
 
-    .line 965
+    .line 969
     invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getSeason_pos()I
 
     move-result v2
 
     add-int/2addr v2, v0
 
-    .line 966
+    .line 970
     invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getEpisode_pos()I
 
     move-result p1
 
     add-int/2addr p1, v0
 
-    .line 967
+    .line 971
     if-eqz p2, :cond_8
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -1364,7 +1364,7 @@
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 968
+    .line 972
     :cond_8
     new-instance p2, Ljava/lang/StringBuilder;
 
@@ -1396,10 +1396,10 @@
 
     invoke-static {v1, p0, p1}, Lcom/iboupdate/WatchProgressManager;->stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
 
-    .line 969
+    .line 973
     goto :goto_3
 
-    .line 970
+    .line 974
     :cond_9
     if-eqz v1, :cond_a
 
@@ -1407,14 +1407,14 @@
 
     invoke-virtual {v1, p0}, Landroid/widget/TextView;->setVisibility(I)V
     :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 973
+    .line 977
     :cond_a
     :goto_3
     goto :goto_4
 
-    .line 949
+    .line 953
     :catchall_0
     move-exception p0
 
@@ -1426,17 +1426,17 @@
     :try_start_4
     throw p0
     :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
 
-    .line 972
-    :catch_0
+    .line 976
+    :catchall_1
     move-exception p0
 
-    .line 974
+    .line 978
     :goto_4
     return-void
 
-    .line 940
+    .line 944
     :cond_b
     :goto_5
     return-void
@@ -1445,7 +1445,7 @@
 .method private static density(Landroid/content/Context;)F
     .locals 2
 
-    .line 735
+    .line 738
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1455,7 +1455,7 @@
 
     move-result-object p0
 
-    .line 736
+    .line 739
     if-eqz p0, :cond_0
 
     iget v0, p0, Landroid/util/DisplayMetrics;->density:F
@@ -1468,19 +1468,19 @@
 
     iget p0, p0, Landroid/util/DisplayMetrics;->density:F
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return p0
 
-    .line 738
+    .line 741
     :cond_0
     goto :goto_0
 
-    .line 737
-    :catch_0
+    .line 740
+    :catchall_0
     move-exception p0
 
-    .line 739
+    .line 742
     :goto_0
     const/high16 p0, 0x40000000    # 2.0f
 
@@ -1499,26 +1499,26 @@
         }
     .end annotation
 
-    .line 202
+    .line 203
     if-nez p1, :cond_0
 
-    .line 203
+    .line 204
     return-void
 
-    .line 206
+    .line 207
     :cond_0
     :try_start_0
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getContinueCategoryTitle(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 207
-    nop
-
     .line 208
     nop
 
     .line 209
+    nop
+
+    .line 210
     const/4 v1, 0x0
 
     const/4 v2, 0x0
@@ -1528,13 +1528,13 @@
 
     move-result v3
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     const-string v4, "resume_id"
 
     if-ge v2, v3, :cond_2
 
-    .line 210
+    .line 211
     :try_start_1
     invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -1542,7 +1542,7 @@
 
     check-cast v3, Lcom/flextv/livestore/models/CategoryModel;
 
-    .line 211
+    .line 212
     if-eqz v3, :cond_1
 
     invoke-virtual {v3}, Lcom/flextv/livestore/models/CategoryModel;->getId()Ljava/lang/String;
@@ -1555,16 +1555,16 @@
 
     if-eqz v5, :cond_1
 
-    .line 212
-    nop
-
     .line 213
     nop
 
     .line 214
+    nop
+
+    .line 215
     goto :goto_1
 
-    .line 209
+    .line 210
     :cond_1
     add-int/lit8 v2, v2, 0x1
 
@@ -1575,25 +1575,25 @@
 
     const/4 v2, -0x1
 
-    .line 217
+    .line 218
     :goto_1
     if-eqz v3, :cond_3
 
-    .line 218
+    .line 219
     invoke-virtual {v3, v0}, Lcom/flextv/livestore/models/CategoryModel;->setName(Ljava/lang/String;)V
 
-    .line 219
+    .line 220
     if-lez v2, :cond_4
 
-    .line 220
+    .line 221
     invoke-interface {p1, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 221
+    .line 222
     invoke-interface {p1, v1, v3}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
     goto :goto_2
 
-    .line 224
+    .line 225
     :cond_3
     new-instance v2, Lcom/flextv/livestore/models/CategoryModel;
 
@@ -1601,21 +1601,21 @@
 
     invoke-interface {p1, v1, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 227
+    .line 228
     :cond_4
     :goto_2
     invoke-static {p0, p2}, Lcom/iboupdate/WatchProgressManager;->syncRealmProgress(Landroid/content/Context;Z)V
     :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-
-    .line 229
-    goto :goto_3
-
-    .line 228
-    :catch_0
-    move-exception p0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     .line 230
+    goto :goto_3
+
+    .line 229
+    :catchall_0
+    move-exception p0
+
+    .line 231
     :goto_3
     return-void
 .end method
@@ -1623,7 +1623,7 @@
 .method private static ensureLoaded(Landroid/content/Context;)V
     .locals 6
 
-    .line 55
+    .line 56
     sget-boolean v0, Lcom/iboupdate/WatchProgressManager;->sLoaded:Z
 
     if-nez v0, :cond_5
@@ -1632,26 +1632,26 @@
 
     goto/16 :goto_4
 
-    .line 58
+    .line 59
     :cond_0
     sget-object v0, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 59
+    .line 60
     :try_start_0
     sget-boolean v1, Lcom/iboupdate/WatchProgressManager;->sLoaded:Z
 
     if-eqz v1, :cond_1
 
-    .line 60
+    .line 61
     monitor-exit v0
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
     return-void
 
-    .line 63
+    .line 64
     :cond_1
     const/4 v1, 0x1
 
@@ -1662,14 +1662,14 @@
 
     const-string v2, "ibo_watch_progress_v1"
 
-    .line 64
+    .line 65
     const/4 v3, 0x0
 
     invoke-virtual {p0, v2, v3}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object p0
 
-    .line 65
+    .line 66
     const-string v2, "movies_json"
 
     const-string v3, "{}"
@@ -1678,7 +1678,7 @@
 
     move-result-object v2
 
-    .line 66
+    .line 67
     const-string v3, "episodes_json"
 
     const-string v4, "{}"
@@ -1687,7 +1687,7 @@
 
     move-result-object v3
 
-    .line 67
+    .line 68
     const-string v4, "series_json"
 
     const-string v5, "{}"
@@ -1696,7 +1696,7 @@
 
     move-result-object p0
 
-    .line 68
+    .line 69
     if-eqz v2, :cond_2
 
     invoke-virtual {v2}, Ljava/lang/String;->length()I
@@ -1719,7 +1719,7 @@
     :goto_0
     sput-object v4, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
-    .line 69
+    .line 70
     if-eqz v3, :cond_3
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
@@ -1742,7 +1742,7 @@
     :goto_1
     sput-object v2, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
-    .line 70
+    .line 71
     if-eqz p0, :cond_4
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -1765,17 +1765,16 @@
     :goto_2
     sput-object v2, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
     :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 75
+    .line 76
     goto :goto_3
 
-    .line 71
-    :catch_0
+    .line 72
+    :catchall_0
     move-exception p0
 
-    .line 72
+    .line 73
     :try_start_2
     new-instance p0, Lorg/json/JSONObject;
 
@@ -1783,41 +1782,41 @@
 
     sput-object p0, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
-    .line 73
+    .line 74
     new-instance p0, Lorg/json/JSONObject;
 
     invoke-direct {p0}, Lorg/json/JSONObject;-><init>()V
 
     sput-object p0, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
-    .line 74
+    .line 75
     new-instance p0, Lorg/json/JSONObject;
 
     invoke-direct {p0}, Lorg/json/JSONObject;-><init>()V
 
     sput-object p0, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
-    .line 76
+    .line 77
     :goto_3
     sput-boolean v1, Lcom/iboupdate/WatchProgressManager;->sLoaded:Z
 
-    .line 77
+    .line 78
     monitor-exit v0
 
-    .line 78
+    .line 79
     return-void
 
-    .line 77
-    :catchall_0
+    .line 78
+    :catchall_1
     move-exception p0
 
     monitor-exit v0
     :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
     throw p0
 
-    .line 56
+    .line 57
     :cond_5
     :goto_4
     return-void
@@ -1826,7 +1825,7 @@
 .method private static epKey(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 102
+    .line 103
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1875,26 +1874,26 @@
 .method private static epLegacyKey(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 106
+    .line 107
     const-string v0, ""
 
     if-nez p0, :cond_0
 
     move-object p0, v0
 
-    .line 107
+    .line 108
     :cond_0
     if-nez p1, :cond_1
 
     move-object p1, v0
 
-    .line 108
+    .line 109
     :cond_1
     if-nez p2, :cond_2
 
     move-object p2, v0
 
-    .line 109
+    .line 110
     :cond_2
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1926,35 +1925,35 @@
 .method private static findEpisodeObj(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
     .locals 2
 
-    .line 675
+    .line 678
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 676
+    .line 679
     sget-object p0, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter p0
 
-    .line 677
+    .line 680
     :try_start_0
     invoke-static {p1, p2, p3}, Lcom/iboupdate/WatchProgressManager;->epKey(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 678
+    .line 681
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
     invoke-virtual {v1, v0}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
-    .line 679
+    .line 682
     if-eqz v0, :cond_0
 
     monitor-exit p0
 
     return-object v0
 
-    .line 680
+    .line 683
     :cond_0
     if-eqz p4, :cond_1
 
@@ -1964,7 +1963,7 @@
 
     if-lez v0, :cond_1
 
-    .line 681
+    .line 684
     sget-object v0, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
     invoke-static {p4}, Lcom/iboupdate/WatchProgressManager;->norm(Ljava/lang/String;)Ljava/lang/String;
@@ -1975,20 +1974,20 @@
 
     move-result-object p4
 
-    .line 682
+    .line 685
     if-eqz p4, :cond_1
 
     monitor-exit p0
 
     return-object p4
 
-    .line 684
+    .line 687
     :cond_1
     invoke-static {p1, p2, p3}, Lcom/iboupdate/WatchProgressManager;->epLegacyKey(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 685
+    .line 688
     sget-object p2, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
     invoke-virtual {p2, p1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -1999,7 +1998,7 @@
 
     return-object p1
 
-    .line 686
+    .line 689
     :catchall_0
     move-exception p1
 
@@ -2013,7 +2012,7 @@
 .method public static formatTime(J)Ljava/lang/String;
     .locals 12
 
-    .line 136
+    .line 137
     const-wide/16 v0, 0x0
 
     cmp-long v2, p0, v0
@@ -2024,28 +2023,28 @@
 
     return-object p0
 
-    .line 137
+    .line 138
     :cond_0
     const-wide/16 v2, 0x3e8
 
     div-long/2addr p0, v2
 
-    .line 138
+    .line 139
     const-wide/16 v2, 0xe10
 
     div-long v4, p0, v2
 
-    .line 139
+    .line 140
     rem-long v2, p0, v2
 
     const-wide/16 v6, 0x3c
 
     div-long/2addr v2, v6
 
-    .line 140
+    .line 141
     rem-long/2addr p0, v6
 
-    .line 141
+    .line 142
     const-string v6, ":"
 
     const-string v7, "0"
@@ -2058,7 +2057,7 @@
 
     if-lez v11, :cond_3
 
-    .line 142
+    .line 143
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2119,7 +2118,7 @@
 
     return-object p0
 
-    .line 144
+    .line 145
     :cond_3
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2177,7 +2176,7 @@
 .method public static getContinueCategoryTitle(Landroid/content/Context;)Ljava/lang/String;
     .locals 1
 
-    .line 149
+    .line 150
     :try_start_0
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -2187,7 +2186,7 @@
 
     move-result-object p0
 
-    .line 150
+    .line 151
     const-string v0, "en"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -2200,7 +2199,7 @@
 
     return-object p0
 
-    .line 151
+    .line 152
     :cond_0
     const-string v0, "es"
 
@@ -2214,7 +2213,7 @@
 
     return-object p0
 
-    .line 152
+    .line 153
     :cond_1
     const-string v0, "fr"
 
@@ -2226,19 +2225,19 @@
 
     const-string p0, "Continuer \u00e0 regarder"
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 154
+    .line 155
     :cond_2
     goto :goto_0
 
-    .line 153
-    :catch_0
+    .line 154
+    :catchall_0
     move-exception p0
 
-    .line 155
+    .line 156
     :goto_0
     const-string p0, "Continuar assistindo"
 
@@ -2248,14 +2247,14 @@
 .method public static getEpisodeProgress(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
     .locals 2
 
-    .line 716
+    .line 719
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 717
+    .line 720
     :cond_0
     const/4 v1, 0x0
 
@@ -2263,10 +2262,10 @@
 
     move-result-object p0
 
-    .line 718
+    .line 721
     if-eqz p0, :cond_2
 
-    .line 719
+    .line 722
     const-string p1, "watched"
 
     invoke-virtual {p0, p1, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
@@ -2279,7 +2278,7 @@
 
     return p0
 
-    .line 720
+    .line 723
     :cond_1
     const-string p1, "pro"
 
@@ -2289,7 +2288,7 @@
 
     return p0
 
-    .line 722
+    .line 725
     :cond_2
     return v0
 .end method
@@ -2297,27 +2296,27 @@
 .method public static getEpisodeResumePosition(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)J
     .locals 4
 
-    .line 691
+    .line 694
     const-wide/16 v0, 0x0
 
     if-nez p0, :cond_0
 
     return-wide v0
 
-    .line 692
+    .line 695
     :cond_0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/iboupdate/WatchProgressManager;->findEpisodeObj(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p1
 
-    .line 693
+    .line 696
     const-wide/16 p2, 0x1388
 
     const/4 v2, 0x0
 
     if-eqz p1, :cond_3
 
-    .line 694
+    .line 697
     const-string p0, "watched"
 
     invoke-virtual {p1, p0, v2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
@@ -2328,7 +2327,7 @@
 
     return-wide v0
 
-    .line 695
+    .line 698
     :cond_1
     const-string p0, "pos"
 
@@ -2336,7 +2335,7 @@
 
     move-result-wide p0
 
-    .line 696
+    .line 699
     cmp-long p4, p0, p2
 
     if-ltz p4, :cond_2
@@ -2346,24 +2345,24 @@
     :cond_2
     return-wide v0
 
-    .line 699
+    .line 702
     :cond_3
     :try_start_0
     new-instance p1, Lcom/flextv/livestore/helper/PreferenceHelper;
 
     invoke-direct {p1, p0}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
 
-    .line 700
+    .line 703
     invoke-virtual {p1}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceSeriesResumeModel()Ljava/util/List;
 
     move-result-object p0
 
-    .line 701
+    .line 704
     if-eqz p0, :cond_7
 
     if-eqz p4, :cond_7
 
-    .line 702
+    .line 705
     nop
 
     :goto_0
@@ -2373,14 +2372,14 @@
 
     if-ge v2, p1, :cond_7
 
-    .line 703
+    .line 706
     invoke-interface {p0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p1
 
     check-cast p1, Lcom/flextv/livestore/models/ResumeModel;
 
-    .line 704
+    .line 707
     if-eqz p1, :cond_6
 
     invoke-virtual {p1}, Lcom/flextv/livestore/models/ResumeModel;->getName()Ljava/lang/String;
@@ -2393,7 +2392,7 @@
 
     if-eqz v3, :cond_6
 
-    .line 705
+    .line 708
     invoke-virtual {p1}, Lcom/flextv/livestore/models/ResumeModel;->getPro()I
 
     move-result p0
@@ -2404,7 +2403,7 @@
 
     return-wide v0
 
-    .line 706
+    .line 709
     :cond_4
     invoke-virtual {p1}, Lcom/flextv/livestore/models/ResumeModel;->getLast_position()J
 
@@ -2418,26 +2417,26 @@
 
     move-result-wide v0
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     :cond_5
     return-wide v0
 
-    .line 702
+    .line 705
     :cond_6
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 711
+    .line 714
     :cond_7
     goto :goto_1
 
-    .line 710
-    :catch_0
+    .line 713
+    :catchall_0
     move-exception p0
 
-    .line 712
+    .line 715
     :goto_1
     return-wide v0
 .end method
@@ -2445,7 +2444,7 @@
 .method public static getMovieProgress(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)I
     .locals 3
 
-    .line 451
+    .line 453
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
@@ -2454,11 +2453,11 @@
 
     goto :goto_0
 
-    .line 452
+    .line 454
     :cond_0
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 453
+    .line 455
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -2467,12 +2466,12 @@
 
     move-result-object p0
 
-    .line 454
+    .line 456
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 455
+    .line 457
     :try_start_0
     sget-object v2, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
@@ -2480,10 +2479,10 @@
 
     move-result-object p0
 
-    .line 456
+    .line 458
     if-eqz p0, :cond_2
 
-    .line 457
+    .line 459
     const-string p1, "watched"
 
     invoke-virtual {p0, p1, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
@@ -2498,7 +2497,7 @@
 
     return p0
 
-    .line 458
+    .line 460
     :cond_1
     const-string p1, "pro"
 
@@ -2510,20 +2509,20 @@
 
     return p0
 
-    .line 460
+    .line 462
     :cond_2
     monitor-exit v1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 461
+    .line 463
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
 
     move-result p0
 
     return p0
 
-    .line 460
+    .line 462
     :catchall_0
     move-exception p0
 
@@ -2534,7 +2533,7 @@
 
     throw p0
 
-    .line 451
+    .line 453
     :cond_3
     :goto_0
     return v0
@@ -2543,7 +2542,7 @@
 .method public static getMovieResumePosition(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)J
     .locals 7
 
-    .line 413
+    .line 415
     const-wide/16 v0, 0x0
 
     if-eqz p0, :cond_5
@@ -2552,11 +2551,11 @@
 
     goto :goto_0
 
-    .line 414
+    .line 416
     :cond_0
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 415
+    .line 417
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -2565,12 +2564,12 @@
 
     move-result-object p0
 
-    .line 416
+    .line 418
     sget-object v2, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v2
 
-    .line 417
+    .line 419
     :try_start_0
     sget-object v3, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
@@ -2578,12 +2577,12 @@
 
     move-result-object p0
 
-    .line 418
+    .line 420
     const-wide/16 v3, 0x1388
 
     if-eqz p0, :cond_3
 
-    .line 419
+    .line 421
     const-string p1, "watched"
 
     const/4 v5, 0x0
@@ -2594,12 +2593,12 @@
 
     if-eqz p1, :cond_1
 
-    .line 420
+    .line 422
     monitor-exit v2
 
     return-wide v0
 
-    .line 422
+    .line 424
     :cond_1
     const-string p1, "pos"
 
@@ -2607,39 +2606,39 @@
 
     move-result-wide p0
 
-    .line 423
+    .line 425
     cmp-long v5, p0, v3
 
     if-ltz v5, :cond_2
 
-    .line 424
+    .line 426
     monitor-exit v2
 
     return-wide p0
 
-    .line 426
+    .line 428
     :cond_2
     monitor-exit v2
 
     return-wide v0
 
-    .line 428
+    .line 430
     :cond_3
     monitor-exit v2
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 429
+    .line 431
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getTime()J
 
     move-result-wide v5
 
-    .line 430
+    .line 432
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
 
     move-result p0
 
-    .line 431
+    .line 433
     cmp-long p1, v5, v3
 
     if-ltz p1, :cond_4
@@ -2648,14 +2647,14 @@
 
     if-ge p0, p1, :cond_4
 
-    .line 432
+    .line 434
     return-wide v5
 
-    .line 434
+    .line 436
     :cond_4
     return-wide v0
 
-    .line 428
+    .line 430
     :catchall_0
     move-exception p0
 
@@ -2666,7 +2665,7 @@
 
     throw p0
 
-    .line 413
+    .line 415
     :cond_5
     :goto_0
     return-wide v0
@@ -2675,7 +2674,7 @@
 .method private static getOrCreateBadge(Landroid/view/View;Ljava/lang/String;IZ)Landroid/widget/TextView;
     .locals 4
 
-    .line 743
+    .line 746
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -2684,83 +2683,83 @@
 
     return-object v1
 
-    .line 744
+    .line 747
     :cond_0
     invoke-virtual {p0, p1}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 745
+    .line 748
     instance-of v2, v0, Landroid/widget/TextView;
 
     if-eqz v2, :cond_1
 
-    .line 746
+    .line 749
     check-cast v0, Landroid/widget/TextView;
 
     return-object v0
 
-    .line 748
+    .line 751
     :cond_1
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 749
+    .line 752
     if-nez v0, :cond_2
 
     return-object v1
 
-    .line 750
+    .line 753
     :cond_2
     invoke-static {v0}, Lcom/iboupdate/WatchProgressManager;->density(Landroid/content/Context;)F
 
     move-result v1
 
-    .line 752
+    .line 755
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 753
+    .line 756
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    .line 754
+    .line 757
     const/4 p1, -0x1
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 755
+    .line 758
     sget-object p1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v0, 0x1
 
     invoke-virtual {v2, p1, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 756
+    .line 759
     const/4 p1, 0x2
 
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-virtual {v2, p1, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 757
+    .line 760
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 758
+    .line 761
     const/16 p1, 0x11
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 759
+    .line 762
     const/4 p1, 0x0
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 760
+    .line 763
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 761
+    .line 764
     const/high16 v0, 0x40a00000    # 5.0f
 
     mul-float v0, v0, v1
@@ -2769,7 +2768,7 @@
 
     move-result v0
 
-    .line 762
+    .line 765
     const/high16 v3, 0x40000000    # 2.0f
 
     mul-float v3, v3, v1
@@ -2778,35 +2777,35 @@
 
     move-result v3
 
-    .line 763
+    .line 766
     invoke-virtual {v2, v0, v3, v0, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 764
+    .line 767
     nop
 
-    .line 765
+    .line 768
     const/high16 v0, 0x41000000    # 8.0f
 
     mul-float v0, v0, v1
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setElevation(F)V
 
-    .line 768
+    .line 771
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 769
+    .line 772
     instance-of v0, p0, Landroidx/constraintlayout/widget/ConstraintLayout;
 
     if-eqz v0, :cond_5
 
-    .line 770
+    .line 773
     new-instance v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;
 
     const/4 v3, -0x2
 
     invoke-direct {v0, v3, v3}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;-><init>(II)V
 
-    .line 772
+    .line 775
     if-lez p2, :cond_3
 
     goto :goto_0
@@ -2814,26 +2813,26 @@
     :cond_3
     const/4 p2, 0x0
 
-    .line 773
+    .line 776
     :goto_0
     if-eqz p3, :cond_4
 
-    .line 774
-    iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->topToTop:I
-
-    .line 775
-    iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->endToEnd:I
-
-    goto :goto_1
-
     .line 777
-    :cond_4
-    iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->bottomToBottom:I
+    iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->topToTop:I
 
     .line 778
     iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->endToEnd:I
 
+    goto :goto_1
+
     .line 780
+    :cond_4
+    iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->bottomToBottom:I
+
+    .line 781
+    iput p2, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->endToEnd:I
+
+    .line 783
     :goto_1
     const/high16 p1, 0x40800000    # 4.0f
 
@@ -2843,32 +2842,35 @@
 
     move-result p1
 
-    .line 781
-    iput p1, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->topMargin:I
-
-    .line 782
-    iput p1, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->bottomMargin:I
-
-    .line 783
-    iput p1, v0, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->rightMargin:I
-
     .line 784
     nop
 
     .line 785
-    invoke-virtual {v0, p1}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->setMarginEnd(I)V
+    iput p1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    .line 786
+    iput p1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
     .line 787
-    invoke-virtual {p0, v2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iput p1, v0, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
     .line 788
-    goto :goto_2
+    nop
 
     .line 789
+    invoke-virtual {v0, p1}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginEnd(I)V
+
+    .line 791
+    invoke-virtual {p0, v2, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 792
+    goto :goto_2
+
+    .line 793
     :cond_5
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    .line 791
+    .line 795
     :goto_2
     return-object v2
 .end method
@@ -2876,14 +2878,14 @@
 .method public static getResumeMessage(Landroid/content/Context;J)Ljava/lang/String;
     .locals 1
 
-    .line 169
+    .line 170
     const-string v0, ")?"
 
     invoke-static {p1, p2}, Lcom/iboupdate/WatchProgressManager;->formatTime(J)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 171
+    .line 172
     :try_start_0
     new-instance p2, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -2893,7 +2895,7 @@
 
     move-result-object p0
 
-    .line 172
+    .line 173
     const-string p2, "en"
 
     invoke-virtual {p2, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -2926,7 +2928,7 @@
 
     return-object p0
 
-    .line 173
+    .line 174
     :cond_0
     const-string p2, "es"
 
@@ -2958,19 +2960,19 @@
 
     move-result-object p0
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 175
+    .line 176
     :cond_1
     goto :goto_0
 
-    .line 174
-    :catch_0
+    .line 175
+    :catchall_0
     move-exception p0
 
-    .line 176
+    .line 177
     :goto_0
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -3000,7 +3002,7 @@
 .method public static getResumeNoText(Landroid/content/Context;)Ljava/lang/String;
     .locals 1
 
-    .line 191
+    .line 192
     :try_start_0
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -3010,7 +3012,7 @@
 
     move-result-object p0
 
-    .line 192
+    .line 193
     const-string v0, "en"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -3023,7 +3025,7 @@
 
     return-object p0
 
-    .line 193
+    .line 194
     :cond_0
     const-string v0, "es"
 
@@ -3035,19 +3037,19 @@
 
     const-string p0, "Desde el inicio"
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 195
+    .line 196
     :cond_1
     goto :goto_0
 
-    .line 194
-    :catch_0
+    .line 195
+    :catchall_0
     move-exception p0
 
-    .line 196
+    .line 197
     :goto_0
     const-string p0, "Do in\u00edcio"
 
@@ -3057,7 +3059,7 @@
 .method public static getResumeTitle(Landroid/content/Context;)Ljava/lang/String;
     .locals 1
 
-    .line 160
+    .line 161
     :try_start_0
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -3067,7 +3069,7 @@
 
     move-result-object p0
 
-    .line 161
+    .line 162
     const-string v0, "en"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -3080,7 +3082,7 @@
 
     return-object p0
 
-    .line 162
+    .line 163
     :cond_0
     const-string v0, "es"
 
@@ -3092,19 +3094,19 @@
 
     const-string p0, "Continuar reproducci\u00f3n"
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 164
+    .line 165
     :cond_1
     goto :goto_0
 
-    .line 163
-    :catch_0
+    .line 164
+    :catchall_0
     move-exception p0
 
-    .line 165
+    .line 166
     :goto_0
     const-string p0, "Continuar reprodu\u00e7\u00e3o"
 
@@ -3114,7 +3116,7 @@
 .method public static getResumeYesText(Landroid/content/Context;)Ljava/lang/String;
     .locals 2
 
-    .line 181
+    .line 182
     const-string v0, "Continuar"
 
     :try_start_0
@@ -3126,7 +3128,7 @@
 
     move-result-object p0
 
-    .line 182
+    .line 183
     const-string v1, "en"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -3139,7 +3141,7 @@
 
     return-object p0
 
-    .line 183
+    .line 184
     :cond_0
     const-string v1, "es"
 
@@ -3147,21 +3149,21 @@
 
     move-result p0
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     if-eqz p0, :cond_1
 
     return-object v0
 
-    .line 185
+    .line 186
     :cond_1
     goto :goto_0
 
-    .line 184
-    :catch_0
+    .line 185
+    :catchall_0
     move-exception p0
 
-    .line 186
+    .line 187
     :goto_0
     return-object v0
 .end method
@@ -3169,14 +3171,14 @@
 .method public static isEpisodeWatched(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z
     .locals 2
 
-    .line 726
+    .line 729
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 727
+    .line 730
     :cond_0
     const/4 v1, 0x0
 
@@ -3184,7 +3186,7 @@
 
     move-result-object p0
 
-    .line 728
+    .line 731
     if-eqz p0, :cond_1
 
     const-string p1, "watched"
@@ -3204,15 +3206,15 @@
 .method private static isFinished(JJZZ)Z
     .locals 4
 
-    .line 113
+    .line 114
     const/4 v0, 0x1
 
     if-eqz p5, :cond_0
 
-    .line 114
+    .line 115
     return v0
 
-    .line 116
+    .line 117
     :cond_0
     const-wide/16 v1, 0x0
 
@@ -3222,10 +3224,10 @@
 
     if-gtz v3, :cond_1
 
-    .line 117
+    .line 118
     return p5
 
-    .line 119
+    .line 120
     :cond_1
     const-wide/16 v1, 0x64
 
@@ -3235,19 +3237,19 @@
 
     long-to-int v2, v1
 
-    .line 120
+    .line 121
     const/16 v1, 0x5c
 
     if-lt v2, v1, :cond_2
 
-    .line 121
+    .line 122
     return v0
 
-    .line 123
+    .line 124
     :cond_2
     sub-long p0, p2, p0
 
-    .line 124
+    .line 125
     if-eqz p4, :cond_3
 
     const-wide/32 v1, 0x124f80
@@ -3262,10 +3264,10 @@
 
     if-gtz v3, :cond_3
 
-    .line 125
+    .line 126
     return v0
 
-    .line 127
+    .line 128
     :cond_3
     if-nez p4, :cond_4
 
@@ -3281,10 +3283,10 @@
 
     if-gtz p4, :cond_4
 
-    .line 128
+    .line 129
     return v0
 
-    .line 130
+    .line 131
     :cond_4
     return p5
 .end method
@@ -3292,7 +3294,7 @@
 .method public static isMovieWatched(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)Z
     .locals 3
 
-    .line 438
+    .line 440
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
@@ -3301,11 +3303,11 @@
 
     goto :goto_0
 
-    .line 439
+    .line 441
     :cond_0
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 440
+    .line 442
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -3314,12 +3316,12 @@
 
     move-result-object p0
 
-    .line 441
+    .line 443
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 442
+    .line 444
     :try_start_0
     sget-object v2, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
@@ -3327,10 +3329,10 @@
 
     move-result-object p0
 
-    .line 443
+    .line 445
     if-eqz p0, :cond_1
 
-    .line 444
+    .line 446
     const-string p1, "watched"
 
     invoke-virtual {p0, p1, v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
@@ -3341,13 +3343,13 @@
 
     return p0
 
-    .line 446
+    .line 448
     :cond_1
     monitor-exit v1
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 447
+    .line 449
     invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
 
     move-result p0
@@ -3361,7 +3363,7 @@
     :cond_2
     return v0
 
-    .line 446
+    .line 448
     :catchall_0
     move-exception p0
 
@@ -3372,7 +3374,7 @@
 
     throw p0
 
-    .line 438
+    .line 440
     :cond_3
     :goto_0
     return v0
@@ -3381,14 +3383,14 @@
 .method private static norm(Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
-    .line 97
+    .line 98
     if-nez p0, :cond_0
 
     const-string p0, ""
 
     return-object p0
 
-    .line 98
+    .line 99
     :cond_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -3404,7 +3406,7 @@
 .method public static onEpisodeStarted(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V
     .locals 7
 
-    .line 473
+    .line 475
     if-eqz p0, :cond_4
 
     if-eqz p1, :cond_4
@@ -3419,23 +3421,23 @@
 
     if-nez v0, :cond_0
 
-    goto :goto_4
+    goto :goto_3
 
-    .line 476
+    .line 478
     :cond_0
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 477
+    .line 479
     invoke-static {p1}, Lcom/iboupdate/WatchProgressManager;->norm(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 478
+    .line 480
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 480
+    .line 482
     const/4 v2, 0x1
 
     const/4 v3, 0x0
@@ -3447,20 +3449,20 @@
 
     move-result-object v4
 
-    .line 481
+    .line 483
     if-nez v4, :cond_1
 
     new-instance v4, Lorg/json/JSONObject;
 
     invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
 
-    .line 482
+    .line 484
     :cond_1
     const-string v5, "name"
 
     invoke-virtual {v4, v5, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 483
+    .line 485
     const-string v5, "season_pos"
 
     invoke-static {v3, p4}, Ljava/lang/Math;->max(II)I
@@ -3469,7 +3471,7 @@
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 484
+    .line 486
     const-string v5, "episode_pos"
 
     invoke-static {v3, p5}, Ljava/lang/Math;->max(II)I
@@ -3478,7 +3480,7 @@
 
     invoke-virtual {v4, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 485
+    .line 487
     const-string v5, "season_name"
 
     if-eqz p2, :cond_2
@@ -3491,7 +3493,7 @@
     :goto_0
     invoke-virtual {v4, v5, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 486
+    .line 488
     const-string p2, "episode_title"
 
     if-eqz p3, :cond_3
@@ -3504,12 +3506,12 @@
     :goto_1
     invoke-virtual {v4, p2, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 487
+    .line 489
     const-string p2, "in_progress"
 
     invoke-virtual {v4, p2, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 488
+    .line 490
     const-string p2, "ts"
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -3518,38 +3520,31 @@
 
     invoke-virtual {v4, p2, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 489
+    .line 491
     sget-object p2, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
     invoke-virtual {p2, v0, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 490
+    .line 492
     invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->persist(Landroid/content/Context;)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 492
+    .line 494
     goto :goto_2
 
     .line 493
     :catchall_0
-    move-exception p0
-
-    goto :goto_3
-
-    .line 491
-    :catch_0
     move-exception p2
 
-    .line 493
+    .line 495
     :goto_2
     :try_start_1
     monitor-exit v1
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 494
+    .line 496
     invoke-static {v3, p4}, Ljava/lang/Math;->max(II)I
 
     move-result p2
@@ -3560,28 +3555,30 @@
 
     invoke-static {p0, p1, v2, p2, p3}, Lcom/iboupdate/WatchProgressManager;->updateSeriesInRealm(Landroid/content/Context;Ljava/lang/String;ZII)V
 
-    .line 495
+    .line 497
     return-void
 
-    .line 493
-    :goto_3
+    .line 495
+    :catchall_1
+    move-exception p0
+
     :try_start_2
     monitor-exit v1
     :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
     throw p0
 
-    .line 474
+    .line 476
     :cond_4
-    :goto_4
+    :goto_3
     return-void
 .end method
 
 .method public static onMoviePlayerRelease(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Ljava/lang/String;Z)V
     .locals 11
 
-    .line 308
+    .line 309
     if-eqz p0, :cond_3
 
     if-eqz p2, :cond_3
@@ -3598,51 +3595,54 @@
 
     goto :goto_3
 
-    .line 311
+    .line 312
     :cond_0
     nop
 
-    .line 312
+    .line 313
     nop
 
-    .line 313
+    .line 314
     const-wide/16 v1, 0x0
 
     if-eqz p1, :cond_2
 
-    .line 315
+    .line 316
+    nop
+
+    .line 317
     :try_start_0
-    invoke-interface {p1}, Lcom/google/android/exoplayer2/ExoPlayer;->getCurrentPosition()J
+    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
 
     move-result-wide v3
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 316
+    .line 318
     :try_start_1
-    invoke-interface {p1}, Lcom/google/android/exoplayer2/ExoPlayer;->getDuration()J
+    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->getDuration()J
 
     move-result-wide v1
 
-    .line 317
+    .line 319
     if-nez p4, :cond_1
 
-    invoke-interface {p1}, Lcom/google/android/exoplayer2/ExoPlayer;->getPlaybackState()I
+    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->getPlaybackState()I
 
     move-result v0
     :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     const/4 v5, 0x4
 
     if-ne v0, v5, :cond_1
 
-    .line 318
+    .line 320
     const/4 v0, 0x1
 
     goto :goto_0
 
-    .line 321
+    .line 323
     :cond_1
     move v0, p4
 
@@ -3655,8 +3655,8 @@
 
     goto :goto_2
 
-    .line 320
-    :catch_0
+    .line 322
+    :catchall_0
     move-exception v0
 
     move-wide v9, v1
@@ -3667,7 +3667,7 @@
 
     goto :goto_1
 
-    :catch_1
+    :catchall_1
     move-exception v0
 
     move-wide v3, v1
@@ -3681,7 +3681,7 @@
 
     goto :goto_2
 
-    .line 313
+    .line 314
     :cond_2
     move v8, p4
 
@@ -3689,7 +3689,7 @@
 
     move-wide v6, v4
 
-    .line 323
+    .line 325
     :goto_2
     move-object v1, p0
 
@@ -3699,10 +3699,10 @@
 
     invoke-static/range {v1 .. v8}, Lcom/iboupdate/WatchProgressManager;->saveMovieState(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;JJZ)V
 
-    .line 324
+    .line 326
     return-void
 
-    .line 309
+    .line 310
     :cond_3
     :goto_3
     return-void
@@ -3711,7 +3711,7 @@
 .method public static onSeriesPlayerRelease(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZ)V
     .locals 16
 
-    .line 508
+    .line 510
     if-eqz p0, :cond_3
 
     if-eqz p2, :cond_3
@@ -3728,51 +3728,54 @@
 
     goto :goto_3
 
-    .line 511
+    .line 513
     :cond_0
     nop
 
-    .line 512
+    .line 514
     nop
 
-    .line 513
+    .line 515
     const-wide/16 v1, 0x0
 
     if-eqz p1, :cond_2
 
-    .line 515
+    .line 517
+    nop
+
+    .line 518
     :try_start_0
-    invoke-interface/range {p1 .. p1}, Lcom/google/android/exoplayer2/ExoPlayer;->getCurrentPosition()J
+    invoke-interface/range {p1 .. p1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
 
     move-result-wide v3
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 516
+    .line 519
     :try_start_1
-    invoke-interface/range {p1 .. p1}, Lcom/google/android/exoplayer2/ExoPlayer;->getDuration()J
+    invoke-interface/range {p1 .. p1}, Lcom/google/android/exoplayer2/Player;->getDuration()J
 
     move-result-wide v1
 
-    .line 517
+    .line 520
     if-nez p9, :cond_1
 
-    invoke-interface/range {p1 .. p1}, Lcom/google/android/exoplayer2/ExoPlayer;->getPlaybackState()I
+    invoke-interface/range {p1 .. p1}, Lcom/google/android/exoplayer2/Player;->getPlaybackState()I
 
     move-result v0
     :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     const/4 v5, 0x4
 
     if-ne v0, v5, :cond_1
 
-    .line 518
+    .line 521
     const/4 v0, 0x1
 
     goto :goto_0
 
-    .line 521
+    .line 524
     :cond_1
     move/from16 v0, p9
 
@@ -3785,8 +3788,8 @@
 
     goto :goto_2
 
-    .line 520
-    :catch_0
+    .line 523
+    :catchall_0
     move-exception v0
 
     move-wide v14, v1
@@ -3797,7 +3800,7 @@
 
     goto :goto_1
 
-    :catch_1
+    :catchall_1
     move-exception v0
 
     move-wide v3, v1
@@ -3811,7 +3814,7 @@
 
     goto :goto_2
 
-    .line 513
+    .line 515
     :cond_2
     move/from16 v13, p9
 
@@ -3819,7 +3822,7 @@
 
     move-wide v11, v9
 
-    .line 523
+    .line 526
     :goto_2
     move-object/from16 v1, p0
 
@@ -3839,10 +3842,10 @@
 
     invoke-static/range {v1 .. v13}, Lcom/iboupdate/WatchProgressManager;->saveEpisodeState(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIJJZ)V
 
-    .line 525
+    .line 528
     return-void
 
-    .line 509
+    .line 511
     :cond_3
     :goto_3
     return-void
@@ -3851,13 +3854,13 @@
 .method private static persist(Landroid/content/Context;)V
     .locals 2
 
-    .line 81
+    .line 82
     if-nez p0, :cond_0
 
-    .line 82
+    .line 83
     return-void
 
-    .line 85
+    .line 86
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -3866,14 +3869,14 @@
 
     const-string v0, "ibo_watch_progress_v1"
 
-    .line 86
+    .line 87
     const/4 v1, 0x0
 
     invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
     move-result-object p0
 
-    .line 87
+    .line 88
     invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
@@ -3882,7 +3885,7 @@
 
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
-    .line 88
+    .line 89
     invoke-virtual {v1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -3895,7 +3898,7 @@
 
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
-    .line 89
+    .line 90
     invoke-virtual {v1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -3908,7 +3911,7 @@
 
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
-    .line 90
+    .line 91
     invoke-virtual {v1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -3917,19 +3920,19 @@
 
     move-result-object p0
 
-    .line 91
+    .line 92
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    .line 93
-    goto :goto_0
-
-    .line 92
-    :catch_0
-    move-exception p0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     .line 94
+    goto :goto_0
+
+    .line 93
+    :catchall_0
+    move-exception p0
+
+    .line 95
     :goto_0
     return-void
 .end method
@@ -3937,7 +3940,7 @@
 .method public static saveEpisodeState(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIJJZ)V
     .locals 20
 
-    .line 539
+    .line 542
     move-object/from16 v1, p0
 
     move-object/from16 v2, p1
@@ -3960,13 +3963,13 @@
 
     if-nez v4, :cond_0
 
-    goto/16 :goto_14
+    goto/16 :goto_13
 
-    .line 542
+    .line 545
     :cond_0
     invoke-static/range {p0 .. p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 543
+    .line 546
     const/4 v8, 0x0
 
     move-wide/from16 v4, p8
@@ -3979,7 +3982,7 @@
 
     move-result v4
 
-    .line 545
+    .line 548
     if-nez v4, :cond_1
 
     const-wide/16 v5, 0x1388
@@ -3988,7 +3991,7 @@
 
     if-gez v7, :cond_1
 
-    .line 547
+    .line 550
     move-object/from16 p7, p0
 
     move-object/from16 p8, p1
@@ -4003,16 +4006,16 @@
 
     invoke-static/range {p7 .. p12}, Lcom/iboupdate/WatchProgressManager;->onEpisodeStarted(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V
 
-    .line 548
+    .line 551
     return-void
 
-    .line 551
+    .line 554
     :cond_1
     invoke-static/range {p1 .. p3}, Lcom/iboupdate/WatchProgressManager;->epKey(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 552
+    .line 555
     if-eqz p4, :cond_2
 
     invoke-virtual/range {p4 .. p4}, Ljava/lang/String;->length()I
@@ -4021,20 +4024,20 @@
 
     if-lez v6, :cond_2
 
-    .line 553
+    .line 556
     invoke-static/range {p4 .. p4}, Lcom/iboupdate/WatchProgressManager;->norm(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
     goto :goto_0
 
-    .line 554
+    .line 557
     :cond_2
     invoke-static/range {p1 .. p3}, Lcom/iboupdate/WatchProgressManager;->epLegacyKey(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
-    .line 555
+    .line 558
     :goto_0
     if-eqz p4, :cond_3
 
@@ -4044,12 +4047,12 @@
 
     if-lez v7, :cond_3
 
-    .line 556
+    .line 559
     move-object/from16 v7, p4
 
     goto :goto_4
 
-    .line 557
+    .line 560
     :cond_3
     new-instance v7, Ljava/lang/StringBuilder;
 
@@ -4069,7 +4072,7 @@
 
     move-result-object v7
 
-    .line 558
+    .line 561
     if-eqz p2, :cond_5
 
     move-object/from16 v8, p2
@@ -4084,7 +4087,7 @@
 
     move-result-object v7
 
-    .line 559
+    .line 562
     if-eqz p3, :cond_6
 
     move-object/from16 v8, p3
@@ -4103,7 +4106,7 @@
 
     move-result-object v7
 
-    .line 564
+    .line 567
     :goto_4
     const-wide/16 v8, 0x0
 
@@ -4113,13 +4116,13 @@
 
     if-eqz v4, :cond_7
 
-    .line 565
+    .line 568
     nop
 
-    .line 566
+    .line 569
     nop
 
-    .line 567
+    .line 570
     const/16 v12, 0x64
 
     move-wide v12, v8
@@ -4130,7 +4133,7 @@
 
     goto :goto_7
 
-    .line 569
+    .line 572
     :cond_7
     cmp-long v12, p10, v8
 
@@ -4149,13 +4152,13 @@
     :cond_8
     const/4 v13, 0x5
 
-    .line 570
+    .line 573
     :goto_5
     if-ge v13, v11, :cond_9
 
     const/4 v13, 0x1
 
-    .line 571
+    .line 574
     :cond_9
     const/16 v12, 0x63
 
@@ -4166,21 +4169,21 @@
     :cond_a
     move v12, v13
 
-    .line 572
+    .line 575
     :goto_6
     nop
 
-    .line 573
+    .line 576
     nop
 
-    .line 574
+    .line 577
     move v14, v12
 
     const/4 v15, 0x0
 
     move-wide/from16 v12, p8
 
-    .line 577
+    .line 580
     :goto_7
     move/from16 v8, p5
 
@@ -4188,21 +4191,21 @@
 
     move-result v8
 
-    .line 578
+    .line 581
     invoke-static {v10, v0}, Ljava/lang/Math;->max(II)I
 
     move-result v9
 
-    .line 579
-    nop
-
-    .line 580
-    nop
-
-    .line 581
+    .line 582
     nop
 
     .line 583
+    nop
+
+    .line 584
+    nop
+
+    .line 586
     if-eqz v4, :cond_b
 
     if-lez v3, :cond_b
@@ -4211,16 +4214,16 @@
 
     if-ge v0, v3, :cond_b
 
-    .line 584
-    nop
-
-    .line 585
-    nop
-
-    .line 586
-    nop
-
     .line 587
+    nop
+
+    .line 588
+    nop
+
+    .line 589
+    nop
+
+    .line 590
     move v9, v0
 
     const/4 v0, 0x0
@@ -4231,7 +4234,7 @@
 
     goto :goto_8
 
-    .line 590
+    .line 593
     :cond_b
     move-wide v10, v12
 
@@ -4242,25 +4245,25 @@
 
     monitor-enter v3
 
-    .line 592
+    .line 595
     :try_start_0
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    .line 593
+    .line 596
     move/from16 p5, v4
 
     const-string v4, "key"
 
     invoke-virtual {v1, v4, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 594
+    .line 597
     const-string v4, "series"
 
     invoke-virtual {v1, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 595
+    .line 598
     const-string v4, "season"
 
     if-eqz p2, :cond_c
@@ -4274,8 +4277,7 @@
     :cond_c
     const-string v18, ""
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
     move-object/from16 v19, v7
 
@@ -4285,7 +4287,7 @@
     :try_start_1
     invoke-virtual {v1, v4, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 596
+    .line 599
     const-string v4, "title"
 
     if-eqz p3, :cond_d
@@ -4300,16 +4302,15 @@
     :goto_a
     invoke-virtual {v1, v4, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 597
+    .line 600
     const-string v4, "pos"
 
     invoke-virtual {v1, v4, v12, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 598
+    .line 601
     const-string v4, "dur"
     :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
     const-wide/16 v16, 0x0
 
@@ -4332,17 +4333,17 @@
     :try_start_2
     invoke-virtual {v1, v4, v12, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 599
+    .line 602
     const-string v4, "pro"
 
     invoke-virtual {v1, v4, v14}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 600
+    .line 603
     const-string v4, "watched"
 
     invoke-virtual {v1, v4, v15}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 601
+    .line 604
     const-string v4, "ts"
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -4351,45 +4352,45 @@
 
     invoke-virtual {v1, v4, v12, v13}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 602
+    .line 605
     sget-object v4, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
     invoke-virtual {v4, v5, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 603
+    .line 606
     invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
 
     if-nez v4, :cond_f
 
-    .line 604
+    .line 607
     sget-object v4, Lcom/iboupdate/WatchProgressManager;->sEpisodes:Lorg/json/JSONObject;
 
     invoke-virtual {v4, v6, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 607
+    .line 610
     :cond_f
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    .line 608
+    .line 611
     const-string v4, "name"
 
     invoke-virtual {v1, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 609
+    .line 612
     const-string v4, "season_pos"
 
     invoke-virtual {v1, v4, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 610
+    .line 613
     const-string v4, "episode_pos"
 
     invoke-virtual {v1, v4, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 611
+    .line 614
     const-string v4, "season_name"
 
     if-eqz p2, :cond_10
@@ -4404,7 +4405,7 @@
     :goto_c
     invoke-virtual {v1, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 612
+    .line 615
     const-string v4, "episode_title"
 
     if-eqz p3, :cond_11
@@ -4419,31 +4420,31 @@
     :goto_d
     invoke-virtual {v1, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 613
+    .line 616
     const-string v4, "pos"
 
     invoke-virtual {v1, v4, v10, v11}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 614
+    .line 617
     const-string v4, "pro"
 
     invoke-virtual {v1, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 615
+    .line 618
     const-string v0, "in_progress"
 
     const/4 v4, 0x1
 
     invoke-virtual {v1, v0, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 616
+    .line 619
     const-string v0, "watched"
 
     move/from16 v4, p5
 
     invoke-virtual {v1, v0, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 617
+    .line 620
     const-string v0, "ts"
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -4452,7 +4453,7 @@
 
     invoke-virtual {v1, v0, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 618
+    .line 621
     sget-object v0, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
     invoke-static/range {p1 .. p1}, Lcom/iboupdate/WatchProgressManager;->norm(Ljava/lang/String;)Ljava/lang/String;
@@ -4461,34 +4462,26 @@
 
     invoke-virtual {v0, v4, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 619
+    .line 622
     invoke-static/range {p0 .. p0}, Lcom/iboupdate/WatchProgressManager;->persist(Landroid/content/Context;)V
     :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 621
+    .line 624
     goto :goto_f
 
-    .line 620
-    :catch_0
+    .line 623
+    :catchall_0
     move-exception v0
 
     goto :goto_f
 
-    :catch_1
+    :catchall_1
     move-exception v0
 
     goto :goto_e
 
-    .line 622
-    :catchall_0
-    move-exception v0
-
-    goto/16 :goto_13
-
-    .line 620
-    :catch_2
+    :catchall_2
     move-exception v0
 
     move-object/from16 v19, v7
@@ -4496,44 +4489,44 @@
     :goto_e
     move-wide/from16 p8, v12
 
-    .line 622
+    .line 625
     :goto_f
     :try_start_3
     monitor-exit v3
     :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+    .catchall {:try_start_3 .. :try_end_3} :catchall_5
 
-    .line 626
+    .line 629
     :try_start_4
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
     :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_4
 
     move-object/from16 v1, p0
 
     :try_start_5
     invoke-direct {v0, v1}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
 
-    .line 627
+    .line 630
     invoke-virtual {v0}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceSeriesResumeModel()Ljava/util/List;
 
     move-result-object v3
 
-    .line 628
+    .line 631
     if-nez v3, :cond_12
 
-    .line 629
+    .line 632
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 631
+    .line 634
     :cond_12
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
 
-    .line 632
+    .line 635
     :goto_10
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
@@ -4541,14 +4534,14 @@
 
     if-eqz v5, :cond_15
 
-    .line 633
+    .line 636
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v5
 
     check-cast v5, Lcom/flextv/livestore/models/ResumeModel;
 
-    .line 634
+    .line 637
     if-eqz v5, :cond_13
 
     invoke-virtual {v5}, Lcom/flextv/livestore/models/ResumeModel;->getName()Ljava/lang/String;
@@ -4569,23 +4562,23 @@
 
     if-eqz v5, :cond_14
 
-    .line 635
+    .line 638
     invoke-interface {v4}, Ljava/util/Iterator;->remove()V
 
     goto :goto_11
 
-    .line 634
+    .line 637
     :cond_13
     move-object/from16 v7, v19
 
-    .line 637
+    .line 640
     :cond_14
     :goto_11
     move-object/from16 v19, v7
 
     goto :goto_10
 
-    .line 638
+    .line 641
     :cond_15
     move-object/from16 v7, v19
 
@@ -4593,69 +4586,71 @@
 
     invoke-direct {v4}, Lcom/flextv/livestore/models/ResumeModel;-><init>()V
 
-    .line 639
+    .line 642
     invoke-virtual {v4, v7}, Lcom/flextv/livestore/models/ResumeModel;->setName(Ljava/lang/String;)V
 
-    .line 640
+    .line 643
     move-wide/from16 v5, p8
 
     invoke-virtual {v4, v5, v6}, Lcom/flextv/livestore/models/ResumeModel;->setLast_position(J)V
 
-    .line 641
+    .line 644
     invoke-virtual {v4, v14}, Lcom/flextv/livestore/models/ResumeModel;->setPro(I)V
 
-    .line 642
+    .line 645
     const/4 v5, 0x0
 
     invoke-interface {v3, v5, v4}, Ljava/util/List;->add(ILjava/lang/Object;)V
 
-    .line 643
+    .line 646
     invoke-virtual {v0, v3}, Lcom/flextv/livestore/helper/PreferenceHelper;->setSharedPreferenceSeriesResumeModel(Ljava/util/List;)V
     :try_end_5
-    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_3
+    .catchall {:try_start_5 .. :try_end_5} :catchall_3
 
-    .line 645
+    .line 648
     goto :goto_12
 
-    .line 644
-    :catch_3
+    .line 647
+    :catchall_3
     move-exception v0
 
     goto :goto_12
 
-    :catch_4
+    :catchall_4
     move-exception v0
 
     move-object/from16 v1, p0
 
-    .line 647
+    .line 650
     :goto_12
     const/4 v3, 0x1
 
     invoke-static {v1, v2, v3, v8, v9}, Lcom/iboupdate/WatchProgressManager;->updateSeriesInRealm(Landroid/content/Context;Ljava/lang/String;ZII)V
 
-    .line 648
+    .line 651
     return-void
 
-    .line 622
-    :goto_13
+    .line 625
+    :catchall_5
+    move-exception v0
+
     :try_start_6
     monitor-exit v3
     :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+    .catchall {:try_start_6 .. :try_end_6} :catchall_5
 
     throw v0
 
-    .line 540
+    .line 543
     :cond_16
-    :goto_14
+    :goto_13
     return-void
 .end method
 
 .method public static saveMovieState(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;JJZ)V
     .locals 17
 
-    .line 333
+    .line 335
     move-object/from16 v1, p0
 
     move-object/from16 v3, p1
@@ -4674,18 +4669,18 @@
 
     if-nez v0, :cond_0
 
-    goto/16 :goto_7
+    goto/16 :goto_6
 
-    .line 336
+    .line 338
     :cond_0
     invoke-static/range {p0 .. p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 337
+    .line 339
     invoke-static/range {p1 .. p1}, Lcom/iboupdate/WatchProgressManager;->norm(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 338
+    .line 340
     if-nez p2, :cond_1
 
     const-string v2, ""
@@ -4697,7 +4692,7 @@
     :cond_1
     move-object/from16 v10, p2
 
-    .line 339
+    .line 341
     :goto_0
     const/4 v8, 0x1
 
@@ -4711,7 +4706,7 @@
 
     move-result v11
 
-    .line 341
+    .line 343
     if-nez v11, :cond_2
 
     const-wide/16 v4, 0x1388
@@ -4720,10 +4715,10 @@
 
     if-gez v2, :cond_2
 
-    .line 343
+    .line 345
     return-void
 
-    .line 351
+    .line 353
     :cond_2
     const/4 v12, 0x0
 
@@ -4733,16 +4728,16 @@
 
     if-eqz v11, :cond_3
 
-    .line 352
-    nop
-
-    .line 353
-    nop
-
     .line 354
     nop
 
     .line 355
+    nop
+
+    .line 356
+    nop
+
+    .line 357
     const/16 v6, 0x64
 
     move-wide v7, v4
@@ -4753,7 +4748,7 @@
 
     goto :goto_2
 
-    .line 357
+    .line 359
     :cond_3
     cmp-long v6, p5, v4
 
@@ -4772,13 +4767,13 @@
     :cond_4
     const/4 v7, 0x5
 
-    .line 358
+    .line 360
     :goto_1
     if-ge v7, v2, :cond_5
 
     const/4 v7, 0x1
 
-    .line 359
+    .line 361
     :cond_5
     const/16 v6, 0x63
 
@@ -4786,17 +4781,17 @@
 
     const/16 v7, 0x63
 
-    .line 360
+    .line 362
     :cond_6
     nop
 
-    .line 361
-    nop
-
-    .line 362
-    nop
-
     .line 363
+    nop
+
+    .line 364
+    nop
+
+    .line 365
     move v9, v7
 
     const/4 v2, 0x0
@@ -4805,34 +4800,34 @@
 
     move-wide/from16 v7, p3
 
-    .line 366
+    .line 368
     :goto_2
     sget-object v13, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v13
 
-    .line 368
+    .line 370
     :try_start_0
     new-instance v14, Lorg/json/JSONObject;
 
     invoke-direct {v14}, Lorg/json/JSONObject;-><init>()V
 
-    .line 369
+    .line 371
     const-string v15, "name"
 
     invoke-virtual {v14, v15, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 370
+    .line 372
     const-string v15, "tmdb"
 
     invoke-virtual {v14, v15, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 371
+    .line 373
     const-string v15, "pos"
 
     invoke-virtual {v14, v15, v7, v8}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 372
+    .line 374
     const-string v15, "dur"
 
     cmp-long v16, p5, v4
@@ -4844,22 +4839,22 @@
     :cond_7
     invoke-virtual {v14, v15, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 373
+    .line 375
     const-string v4, "pro"
 
     invoke-virtual {v14, v4, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 374
+    .line 376
     const-string v4, "watched"
 
     invoke-virtual {v14, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 375
+    .line 377
     const-string v2, "in_progress"
 
     invoke-virtual {v14, v2, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 376
+    .line 378
     const-string v2, "ts"
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -4868,47 +4863,40 @@
 
     invoke-virtual {v14, v2, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
-    .line 377
+    .line 379
     sget-object v2, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
     invoke-virtual {v2, v0, v14}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 378
+    .line 380
     invoke-static/range {p0 .. p0}, Lcom/iboupdate/WatchProgressManager;->persist(Landroid/content/Context;)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 380
+    .line 382
     goto :goto_3
 
     .line 381
     :catchall_0
     move-exception v0
 
-    goto :goto_6
-
-    .line 379
-    :catch_0
-    move-exception v0
-
-    .line 381
+    .line 383
     :goto_3
     :try_start_1
     monitor-exit v13
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_3
 
-    .line 384
+    .line 386
     :try_start_2
     invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
 
     move-result-object v2
 
-    .line 385
+    .line 387
     if-eqz v2, :cond_8
 
-    .line 386
+    .line 388
     new-instance v0, Lcom/iboupdate/WatchProgressManager$3;
 
     invoke-direct {v0, v1}, Lcom/iboupdate/WatchProgressManager$3;-><init>(Landroid/content/Context;)V
@@ -4927,23 +4915,23 @@
 
     invoke-virtual/range {v2 .. v9}, Lcom/flextv/livestore/helper/RealmController;->addPositionToMovies(Ljava/lang/String;Ljava/lang/String;ZJILcom/flextv/livestore/helper/RealmChangeItemListener;)V
     :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 402
+    .line 404
     :cond_8
     goto :goto_4
 
-    .line 401
-    :catch_1
+    .line 403
+    :catchall_1
     move-exception v0
 
-    .line 404
+    .line 406
     :goto_4
     if-eqz v11, :cond_9
 
     if-eqz p7, :cond_9
 
-    .line 406
+    .line 408
     :try_start_3
     const-string v0, "Filme marcado como assistido \u2713"
 
@@ -4953,44 +4941,46 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
     :try_end_3
-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
-
-    .line 408
-    goto :goto_5
-
-    .line 407
-    :catch_2
-    move-exception v0
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
     .line 410
+    goto :goto_5
+
+    .line 409
+    :catchall_2
+    move-exception v0
+
+    .line 412
     :cond_9
     :goto_5
     return-void
 
-    .line 381
-    :goto_6
+    .line 383
+    :catchall_3
+    move-exception v0
+
     :try_start_4
     monitor-exit v13
     :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+    .catchall {:try_start_4 .. :try_end_4} :catchall_3
 
     throw v0
 
-    .line 334
+    .line 336
     :cond_a
-    :goto_7
+    :goto_6
     return-void
 .end method
 
 .method private static stylePill(Landroid/widget/TextView;ILjava/lang/String;)V
     .locals 3
 
-    .line 795
+    .line 799
     if-nez p0, :cond_0
 
     return-void
 
-    .line 796
+    .line 800
     :cond_0
     invoke-virtual {p0}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
@@ -5000,27 +4990,27 @@
 
     move-result v0
 
-    .line 797
+    .line 801
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 798
+    .line 802
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 799
+    .line 803
     invoke-virtual {v1, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 800
+    .line 804
     const/high16 p1, 0x40c00000    # 6.0f
 
     mul-float p1, p1, v0
 
     invoke-virtual {v1, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 801
+    .line 805
     const/high16 p1, 0x3f800000    # 1.0f
 
     mul-float v0, v0, p1
@@ -5039,59 +5029,59 @@
 
     invoke-virtual {v1, p1, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 802
+    .line 806
     invoke-virtual {p0, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 803
+    .line 807
     invoke-virtual {p0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 804
+    .line 808
     invoke-virtual {p0, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 805
+    .line 809
     invoke-virtual {p0}, Landroid/widget/TextView;->bringToFront()V
 
-    .line 806
+    .line 810
     return-void
 .end method
 
 .method public static syncRealmProgress(Landroid/content/Context;Z)V
     .locals 18
 
-    .line 233
+    .line 234
     if-nez p0, :cond_0
 
     return-void
 
-    .line 234
+    .line 235
     :cond_0
     invoke-static/range {p0 .. p0}, Lcom/iboupdate/WatchProgressManager;->ensureLoaded(Landroid/content/Context;)V
 
-    .line 236
+    .line 237
     :try_start_0
     invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
 
     move-result-object v0
 
-    .line 237
+    .line 238
     if-nez v0, :cond_1
 
     return-void
 
-    .line 238
+    .line 239
     :cond_1
     const/4 v9, 0x0
 
     if-eqz p1, :cond_d
 
-    .line 239
+    .line 240
     sget-object v10, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v10
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 240
+    .line 241
     :try_start_1
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
@@ -5099,14 +5089,14 @@
 
     move-result-object v11
 
-    .line 241
+    .line 242
     if-nez v11, :cond_2
 
     monitor-exit v10
 
     return-void
 
-    .line 242
+    .line 243
     :cond_2
     :goto_0
     invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
@@ -5115,26 +5105,26 @@
 
     if-eqz v1, :cond_c
 
-    .line 243
+    .line 244
     invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/lang/String;
 
-    .line 244
+    .line 245
     sget-object v2, Lcom/iboupdate/WatchProgressManager;->sMovies:Lorg/json/JSONObject;
 
     invoke-virtual {v2, v1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v1
 
-    .line 245
+    .line 246
     if-nez v1, :cond_3
 
     goto :goto_0
 
-    .line 246
+    .line 247
     :cond_3
     const-string v2, "name"
 
@@ -5144,7 +5134,7 @@
 
     move-result-object v2
 
-    .line 247
+    .line 248
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -5153,7 +5143,7 @@
 
     goto :goto_0
 
-    .line 248
+    .line 249
     :cond_4
     const-string v3, "in_progress"
 
@@ -5161,14 +5151,14 @@
 
     move-result v4
 
-    .line 249
+    .line 250
     const-string v3, "watched"
 
     invoke-virtual {v1, v3, v9}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
 
     move-result v3
 
-    .line 250
+    .line 251
     const-string v5, "pos"
 
     const-wide/16 v6, 0x0
@@ -5177,14 +5167,14 @@
 
     move-result-wide v12
 
-    .line 251
+    .line 252
     const-string v5, "pro"
 
     invoke-virtual {v1, v5, v9}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result v5
 
-    .line 252
+    .line 253
     const-string v8, "tmdb"
 
     const-string v14, ""
@@ -5193,15 +5183,15 @@
 
     move-result-object v8
 
-    .line 253
+    .line 254
     invoke-virtual {v0, v2}, Lcom/flextv/livestore/helper/RealmController;->getMovieByName(Ljava/lang/String;)Lcom/flextv/livestore/models/MovieModel;
 
     move-result-object v1
 
-    .line 254
+    .line 255
     if-eqz v1, :cond_b
 
-    .line 255
+    .line 256
     invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->isIs_recent()Z
 
     move-result v14
@@ -5212,7 +5202,7 @@
 
     if-eqz v4, :cond_5
 
-    .line 256
+    .line 257
     invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getTime()J
 
     move-result-wide v16
@@ -5224,7 +5214,7 @@
     :cond_5
     if-eqz v3, :cond_6
 
-    .line 257
+    .line 258
     invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
 
     move-result v14
@@ -5234,7 +5224,7 @@
     :cond_6
     if-eqz v4, :cond_7
 
-    .line 258
+    .line 259
     invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
 
     move-result v1
@@ -5252,11 +5242,11 @@
     :goto_1
     const/4 v1, 0x1
 
-    .line 259
+    .line 260
     :goto_2
     if-eqz v1, :cond_b
 
-    .line 260
+    .line 261
     if-eqz v4, :cond_9
 
     move-wide v6, v12
@@ -5286,11 +5276,11 @@
 
     invoke-virtual/range {v1 .. v8}, Lcom/flextv/livestore/helper/RealmController;->addPositionToMovies(Ljava/lang/String;Ljava/lang/String;ZJILcom/flextv/livestore/helper/RealmChangeItemListener;)V
 
-    .line 268
+    .line 269
     :cond_b
     goto/16 :goto_0
 
-    .line 269
+    .line 270
     :cond_c
     monitor-exit v10
 
@@ -5306,15 +5296,15 @@
     :try_start_2
     throw v0
 
-    .line 271
+    .line 272
     :cond_d
     sget-object v7, Lcom/iboupdate/WatchProgressManager;->LOCK:Ljava/lang/Object;
 
     monitor-enter v7
     :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 272
+    .line 273
     :try_start_3
     sget-object v1, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
@@ -5322,14 +5312,14 @@
 
     move-result-object v8
 
-    .line 273
+    .line 274
     if-nez v8, :cond_e
 
     monitor-exit v7
 
     return-void
 
-    .line 274
+    .line 275
     :cond_e
     :goto_4
     invoke-interface {v8}, Ljava/util/Iterator;->hasNext()Z
@@ -5338,26 +5328,26 @@
 
     if-eqz v1, :cond_13
 
-    .line 275
+    .line 276
     invoke-interface {v8}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/lang/String;
 
-    .line 276
+    .line 277
     sget-object v2, Lcom/iboupdate/WatchProgressManager;->sSeries:Lorg/json/JSONObject;
 
     invoke-virtual {v2, v1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v1
 
-    .line 277
+    .line 278
     if-nez v1, :cond_f
 
     goto :goto_4
 
-    .line 278
+    .line 279
     :cond_f
     const-string v2, "name"
 
@@ -5367,7 +5357,7 @@
 
     move-result-object v2
 
-    .line 279
+    .line 280
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -5376,7 +5366,7 @@
 
     goto :goto_4
 
-    .line 280
+    .line 281
     :cond_10
     const-string v3, "in_progress"
 
@@ -5384,29 +5374,29 @@
 
     move-result v3
 
-    .line 281
+    .line 282
     const-string v4, "season_pos"
 
     invoke-virtual {v1, v4, v9}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result v4
 
-    .line 282
+    .line 283
     const-string v5, "episode_pos"
 
     invoke-virtual {v1, v5, v9}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result v5
 
-    .line 283
+    .line 284
     invoke-virtual {v0, v2}, Lcom/flextv/livestore/helper/RealmController;->getSeriesByName(Ljava/lang/String;)Lcom/flextv/livestore/models/SeriesModel;
 
     move-result-object v1
 
-    .line 284
+    .line 285
     if-eqz v1, :cond_12
 
-    .line 285
+    .line 286
     invoke-virtual {v1}, Lcom/flextv/livestore/models/SeriesModel;->isIs_recent()Z
 
     move-result v6
@@ -5425,7 +5415,7 @@
 
     if-eq v1, v5, :cond_12
 
-    .line 286
+    .line 287
     :cond_11
     new-instance v6, Lcom/iboupdate/WatchProgressManager$2;
 
@@ -5435,19 +5425,19 @@
 
     invoke-virtual/range {v1 .. v6}, Lcom/flextv/livestore/helper/RealmController;->addToRecentSeries(Ljava/lang/String;ZIILcom/flextv/livestore/helper/RealmChangeItemListener;)V
 
-    .line 293
+    .line 294
     :cond_12
     goto :goto_4
 
-    .line 294
+    .line 295
     :cond_13
     monitor-exit v7
 
-    .line 297
+    .line 298
     :goto_5
     goto :goto_6
 
-    .line 294
+    .line 295
     :catchall_1
     move-exception v0
 
@@ -5458,13 +5448,13 @@
     :try_start_4
     throw v0
     :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
+    .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 296
-    :catch_0
+    .line 297
+    :catchall_2
     move-exception v0
 
-    .line 298
+    .line 299
     :goto_6
     return-void
 .end method
@@ -5472,16 +5462,16 @@
 .method private static updateSeriesInRealm(Landroid/content/Context;Ljava/lang/String;ZII)V
     .locals 6
 
-    .line 653
+    .line 656
     :try_start_0
     invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
 
     move-result-object v0
 
-    .line 654
+    .line 657
     if-eqz v0, :cond_0
 
-    .line 655
+    .line 658
     new-instance v5, Lcom/iboupdate/WatchProgressManager$4;
 
     invoke-direct {v5, p0}, Lcom/iboupdate/WatchProgressManager$4;-><init>(Landroid/content/Context;)V
@@ -5496,17 +5486,17 @@
 
     invoke-virtual/range {v0 .. v5}, Lcom/flextv/livestore/helper/RealmController;->addToRecentSeries(Ljava/lang/String;ZIILcom/flextv/livestore/helper/RealmChangeItemListener;)V
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 671
+    .line 674
     :cond_0
     goto :goto_0
 
-    .line 670
-    :catch_0
+    .line 673
+    :catchall_0
     move-exception p0
 
-    .line 672
+    .line 675
     :goto_0
     return-void
 .end method

@@ -1889,3 +1889,24 @@
 
     return-void
 .end method
+
+.method public onResume()V
+    .locals 1
+
+    invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
+
+    iget-object v0, p0, Lcom/flextv/livestore/activities/CategoryActivity;->recycler_category:Lcom/flextv/livestore/view/LiveVerticalGridView;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
+
+    :cond_0
+    return-void
+.end method

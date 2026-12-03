@@ -2465,7 +2465,7 @@
     return-void
 .end method
 
-.method protected onResume()V
+.method public onResume()V
     .locals 4
 
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
