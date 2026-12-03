@@ -698,6 +698,20 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
+    new-instance v1, Lcom/flextv/livestore/apps/SideMenu;
+
+    invoke-static {p0}, Lcom/iboupdate/SupportEditorDialog;->getMenuTitle(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v3, 0x14
+
+    const v4, 0x7f080109
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/flextv/livestore/apps/SideMenu;-><init>(Ljava/lang/String;II)V
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
     return-object v0
 .end method
 
@@ -1277,6 +1291,11 @@
     :pswitch_13
     invoke-static {p0}, Lcom/iboupdate/StandaloneHelper;->showThemePicker(Landroidx/fragment/app/FragmentActivity;)V
 
+    goto :goto_0
+
+    :pswitch_14
+    invoke-static {p0}, Lcom/iboupdate/SupportEditorDialog;->show(Landroid/app/Activity;)V
+
     :cond_3
     :goto_0
     const/4 p1, 0x0
@@ -1305,6 +1324,7 @@
         :pswitch_1
         :pswitch_0
         :pswitch_13
+        :pswitch_14
     .end packed-switch
 .end method
 

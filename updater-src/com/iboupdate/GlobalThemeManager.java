@@ -140,6 +140,12 @@ public class GlobalThemeManager {
                 @Override
                 public void onActivityResumed(Activity activity) {
                     applyToActivity(activity);
+                    try {
+                        if (activity != null && "HomeActivity".equals(activity.getClass().getSimpleName())) {
+                            HomeCatalogBannerHelper.attachOrRefresh(activity);
+                        }
+                    } catch (Throwable ignored) {
+                    }
                 }
 
                 @Override

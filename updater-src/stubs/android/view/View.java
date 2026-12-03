@@ -14,6 +14,7 @@ public class View {
     public View() {}
     public View(Context context) {}
     public Context getContext() { return null; }
+    public ViewParent getParent() { return null; }
     public int getId() { return -1; }
     public void setId(int id) {}
     public Object getTag() { return null; }

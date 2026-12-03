@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 139
+    .line 144
     iput-object p1, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/iboupdate/StandaloneHelper$1;->val$content:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public run()V
     .locals 3
 
-    .line 142
+    .line 147
     iget-object v0, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/iboupdate/StandaloneHelper$1;->val$content:Landroid/view/View;
@@ -58,6 +58,6 @@
 
     invoke-static {v0, v1, v2}, Lcom/iboupdate/StandaloneHelper;->access$000(Landroid/app/Activity;Landroid/view/ViewGroup;I)V
 
-    .line 143
+    .line 148
     return-void
 .end method

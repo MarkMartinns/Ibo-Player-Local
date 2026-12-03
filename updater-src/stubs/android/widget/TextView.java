@@ -1,6 +1,7 @@
 package android.widget;
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.view.View;
 public class TextView extends View {
     public TextView() {}
@@ -14,6 +15,7 @@ public class TextView extends View {
     public void setGravity(int gravity) {}
     public void setSingleLine(boolean singleLine) {}
     public void setMaxLines(int maxLines) {}
+    public void setEllipsize(TextUtils.TruncateAt where) {}
     public float getTextSize() { return 0f; }
     public void setTextSize(int unit, float size) {}
 }

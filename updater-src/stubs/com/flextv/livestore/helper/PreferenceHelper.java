@@ -18,6 +18,7 @@ public class PreferenceHelper {
     public int getSharedPreferencePlaylistPosition() { return 0; }
     public void setSharedPreferencePlaylistPosition(int pos) {}
     public void setSharedPreferenceLastPlaylistDate(long ts) {}
+    public boolean getSharedPreferenceISM3U() { return false; }
     public void setSharedPreferenceISM3U(boolean b) {}
     public List<ResumeModel> getSharedPreferenceResumeModel() { return null; }
     public void setSharedPreferenceResumeModel(List<ResumeModel> list) {}

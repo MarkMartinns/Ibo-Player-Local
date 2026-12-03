@@ -1,5 +1,5 @@
 package android.view;
-public abstract class ViewGroup extends View {
+public abstract class ViewGroup extends View implements ViewParent {
     public interface OnHierarchyChangeListener {
         void onChildViewAdded(View parent, View child);
         void onChildViewRemoved(View parent, View child);
@@ -24,9 +24,12 @@ public abstract class ViewGroup extends View {
     }
     public int getChildCount() { return 0; }
     public View getChildAt(int index) { return null; }
+    public int indexOfChild(View child) { return -1; }
     public void addView(View child) {}
     public void addView(View child, LayoutParams params) {}
+    public void addView(View child, int index, LayoutParams params) {}
     public void removeView(View view) {}
+    public void removeAllViews() {}
     public void setClipChildren(boolean clipChildren) {}
     public void setClipToPadding(boolean clipToPadding) {}
     public void setOnHierarchyChangeListener(OnHierarchyChangeListener listener) {}

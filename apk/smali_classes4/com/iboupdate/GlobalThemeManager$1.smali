@@ -39,31 +39,70 @@
 .method public onActivityDestroyed(Landroid/app/Activity;)V
     .locals 0
 
-    .line 159
+    .line 165
     return-void
 .end method
 
 .method public onActivityPaused(Landroid/app/Activity;)V
     .locals 0
 
-    .line 147
+    .line 153
     return-void
 .end method
 
 .method public onActivityResumed(Landroid/app/Activity;)V
-    .locals 0
+    .locals 2
 
     .line 142
     invoke-static {p1}, Lcom/iboupdate/GlobalThemeManager;->applyToActivity(Landroid/app/Activity;)V
 
-    .line 143
+    .line 144
+    if-eqz p1, :cond_0
+
+    :try_start_0
+    const-string v0, "HomeActivity"
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    .line 145
+    invoke-static {p1}, Lcom/iboupdate/HomeCatalogBannerHelper;->attachOrRefresh(Landroid/app/Activity;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 147
+    :catchall_0
+    move-exception p1
+
+    goto :goto_1
+
+    .line 148
+    :cond_0
+    :goto_0
+    nop
+
+    .line 149
+    :goto_1
     return-void
 .end method
 
 .method public onActivitySaveInstanceState(Landroid/app/Activity;Landroid/os/Bundle;)V
     .locals 0
 
-    .line 155
+    .line 161
     return-void
 .end method
 
@@ -80,6 +119,6 @@
 .method public onActivityStopped(Landroid/app/Activity;)V
     .locals 0
 
-    .line 151
+    .line 157
     return-void
 .end method

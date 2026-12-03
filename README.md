@@ -1,31 +1,31 @@
 <div align="center">
   <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest">
-    <img src="docs/assets/ibo-hero.svg" alt="IBO Player Pro — Edição Local v4.9" width="100%" />
+    <img src="docs/assets/ibo-hero.svg" alt="IBO Player Pro — Edição Local v5.0" width="100%" />
   </a>
 
   <br /><br />
 
   <p>
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.9/IBO-Player-Pro-v4.9.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20APK%20v4.9-Celular%20%E2%80%A2%20Tablet%20%E2%80%A2%20Android%20TV-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v4.9 Oficial" height="44" /></a>
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v5.0/IBO-Player-Pro-v5.0.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20APK%20v5.0-Celular%20%E2%80%A2%20Tablet%20%E2%80%A2%20Android%20TV-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v5.0 Oficial" height="44" /></a>
     &nbsp;
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20RELEASES-v4.9%20Oficial-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Última Release" height="44" /></a>
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20RELEASE%20ATUAL-v5.0%20Oficial-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Release Atual v5.0" height="44" /></a>
     &nbsp;
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/actions/workflows/release-apk.yml"><img src="https://img.shields.io/badge/%E2%9A%A1%20GERAR%20VERS%C3%83O-GitHub%20Actions-8B5CF6?style=for-the-badge&logo=githubactions&logoColor=white" alt="Gerar Nova Versão" height="44" /></a>
+    <a href="#apoiar"><img src="https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20APOIAR%20O%20EDITOR-USDT%20%E2%80%A2%20BTC-F59E0B?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Apoiar o Editor" height="44" /></a>
   </p>
 
   <p>
     <sub>
-      <a href="#visual-v49"><b>✨ Tema Global &amp; 9 Exclusivos</b></a>
+      <a href="#novidades-v50"><b>✨ Novidades v5.0</b></a>
       &nbsp;·&nbsp;
       <a href="#recursos"><b>💎 Recursos</b></a>
       &nbsp;·&nbsp;
       <a href="#como-usar"><b>🚀 Como Usar</b></a>
       &nbsp;·&nbsp;
-      <a href="#identidade"><b>🎨 Identidade</b></a>
-      &nbsp;·&nbsp;
       <a href="#download"><b>⬇️ Download</b></a>
       &nbsp;·&nbsp;
-      <a href="#ota"><b>🔄 Auto-Update OTA</b></a>
+      <a href="#log-de-edicoes"><b>📋 Log de Edições</b></a>
+      &nbsp;·&nbsp;
+      <a href="#apoiar"><b>❤️ Apoiar o Editor</b></a>
     </sub>
   </p>
 </div>
@@ -37,10 +37,10 @@
 
 ---
 
-<a id="visual-v49"></a>
-## ✨ Destaque da `v4.9`: Tema Global em Todo o App + 8 Novos Temas Exclusivos
+<a id="novidades-v50"></a>
+## ✨ Destaques da `v5.0`: Catálogo Clicável na Home + Apoie o Editor + Tema Global
 
-Agora, ao escolher qualquer tema para a tela inicial (ex.: **Tema 24 Neon Glow**), **todo o aplicativo acompanha automaticamente a mesma identidade visual** — incluindo **Ajustes**, **Canais ao Vivo**, **Filmes**, **Séries**, **Categorias**, **Detalhes**, **Episódios**, **Busca** e **Playlists**. Além disso, os **8 temas repetidos** foram substituídos por **8 layouts inéditos feitos sob medida** (zero duplicatas nos 26 temas!).
+Nos **14 temas com barra ou painel** que antes exibiam anúncios do painel PHP, agora há um **Catálogo de Filmes e Séries clicável** alimentado direto pela sua playlist — basta tocar ou pressionar **OK** em qualquer capa para abrir a página daquele filme ou série! Além disso, o app ganhou o **Tema Global** em todas as telas, **9 temas exclusivos** (zero repetições nos 26 temas) e a janela **Apoiar o Editor** nas Configurações.
 
 <div align="center">
   <img src="docs/assets/ibo-showcase-ui.jpg" alt="Tema 24 Neon Glow e Galeria Visual dos 26 Temas" width="100%" />
@@ -51,17 +51,17 @@ Agora, ao escolher qualquer tema para a tela inicial (ex.: **Tema 24 Neon Glow**
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🌐 Motor de Tema Global (App Inteiro)</h3>
+      <h3>🎬 Catálogo Clicável nos Temas com Barra</h3>
       <ul>
-        <li><b>Sincronização automática:</b> fundos, cartões de vidro fosco, divisórias, abas ativas, botões e bordas de foco em <b>Ajustes</b> e em todos os <b>Catálogos</b> seguem exatamente o tema da Home.</li>
-        <li><b>Zero flash legado:</b> troca instantânea no carregamento de tela com foco nítido tanto no <b>toque (Celular/Tablet)</b> quanto no <b>controle remoto (Android TV)</b>.</li>
-        <li><b>Backup seguro da v4.8:</b> mantido na tag <code>backup-pre-global-theme-v4.8</code> para restauração a qualquer momento.</li>
+        <li><b>Zero anúncios mortos:</b> todos os temas com barra superior, inferior, lateral ou painel central (<code>T2, T3, T5, T6, T7, T10, T12, T13, T14, T15, T17, T19, T22, T23</code>) agora exibem um carrossel ao vivo dos seus <b>Filmes e Séries</b>.</li>
+        <li><b>Clique e assista:</b> filtros rápidos (<code>Todos</code>, <code>Filmes</code>, <code>Séries</code>), selos <code>FILME</code> / <code>SÉRIE</code>, nota <code>★</code> e abertura direta dos detalhes ao clicar ou apertar OK no controle.</li>
+        <li><b>Tema Global sincronizado:</b> <b>Ajustes</b>, <b>Canais</b>, <b>Filmes</b>, <b>Séries</b>, <b>Detalhes</b>, <b>Busca</b> e <b>Playlists</b> seguem automaticamente o tema escolhido na tela inicial.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
       <h3>🎨 9 Temas Exclusivos (Zero Repetidos)</h3>
       <ul>
-        <li><b>Tema 8</b> — <code>Esmeralda Matrix</code> (Bento Hero dividido)</li>
+        <li><b>Tema 8</b> — <code>Esmeralda Matrix</code> (Split Bento Hero)</li>
         <li><b>Tema 9</b> — <code>Cinema Crimson</code> (3 pôsteres + dock flutuante)</li>
         <li><b>Tema 11</b> — <code>Ouro Imperial</code> (Sidebar executiva + relógio gigante)</li>
         <li><b>Tema 18</b> — <code>Aurora Cyber</code> (Grade panorâmica 2×2 neon)</li>
@@ -89,10 +89,10 @@ Agora, ao escolher qualquer tema para a tela inicial (ex.: **Tema 24 Neon Glow**
 | O que muda na prática | Versão Original (com Painel PHP) | **IBO Player Pro — Local Edition** |
 | :--- | :---: | :---: |
 | Hospedar servidor PHP ou ativar MAC/Chave | ❌ Obrigatório | ✅ **Zero servidor — tudo salvo no aparelho** |
+| Espaços de anúncios nos temas com barra | ⚠️ Banner do painel | ✅ **Catálogo clicável de Filmes & Séries da sua lista** |
 | Adicionar / editar listas **Xtream Codes** e **Link M3U** | ⚠️ Pelo site externo | ✅ **Abas nativas no app + conexão automática** |
-| **Continuar assistindo** + marcação **`✓ Assistido`** | ❌ Limitado / perdia posição | ✅ **Categoria no topo de Filmes & Séries + salva a partir de 5s** |
-| Troca de **26 temas** com prévia visual | ❌ Apenas pelo painel | ✅ **Galeria com fotos reais + Tema 24 Neon Glow** |
-| Telas iniciais confortáveis no **Celular** + **Android TV** | ⚠️ Pequeno no celular | ✅ **Ampliado no celular + banner 16:9 HD na TV** |
+| **Continuar assistindo** + marcação **`✓ Assistido`** | ❌ Limitado / perdia posição | ✅ **Categoria fixa no topo + salva a partir de 5s** |
+| **26 temas únicos** com prévia visual + **Tema Global** | ❌ Apenas pelo painel | ✅ **Galeria com 26 fotos + Ajustes e Catálogos sincronizados** |
 | **Atualização automática (OTA)** | ❌ Reinstalação manual | ✅ **Notifica, baixa e atualiza por cima via GitHub Releases** |
 
 ---
@@ -107,8 +107,8 @@ Agora, ao escolher qualquer tema para a tela inicial (ex.: **Tema 24 Neon Glow**
 <br />
 
 > [!TIP]
-> **Já tem uma versão antiga nossa instalada (`v4.2` → `v4.8`)?**
-> Basta abrir o app! O atualizador OTA verifica automaticamente a última release aqui no GitHub e atualiza por cima **sem apagar suas listas M3U/Xtream, tema selecionado, favoritos nem progresso assistido**.
+> **Já tem uma versão anterior nossa instalada?**
+> Basta abrir o app! O atualizador OTA detecta automaticamente a **`v5.0`** e atualiza por cima **sem apagar suas listas M3U/Xtream, tema selecionado, favoritos nem progresso assistido**.
 
 ---
 
@@ -149,26 +149,53 @@ Agora, ao escolher qualquer tema para a tela inicial (ex.: **Tema 24 Neon Glow**
 ---
 
 <a id="download"></a>
-## ⬇️ Download do APK Universal
+## ⬇️ Download da Versão Atual (`v5.0`)
 
-Um único arquivo `.apk` assinado funciona em **Celulares Android**, **Tablets**, **TV Box**, **Fire TV Stick**, **Android TV** e **Projetores** (Android 5.0 ao 15+).
+Um único arquivo `.apk` universal assinado funciona em **Celulares Android**, **Tablets**, **TV Box**, **Fire TV Stick**, **Android TV** e **Projetores** (Android 5.0 ao 15+).
 
-| Versão | Destaques | Download Direto | Release |
-| :--- | :--- | :---: | :---: |
-| **`v4.9`** ![Mais Recente](https://img.shields.io/badge/ATUAL-FF2A55?style=flat-square) | **Tema Global (Ajustes & Catálogos)** + **8 novos temas únicos** (zero duplicatas nos 26 temas) | [![Baixar v4.9](https://img.shields.io/badge/Baixar-v4.9%20APK-FF2A55?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.9/IBO-Player-Pro-v4.9.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.9) |
-| **`v4.8`** | **Tema 24 Neon Glow** + **Galeria Visual com Fotos dos 26 Temas** | [![Baixar v4.8](https://img.shields.io/badge/Baixar-v4.8%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.8/IBO-Player-Pro-v4.8.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.8) |
-| **`v4.7`** | Correção de estabilidade (`onResume`) ao abrir Filmes e Séries | [![Baixar v4.7](https://img.shields.io/badge/Baixar-v4.7%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.7/IBO-Player-Pro-v4.7.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.7) |
-| **`v4.6`** | Categoria **Continuar assistindo** + retomada 5s + selos **`✓ Assistido`** | [![Baixar v4.6](https://img.shields.io/badge/Baixar-v4.6%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.6/IBO-Player-Pro-v4.6.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.6) |
-| **`v4.5`** | Remoção de textos MAC/Chave + telas maiores no celular + fontes ampliadas | [![Baixar v4.5](https://img.shields.io/badge/Baixar-v4.5%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.5/IBO-Player-Pro-v4.5.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.5) |
-| **`v4.4`** | Login completo **Xtream Codes** e **Link M3U** + conexão automática | [![Baixar v4.4](https://img.shields.io/badge/Baixar-v4.4%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.4/IBO-Player-Pro-v4.4.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.4) |
-| **`v4.3`** | Identidade oficial **IBO Player Pro** + seletor dos 26 temas em Ajustes | [![Baixar v4.3](https://img.shields.io/badge/Baixar-v4.3%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.3/IBO-Player-Pro-v4.3.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.3) |
-| **`v4.2`** | Primeira edição 100% independente (sem PHP) + motor OTA | [![Baixar v4.2](https://img.shields.io/badge/Baixar-v4.2%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.2/IBO-26-Temas-v4.2.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.2) |
+<div align="center">
+  <br />
+  <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v5.0/IBO-Player-Pro-v5.0.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20IBO%20PLAYER%20PRO%20v5.0-APK%20Universal%20Assinado-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar IBO Player Pro v5.0 APK" height="48" />
+  </a>
+  <br /><br />
+  <sub>Mantemos apenas a versão mais recente publicada nas Releases do GitHub para garantir sempre a build mais estável e segura.</sub>
+</div>
+
+---
+
+<a id="log-de-edicoes"></a>
+## 📋 Log de Edições
+
+| Versão | Code | Principais Mudanças |
+| :---: | :---: | :--- |
+| **`v5.0`** ![Atual](https://img.shields.io/badge/ATUAL-10B981?style=flat-square) | `50` | **Catálogo clicável de Filmes & Séries** substituindo os espaços de anúncios em todos os temas com barra/painel (clique direto para abrir o filme ou série, com filtros `Todos / Filmes / Séries` e suporte a D-Pad TV) + janela **Apoiar o Editor** e botão dedicado em **Configurações** usando as mesmas chaves do FluxTube. |
+| **`v4.9`** | `49` | **Motor de Tema Global (`GlobalThemeManager`)** sincronizando Ajustes e todos os Catálogos com o tema escolhido na tela inicial + substituição dos **8 temas repetidos** por 8 layouts exclusivos (`Esmeralda Matrix`, `Cinema Crimson`, `Ouro Imperial`, `Aurora Cyber`, `Oceano Glass`, `Pôr do Sol AMOLED`, `Apple TV Minimal` e `Roxo Synthwave`). |
+| **`v4.8`** | `48` | Novo **Tema 24 — Neon Glow** (degradês luminosos, relógio/data ao vivo, busca global e rodapé em vidro fosco) + **Galeria Visual com fotos 16:9 dos 26 temas** nas Configurações e no cartão Temas. |
+| **`v4.7`** | `47` | Correção definitiva do fechamento inesperado (`VerifyError` em `FragmentActivity.onResume()`) ao abrir Filmes, Séries, detalhes e episódios + atualização instantânea na grade de categorias. |
+| **`v4.6`** | `46` | Nova categoria fixa **Continuar assistindo** no topo de Filmes e Séries, salvamento a partir de 5 segundos, diálogo de retomada com tempo exato, botões dinâmicos `Continuar (MM:SS)` / `Continuar (T1 · E3)`, barras de progresso e marcação verde **`✓ Assistido`**. |
+| **`v4.5`** | `45` | Remoção de todos os textos de Endereço MAC e Chave do dispositivo, ampliação automática das telas iniciais no modo celular e aumento equilibrado de fontes. |
+| **`v4.4`** | `44` | Restauração completa das abas **Xtream Codes** e **Link M3U** no login/cadastro, botões diretos na tela inicial, conexão automática após salvar e normalização inteligente de URLs. |
+| **`v4.3`** | `43` | Identidade visual oficial **IBO Player Pro** (ícone, logo transparente, banner TV 16:9), nome padronizado nos 13 idiomas e seletor de 26 temas nas Configurações. |
+| **`v4.2`** | `42` | Independência total do painel PHP, gerenciador local de playlists, 13 idiomas offline, 26 temas offline e motor de Auto-Update OTA. |
+
+---
+
+<a id="apoiar"></a>
+## ❤️ Apoiar o Editor
+
+O **IBO Player Pro — Local Edition** é mantido de forma gratuita e sem anúncios por **Mark ([@MarkMartinns](https://github.com/MarkMartinns))**. Você também pode acessar as chaves diretamente dentro do app em **Configurações → Apoiar o Editor** (cópia em 1 toque):
+
+| Moeda / Rede | Endereço (mesmas chaves do FluxTube) |
+| :--- | :--- |
+| **USDT (Ethereum ERC-20)** | `0x657d8ad06ef005e590d865deb250c132d6b41881` |
+| **Bitcoin (BTC)** | `14jUUczHn9KrGJNCuFCR6GaEXgsUniri46` |
 
 ---
 
 <a id="ota"></a>
-<details open>
-  <summary><b>🔄 Auto-Update OTA &amp; Como Publicar uma Nova Versão</b></summary>
+<details>
+  <summary><b>🔄 Auto-Update OTA &amp; Compilação Local</b></summary>
   <br />
   <div align="center">
     <img src="docs/assets/ibo-ota-pipeline.svg" alt="Fluxo automático de build no GitHub Actions e atualização OTA no APK" width="100%" />
@@ -176,32 +203,11 @@ Um único arquivo `.apk` assinado funciona em **Celulares Android**, **Tablets**
   <br />
   <ul>
     <li>O app consulta automaticamente <code>/repos/MarkMartinns/Ibo-Player-Local/releases/latest</code> ao iniciar (e manualmente em <b>Configurações → Atualizar</b>).</li>
-    <li>A keystore de assinatura fica protegida exclusivamente nos <b>GitHub Actions Secrets</b> — garantindo assinatura idêntica em toda release para atualizar por cima sem perda de dados.</li>
-    <li>Para lançar uma atualização: abra <b>Actions → <a href="https://github.com/MarkMartinns/Ibo-Player-Local/actions/workflows/release-apk.yml">Build &amp; Release Signed APK</a> → Run workflow</b>, informe um <code>version_code</code> maior que o atual (ex.: <code>50</code>), o <code>version_name</code> (ex.: <code>5.0</code>) e as <code>release_notes</code>.</li>
+    <li>A keystore de assinatura fica protegida exclusivamente nos <b>GitHub Actions Secrets</b> — garantindo atualização por cima sem perda de dados.</li>
   </ul>
-</details>
-
-<details>
-  <summary><b>📋 Histórico Detalhado de Mudanças (v4.2 → v4.9)</b></summary>
-  <br />
-  <ul>
-    <li><b>v4.9 (code 49):</b> Novo motor <b>GlobalThemeManager</b> que aplica o tema escolhido na tela inicial em <b>todo o aplicativo</b> (Ajustes, Canais, Filmes, Séries, Categorias, Detalhes, Episódios, Busca e Playlists) + substituição dos <b>8 temas repetidos</b> por 8 novos layouts exclusivos (<code>Esmeralda Matrix</code>, <code>Cinema Crimson</code>, <code>Ouro Imperial</code>, <code>Aurora Cyber</code>, <code>Oceano Glass</code>, <code>Pôr do Sol AMOLED</code>, <code>Apple TV Minimal</code> e <code>Roxo Synthwave</code>) com prévias atualizadas.</li>
-    <li><b>v4.8 (code 48):</b> Novo <b>Tema 24 — Neon Glow</b> (fundo escuro neon, 4 cartões em degradê luminoso, relógio/data ao vivo, busca global, rodapé vidro fosco e foco animado) + nova <b>Galeria Visual com fotos de prévia dos 26 temas</b> nas Configurações e no cartão Temas.</li>
-    <li><b>v4.7 (code 47):</b> Correção do fechamento inesperado (<code>VerifyError</code> em <code>FragmentActivity.onResume()</code>) ao abrir Filmes, Séries, detalhes e episódios + atualização instantânea na grade de categorias (<code>CategoryActivity</code>).</li>
-    <li><b>v4.6 (code 46):</b> Nova categoria <b>Continuar assistindo</b> fixa no topo de Filmes e Séries, salvamento a partir de 5 segundos, diálogo de retomada com horário exato, botões dinâmicos <code>Continuar (MM:SS)</code> / <code>Continuar (T1 · E3)</code>, barras de progresso e marcação verde <code>✓ Assistido</code>.</li>
-    <li><b>v4.5 (code 45):</b> Remoção de todos os textos de Endereço MAC e Chave do dispositivo, ampliação automática dos 26 temas no modo celular e aumento equilibrado de fontes em todo o app.</li>
-    <li><b>v4.4 (code 44):</b> Restauração completa das abas <b>Xtream Codes</b> e <b>Link M3U</b> no login/cadastro, botões diretos na tela inicial, conexão automática após salvar e normalização de URLs.</li>
-    <li><b>v4.3 (code 43):</b> Identidade visual oficial <b>IBO Player Pro</b> (ícone, logo transparente, banner TV 16:9), nome padronizado nos 13 idiomas e seletor de 26 temas nas Configurações.</li>
-    <li><b>v4.2 (code 42):</b> Independência total do painel PHP, gerenciador local de playlists, 13 idiomas offline, 26 temas offline e motor de Auto-Update OTA.</li>
-  </ul>
-</details>
-
-<details>
-  <summary><b>💻 Compilação Local (Windows / PowerShell)</b></summary>
-  <br />
 
 ```powershell
-# Recompilar classes Java (atualizador, modo local, progresso, Tema 24 e galeria visual) -> smali
+# Recompilar classes Java -> smali_classes4
 powershell -ExecutionPolicy Bypass -File .\scripts\compile-updater.ps1
 
 # Recompilar APK, aplicar zipalign, assinar com keystore local e validar assinatura

@@ -2,6 +2,9 @@ package com.flextv.livestore.models;
 public class MovieModel {
     public String getName() { return ""; }
     public String getStream_id() { return ""; }
+    public String getStream_icon() { return ""; }
+    public String getCategory_name() { return ""; }
+    public String getRating() { return ""; }
     public String getTmdb_id() { return ""; }
     public long getTime() { return 0L; }
     public int getPro() { return 0; }

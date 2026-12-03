@@ -8,6 +8,7 @@ import android.view.KeyEvent;
 import android.view.View;
 public class Activity extends Context {
     public Context getApplicationContext() { return null; }
+    public Object getSystemService(String name) { return null; }
     public android.content.pm.PackageManager getPackageManager() { return null; }
     public String getPackageName() { return null; }
     public java.io.File getExternalFilesDir(String type) { return null; }

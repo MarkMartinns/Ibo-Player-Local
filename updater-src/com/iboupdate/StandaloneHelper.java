@@ -66,7 +66,7 @@ public class StandaloneHelper {
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"4.9\","
+                    + "\"app_version\":\"5.0\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","
@@ -126,6 +126,11 @@ public class StandaloneHelper {
             return;
         }
         try {
+            // Substitui antigos banners de anúncio de painel por catálogo clicável de Filmes & Séries
+            HomeCatalogBannerHelper.attachOrRefresh(activity);
+            // Janela periódica respeitosa de apoio ao editor (mesma agenda do FluxTube)
+            SupportEditorDialog.maybeShowPeriodicPrompt(activity);
+
             if (Theme24Helper.setupIfTheme24(activity)) {
                 return;
             }
