@@ -68,7 +68,7 @@
 .method private static applyHomeMobileScale(Landroid/app/Activity;Landroid/view/ViewGroup;I)V
     .locals 17
 
-    .line 148
+    .line 151
     move-object/from16 v0, p1
 
     move/from16 v1, p2
@@ -88,7 +88,7 @@
 
     goto/16 :goto_c
 
-    .line 151
+    .line 154
     :cond_0
     const/4 v2, 0x0
 
@@ -96,36 +96,36 @@
 
     move-result-object v3
 
-    .line 152
+    .line 155
     instance-of v4, v3, Landroid/view/ViewGroup;
 
     if-nez v4, :cond_1
 
-    .line 153
+    .line 156
     return-void
 
-    .line 155
+    .line 158
     :cond_1
     check-cast v3, Landroid/view/ViewGroup;
 
-    .line 156
+    .line 159
     invoke-virtual {v3}, Landroid/view/ViewGroup;->getWidth()I
 
     move-result v4
 
-    .line 157
+    .line 160
     invoke-virtual {v3}, Landroid/view/ViewGroup;->getHeight()I
 
     move-result v5
 
-    .line 158
+    .line 161
     if-lez v4, :cond_22
 
     if-gtz v5, :cond_2
 
     goto/16 :goto_b
 
-    .line 170
+    .line 173
     :cond_2
     invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -135,7 +135,7 @@
 
     move-result-object v0
 
-    .line 171
+    .line 174
     if-eqz v0, :cond_3
 
     iget v1, v0, Landroid/util/DisplayMetrics;->density:F
@@ -153,7 +153,7 @@
     :cond_3
     const/high16 v0, 0x40000000    # 2.0f
 
-    .line 172
+    .line 175
     :goto_0
     const/high16 v1, 0x42500000    # 52.0f
 
@@ -163,10 +163,10 @@
 
     move-result v1
 
-    .line 173
+    .line 176
     nop
 
-    .line 176
+    .line 179
     const/4 v6, 0x0
 
     const/4 v7, 0x0
@@ -186,12 +186,12 @@
 
     if-ge v6, v8, :cond_b
 
-    .line 177
+    .line 180
     invoke-virtual {v3, v6}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v8
 
-    .line 178
+    .line 181
     if-eqz v8, :cond_a
 
     invoke-virtual {v8}, Landroid/view/View;->getVisibility()I
@@ -200,33 +200,33 @@
 
     if-eqz v15, :cond_4
 
-    .line 179
+    .line 182
     goto/16 :goto_2
 
-    .line 181
+    .line 184
     :cond_4
     invoke-virtual {v8}, Landroid/view/View;->getId()I
 
     move-result v15
 
-    .line 182
+    .line 185
     if-ne v15, v10, :cond_5
 
-    .line 183
+    .line 186
     goto/16 :goto_2
 
-    .line 185
+    .line 188
     :cond_5
     invoke-virtual {v8}, Landroid/view/View;->getWidth()I
 
     move-result v10
 
-    .line 186
+    .line 189
     invoke-virtual {v8}, Landroid/view/View;->getHeight()I
 
     move-result v2
 
-    .line 188
+    .line 191
     int-to-float v12, v10
 
     int-to-float v11, v4
@@ -247,10 +247,10 @@
 
     if-ltz v11, :cond_6
 
-    .line 189
+    .line 192
     goto/16 :goto_2
 
-    .line 192
+    .line 195
     :cond_6
     invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -260,7 +260,7 @@
 
     move-result-object v11
 
-    .line 193
+    .line 196
     const-string v12, "mATVView"
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -287,7 +287,7 @@
 
     if-gez v16, :cond_8
 
-    .line 194
+    .line 197
     const v2, 0x3e6147ae    # 0.22f
 
     mul-float v2, v2, v13
@@ -300,15 +300,15 @@
 
     move-result v2
 
-    .line 195
+    .line 198
     cmpl-float v9, v2, v9
 
     if-lez v9, :cond_7
 
-    .line 196
+    .line 199
     invoke-static {v8, v2, v2}, Lcom/iboupdate/StandaloneHelper;->scaleSingleViewBounds(Landroid/view/View;FF)V
 
-    .line 197
+    .line 200
     invoke-virtual {v8}, Landroid/view/View;->getTop()I
 
     move-result v9
@@ -321,7 +321,7 @@
 
     add-int/2addr v9, v2
 
-    .line 198
+    .line 201
     invoke-virtual {v8}, Landroid/view/View;->getTop()I
 
     move-result v2
@@ -336,10 +336,10 @@
 
     if-le v9, v7, :cond_7
 
-    .line 199
+    .line 202
     move v7, v9
 
-    .line 202
+    .line 205
     :cond_7
     goto :goto_2
 
@@ -358,28 +358,28 @@
 
     if-gt v2, v1, :cond_7
 
-    .line 204
+    .line 207
     nop
 
-    .line 205
+    .line 208
     const v9, 0x3fb9999a    # 1.45f
 
     invoke-static {v8, v9, v9, v14}, Lcom/iboupdate/StandaloneHelper;->scaleViewTree(Landroid/view/View;FFZ)V
 
-    .line 206
+    .line 209
     invoke-virtual {v8}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v9
 
-    .line 207
+    .line 210
     instance-of v10, v9, Landroid/view/ViewGroup$MarginLayoutParams;
 
     if-eqz v10, :cond_9
 
-    .line 208
+    .line 211
     check-cast v9, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 209
+    .line 212
     const/high16 v10, 0x41000000    # 8.0f
 
     mul-float v11, v0, v10
@@ -388,7 +388,7 @@
 
     move-result v10
 
-    .line 210
+    .line 213
     invoke-virtual {v8}, Landroid/view/View;->getTop()I
 
     move-result v11
@@ -399,13 +399,13 @@
 
     if-ge v11, v10, :cond_9
 
-    .line 211
+    .line 214
     iput v10, v9, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 212
+    .line 215
     invoke-virtual {v8, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 215
+    .line 218
     :cond_9
     invoke-virtual {v8}, Landroid/view/View;->getTop()I
 
@@ -435,7 +435,7 @@
 
     add-int/2addr v9, v2
 
-    .line 216
+    .line 219
     invoke-virtual {v8}, Landroid/view/View;->getTop()I
 
     move-result v2
@@ -452,10 +452,10 @@
 
     if-le v9, v7, :cond_a
 
-    .line 217
+    .line 220
     move v7, v9
 
-    .line 176
+    .line 179
     :cond_a
     :goto_2
     add-int/lit8 v6, v6, 0x1
@@ -464,7 +464,7 @@
 
     goto/16 :goto_1
 
-    .line 222
+    .line 225
     :cond_b
     int-to-float v2, v5
 
@@ -478,18 +478,18 @@
 
     if-le v7, v6, :cond_c
 
-    .line 223
+    .line 226
     invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
     move-result v7
 
-    .line 227
+    .line 230
     :cond_c
     invoke-virtual {v3, v10}, Landroid/view/ViewGroup;->findViewById(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 228
+    .line 231
     instance-of v6, v2, Landroid/view/ViewGroup;
 
     const/high16 v8, 0x3f800000    # 1.0f
@@ -502,7 +502,7 @@
 
     if-nez v6, :cond_19
 
-    .line 229
+    .line 232
     invoke-virtual {v2}, Landroid/view/View;->getWidth()I
 
     move-result v6
@@ -515,22 +515,22 @@
 
     if-lez v6, :cond_19
 
-    .line 230
+    .line 233
     invoke-virtual {v2}, Landroid/view/View;->getWidth()I
 
     move-result v1
 
-    .line 231
+    .line 234
     invoke-virtual {v2}, Landroid/view/View;->getHeight()I
 
     move-result v6
 
-    .line 232
+    .line 235
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v10
 
-    .line 233
+    .line 236
     if-eqz v10, :cond_d
 
     iget v11, v10, Landroid/view/ViewGroup$LayoutParams;->width:I
@@ -556,7 +556,7 @@
     :cond_f
     const/4 v14, 0x0
 
-    .line 236
+    .line 239
     :goto_3
     if-lez v7, :cond_10
 
@@ -581,7 +581,7 @@
 
     move-result v7
 
-    .line 237
+    .line 240
     :goto_4
     const/high16 v11, 0x41400000    # 12.0f
 
@@ -591,14 +591,14 @@
 
     move-result v11
 
-    .line 238
+    .line 241
     int-to-float v4, v4
 
     const v12, 0x3f6e147b    # 0.93f
 
     mul-float v4, v4, v12
 
-    .line 239
+    .line 242
     sub-int/2addr v5, v7
 
     sub-int/2addr v5, v11
@@ -609,25 +609,25 @@
 
     mul-float v5, v5, v7
 
-    .line 241
+    .line 244
     if-nez v14, :cond_16
 
-    .line 242
+    .line 245
     int-to-float v1, v1
 
     div-float/2addr v4, v1
 
-    .line 243
+    .line 246
     int-to-float v1, v6
 
     div-float/2addr v5, v1
 
-    .line 244
+    .line 247
     invoke-static {v4, v5}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
 
-    .line 245
+    .line 248
     const/high16 v4, 0x3fe00000    # 1.75f
 
     cmpl-float v5, v1, v4
@@ -636,68 +636,68 @@
 
     const/high16 v1, 0x3fe00000    # 1.75f
 
-    .line 247
+    .line 250
     :cond_11
     cmpl-float v4, v1, v9
 
     if-lez v4, :cond_15
 
-    .line 248
+    .line 251
     instance-of v4, v10, Landroid/view/ViewGroup$MarginLayoutParams;
 
     if-eqz v4, :cond_14
 
-    .line 249
+    .line 252
     check-cast v10, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 250
+    .line 253
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
     move-result v4
 
-    .line 251
+    .line 254
     iget v5, v10, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
     if-le v5, v4, :cond_12
 
-    .line 252
+    .line 255
     iput v4, v10, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 254
+    .line 257
     :cond_12
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
     move-result v0
 
-    .line 255
+    .line 258
     iget v4, v10, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     if-le v4, v0, :cond_13
 
-    .line 256
+    .line 259
     iput v0, v10, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 258
+    .line 261
     :cond_13
     invoke-virtual {v2, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 260
+    .line 263
     :cond_14
     const/4 v0, 0x0
 
     invoke-static {v2, v1, v1, v0}, Lcom/iboupdate/StandaloneHelper;->scaleViewTree(Landroid/view/View;FFZ)V
 
-    .line 262
+    .line 265
     :cond_15
     goto :goto_6
 
-    .line 263
+    .line 266
     :cond_16
     int-to-float v0, v6
 
     div-float/2addr v5, v0
 
-    .line 264
+    .line 267
     const v0, 0x3fb9999a    # 1.45f
 
     cmpl-float v1, v5, v0
@@ -711,7 +711,7 @@
     :cond_17
     move v11, v5
 
-    .line 265
+    .line 268
     :goto_5
     const v0, 0x3f87ae14    # 1.06f
 
@@ -719,17 +719,17 @@
 
     if-lez v0, :cond_18
 
-    .line 266
+    .line 269
     const/4 v0, 0x0
 
     invoke-static {v2, v8, v11, v0}, Lcom/iboupdate/StandaloneHelper;->scaleViewTree(Landroid/view/View;FFZ)V
 
-    .line 269
+    .line 272
     :cond_18
     :goto_6
     goto :goto_a
 
-    .line 271
+    .line 274
     :cond_19
     const/4 v0, 0x0
 
@@ -740,12 +740,12 @@
 
     if-ge v0, v2, :cond_21
 
-    .line 272
+    .line 275
     invoke-virtual {v3, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 273
+    .line 276
     if-eqz v2, :cond_1f
 
     invoke-virtual {v2}, Landroid/view/View;->getVisibility()I
@@ -758,13 +758,13 @@
 
     goto :goto_9
 
-    .line 274
+    .line 277
     :cond_1a
     invoke-virtual {v2}, Landroid/view/View;->getId()I
 
     move-result v4
 
-    .line 275
+    .line 278
     const v5, 0x7f0b0245
 
     if-eq v4, v5, :cond_1d
@@ -793,13 +793,13 @@
 
     goto :goto_8
 
-    .line 280
+    .line 283
     :cond_1b
     const v5, 0x7f0b0439
 
     if-ne v4, v5, :cond_1c
 
-    .line 281
+    .line 284
     const/high16 v4, 0x3fa00000    # 1.25f
 
     const/4 v5, 0x0
@@ -808,17 +808,17 @@
 
     goto :goto_9
 
-    .line 280
+    .line 283
     :cond_1c
     const/4 v5, 0x0
 
     goto :goto_9
 
-    .line 275
+    .line 278
     :cond_1d
     const/4 v5, 0x0
 
-    .line 277
+    .line 280
     :goto_8
     invoke-virtual {v2}, Landroid/view/View;->getWidth()I
 
@@ -832,7 +832,7 @@
 
     if-le v4, v1, :cond_20
 
-    .line 278
+    .line 281
     :cond_1e
     const v4, 0x3faccccd    # 1.35f
 
@@ -840,33 +840,33 @@
 
     goto :goto_9
 
-    .line 273
+    .line 276
     :cond_1f
     const/4 v5, 0x0
 
-    .line 271
+    .line 274
     :cond_20
     :goto_9
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_7
 
-    .line 286
+    .line 289
     :cond_21
     :goto_a
     invoke-virtual {v3}, Landroid/view/ViewGroup;->requestLayout()V
 
-    .line 288
+    .line 291
     goto :goto_d
 
-    .line 159
+    .line 162
     :cond_22
     :goto_b
     const/4 v2, 0x4
 
     if-ge v1, v2, :cond_23
 
-    .line 160
+    .line 163
     new-instance v2, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -887,20 +887,20 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 167
+    .line 170
     :cond_23
     return-void
 
-    .line 149
+    .line 152
     :cond_24
     :goto_c
     return-void
 
-    .line 287
+    .line 290
     :catch_0
     move-exception v0
 
-    .line 289
+    .line 292
     :goto_d
     return-void
 .end method
@@ -909,7 +909,7 @@
     .locals 2
 
     .line 125
-    if-eqz p0, :cond_3
+    if-eqz p0, :cond_4
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
@@ -922,7 +922,7 @@
     .line 129
     :cond_0
     :try_start_0
-    invoke-static {p0}, Lcom/flextv/livestore/helper/GetSharedInfo;->isTVDevice(Landroid/content/Context;)Z
+    invoke-static {p0}, Lcom/iboupdate/Theme24Helper;->setupIfTheme24(Landroid/app/Activity;)Z
 
     move-result v0
 
@@ -933,22 +933,33 @@
 
     .line 132
     :cond_1
+    invoke-static {p0}, Lcom/flextv/livestore/helper/GetSharedInfo;->isTVDevice(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    .line 133
+    return-void
+
+    .line 135
+    :cond_2
     const v0, 0x1020002
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 133
+    .line 136
     instance-of v1, v0, Landroid/view/ViewGroup;
 
-    if-nez v1, :cond_2
+    if-nez v1, :cond_3
 
-    .line 134
+    .line 137
     return-void
 
-    .line 136
-    :cond_2
+    .line 139
+    :cond_3
     new-instance v1, Lcom/iboupdate/StandaloneHelper$1;
 
     invoke-direct {v1, p0, v0}, Lcom/iboupdate/StandaloneHelper$1;-><init>(Landroid/app/Activity;Landroid/view/View;)V
@@ -957,19 +968,19 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 143
+    .line 146
     goto :goto_0
 
-    .line 142
+    .line 145
     :catch_0
     move-exception p0
 
-    .line 144
+    .line 147
     :goto_0
     return-void
 
     .line 126
-    :cond_3
+    :cond_4
     :goto_1
     return-void
 .end method
@@ -1008,7 +1019,7 @@
     .line 76
     const-class v4, Lcom/flextv/livestore/models/AppInfoModel;
 
-    const-string v5, "{\"mac_registered\":true,\"is_google_pay\":true,\"is_trial\":0,\"expire_date\":\"2099-12-31\",\"mac_address\":\"\",\"device_key\":\"\",\"pin\":\"0000\",\"parent_control\":\"0000\",\"parent_synced\":1,\"price\":\"0\",\"app_version\":\"4.7\",\"apk_link\":\"\",\"home_url1\":\"\",\"home_url2\":\"\",\"theme\":\"1\",\"urls\":[]}"
+    const-string v5, "{\"mac_registered\":true,\"is_google_pay\":true,\"is_trial\":0,\"expire_date\":\"2099-12-31\",\"mac_address\":\"\",\"device_key\":\"\",\"pin\":\"0000\",\"parent_control\":\"0000\",\"parent_synced\":1,\"price\":\"0\",\"app_version\":\"4.8\",\"apk_link\":\"\",\"home_url1\":\"\",\"home_url2\":\"\",\"theme\":\"1\",\"urls\":[]}"
 
     invoke-virtual {v1, v5, v4}, Lcom/google/gson/Gson;->fromJson(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
 
@@ -1236,7 +1247,7 @@
 .method private static isUtilityOrCardButton(I)Z
     .locals 1
 
-    .line 292
+    .line 295
     const v0, 0x7f0b022f
 
     if-eq p0, v0, :cond_1
@@ -1297,7 +1308,7 @@
         }
     .end annotation
 
-    .line 360
+    .line 363
     sget-object v0, Lcom/iboupdate/StandaloneHelper;->sCachedLanguages:Ljava/util/List;
 
     if-eqz v0, :cond_0
@@ -1310,24 +1321,24 @@
 
     if-lez v0, :cond_0
 
-    .line 361
+    .line 364
     sget-object p0, Lcom/iboupdate/StandaloneHelper;->sCachedLanguages:Ljava/util/List;
 
     return-object p0
 
-    .line 363
+    .line 366
     :cond_0
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 364
-    nop
-
-    .line 365
-    nop
-
     .line 367
+    nop
+
+    .line 368
+    nop
+
+    .line 370
     const/4 v1, 0x0
 
     :try_start_0
@@ -1344,7 +1355,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_5
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 368
+    .line 371
     :try_start_1
     new-instance v2, Ljava/io/BufferedReader;
 
@@ -1359,13 +1370,13 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_4
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 369
+    .line 372
     :try_start_2
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 371
+    .line 374
     :goto_0
     invoke-virtual {v2}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -1373,18 +1384,18 @@
 
     if-eqz v3, :cond_1
 
-    .line 372
+    .line 375
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     goto :goto_0
 
-    .line 374
+    .line 377
     :cond_1
     new-instance v3, Lcom/google/gson/Gson;
 
     invoke-direct {v3}, Lcom/google/gson/Gson;-><init>()V
 
-    .line 375
+    .line 378
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
@@ -1397,14 +1408,14 @@
 
     check-cast v1, [Lcom/flextv/livestore/models/LanguageModel;
 
-    .line 376
+    .line 379
     if-eqz v1, :cond_2
 
     array-length v3, v1
 
     if-lez v3, :cond_2
 
-    .line 377
+    .line 380
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
@@ -1416,7 +1427,7 @@
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_3
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 378
+    .line 381
     :try_start_3
     sput-object v3, Lcom/iboupdate/StandaloneHelper;->sCachedLanguages:Ljava/util/List;
     :try_end_3
@@ -1427,7 +1438,7 @@
 
     goto :goto_1
 
-    .line 380
+    .line 383
     :catch_0
     move-exception v1
 
@@ -1435,7 +1446,7 @@
 
     goto :goto_4
 
-    .line 384
+    .line 387
     :cond_2
     :goto_1
     :try_start_4
@@ -1443,14 +1454,14 @@
     :try_end_4
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_1
 
-    .line 386
+    .line 389
     goto :goto_2
 
-    .line 385
+    .line 388
     :catch_1
     move-exception v1
 
-    .line 388
+    .line 391
     :goto_2
     if-eqz p0, :cond_3
 
@@ -1461,31 +1472,31 @@
 
     goto :goto_3
 
-    .line 389
+    .line 392
     :catch_2
     move-exception p0
 
-    .line 391
+    .line 394
     goto :goto_7
 
-    .line 390
+    .line 393
     :cond_3
     :goto_3
     goto :goto_7
 
-    .line 380
+    .line 383
     :catch_3
     move-exception v1
 
     goto :goto_4
 
-    .line 383
+    .line 386
     :catchall_0
     move-exception v0
 
     goto :goto_8
 
-    .line 380
+    .line 383
     :catch_4
     move-exception v2
 
@@ -1497,7 +1508,7 @@
 
     goto :goto_4
 
-    .line 383
+    .line 386
     :catchall_1
     move-exception v0
 
@@ -1505,7 +1516,7 @@
 
     goto :goto_8
 
-    .line 380
+    .line 383
     :catch_5
     move-exception p0
 
@@ -1515,14 +1526,14 @@
 
     move-object p0, v2
 
-    .line 381
+    .line 384
     :goto_4
     :try_start_6
     invoke-virtual {v1}, Ljava/lang/Exception;->printStackTrace()V
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_2
 
-    .line 384
+    .line 387
     if-eqz v2, :cond_4
 
     :try_start_7
@@ -1532,18 +1543,18 @@
 
     goto :goto_5
 
-    .line 385
+    .line 388
     :catch_6
     move-exception v1
 
     goto :goto_6
 
-    .line 386
+    .line 389
     :cond_4
     :goto_5
     nop
 
-    .line 388
+    .line 391
     :goto_6
     if-eqz p0, :cond_3
 
@@ -1554,17 +1565,17 @@
 
     goto :goto_3
 
-    .line 392
+    .line 395
     :goto_7
     return-object v0
 
-    .line 383
+    .line 386
     :catchall_2
     move-exception v0
 
     move-object v1, v2
 
-    .line 384
+    .line 387
     :goto_8
     if-eqz v1, :cond_5
 
@@ -1575,18 +1586,18 @@
 
     goto :goto_9
 
-    .line 385
+    .line 388
     :catch_7
     move-exception v1
 
     goto :goto_a
 
-    .line 386
+    .line 389
     :cond_5
     :goto_9
     nop
 
-    .line 388
+    .line 391
     :goto_a
     if-eqz p0, :cond_6
 
@@ -1597,18 +1608,18 @@
 
     goto :goto_b
 
-    .line 389
+    .line 392
     :catch_8
     move-exception p0
 
     goto :goto_c
 
-    .line 390
+    .line 393
     :cond_6
     :goto_b
     nop
 
-    .line 391
+    .line 394
     :goto_c
     throw v0
 .end method
@@ -1616,15 +1627,15 @@
 .method public static normalizePlaylistUrl(Ljava/lang/String;)Ljava/lang/String;
     .locals 13
 
-    .line 396
+    .line 399
     const-string v0, ""
 
     if-nez p0, :cond_0
 
-    .line 397
+    .line 400
     return-object v0
 
-    .line 399
+    .line 402
     :cond_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -1636,23 +1647,23 @@
 
     move-result-object p0
 
-    .line 400
+    .line 403
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
 
     if-nez v1, :cond_1
 
-    .line 401
+    .line 404
     return-object v0
 
-    .line 403
+    .line 406
     :cond_1
     invoke-virtual {p0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 404
+    .line 407
     const-string v1, "http://"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1669,7 +1680,7 @@
 
     if-nez v0, :cond_2
 
-    .line 405
+    .line 408
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1686,7 +1697,7 @@
 
     move-result-object p0
 
-    .line 407
+    .line 410
     :cond_2
     :goto_0
     const-string v0, "//get.php?"
@@ -1697,7 +1708,7 @@
 
     if-eqz v1, :cond_3
 
-    .line 408
+    .line 411
     const-string v1, "/get.php?"
 
     invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
@@ -1706,7 +1717,7 @@
 
     goto :goto_0
 
-    .line 410
+    .line 413
     :cond_3
     const/16 v0, 0x3f
 
@@ -1714,7 +1725,7 @@
 
     move-result v1
 
-    .line 411
+    .line 414
     if-lez v1, :cond_a
 
     const-string v2, "username="
@@ -1733,39 +1744,39 @@
 
     if-eqz v4, :cond_a
 
-    .line 412
+    .line 415
     const/4 v4, 0x0
 
     invoke-virtual {p0, v4, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 413
+    .line 416
     add-int/lit8 v1, v1, 0x1
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 414
+    .line 417
     const-string v6, "&"
 
     invoke-virtual {v1, v6}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v1
 
-    .line 415
+    .line 418
     nop
 
-    .line 416
+    .line 419
     nop
 
-    .line 417
+    .line 420
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 418
+    .line 421
     const/4 v7, 0x0
 
     move-object v8, v7
@@ -1777,10 +1788,10 @@
 
     if-ge v9, v10, :cond_8
 
-    .line 419
+    .line 422
     aget-object v10, v1, v9
 
-    .line 420
+    .line 423
     if-eqz v10, :cond_7
 
     invoke-virtual {v10}, Ljava/lang/String;->length()I
@@ -1791,13 +1802,13 @@
 
     goto :goto_2
 
-    .line 421
+    .line 424
     :cond_4
     invoke-virtual {v10}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
 
     move-result-object v11
 
-    .line 422
+    .line 425
     if-nez v7, :cond_5
 
     invoke-virtual {v11, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1806,12 +1817,12 @@
 
     if-eqz v12, :cond_5
 
-    .line 423
+    .line 426
     move-object v7, v10
 
     goto :goto_2
 
-    .line 424
+    .line 427
     :cond_5
     if-nez v8, :cond_6
 
@@ -1821,34 +1832,34 @@
 
     if-eqz v11, :cond_6
 
-    .line 425
+    .line 428
     move-object v8, v10
 
     goto :goto_2
 
-    .line 427
+    .line 430
     :cond_6
     invoke-interface {v6, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 418
+    .line 421
     :cond_7
     :goto_2
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_1
 
-    .line 430
+    .line 433
     :cond_8
     if-eqz v7, :cond_a
 
     if-eqz v8, :cond_a
 
-    .line 431
+    .line 434
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 432
+    .line 435
     invoke-virtual {p0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
@@ -1869,7 +1880,7 @@
 
     invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 433
+    .line 436
     nop
 
     :goto_3
@@ -1879,7 +1890,7 @@
 
     if-ge v4, v0, :cond_9
 
-    .line 434
+    .line 437
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -1892,18 +1903,18 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 433
+    .line 436
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_3
 
-    .line 436
+    .line 439
     :cond_9
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 439
+    .line 442
     :cond_a
     return-object p0
 .end method
@@ -1911,44 +1922,44 @@
 .method public static saveLocalParentPin(Lcom/flextv/livestore/dlgfragment/ParentControlDlgFragment;Ljava/lang/String;)V
     .locals 2
 
-    .line 541
+    .line 544
     if-nez p0, :cond_0
 
-    .line 542
+    .line 545
     return-void
 
-    .line 545
+    .line 548
     :cond_0
     :try_start_0
     new-instance p1, Lorg/json/JSONObject;
 
     invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
 
-    .line 546
+    .line 549
     const-string v0, "status"
 
     const/4 v1, 0x1
 
     invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 547
+    .line 550
     const/16 v0, 0xbb8
 
     invoke-virtual {p0, p1, v0}, Lcom/flextv/livestore/dlgfragment/ParentControlDlgFragment;->OnGetResponseResult(Lorg/json/JSONObject;I)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 550
+    .line 553
     goto :goto_0
 
-    .line 548
+    .line 551
     :catch_0
     move-exception p0
 
-    .line 549
+    .line 552
     invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
 
-    .line 551
+    .line 554
     :goto_0
     return-void
 .end method
@@ -1956,39 +1967,39 @@
 .method public static saveLocalPlaylist(Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
 
-    .line 507
+    .line 510
     if-nez p0, :cond_0
 
-    .line 508
+    .line 511
     return-void
 
-    .line 511
+    .line 514
     :cond_0
     :try_start_0
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->context:Landroid/content/Context;
 
-    .line 512
+    .line 515
     if-eqz v0, :cond_2
 
-    .line 513
+    .line 516
     iget-object v1, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/flextv/livestore/models/AppInfoModel;
 
     if-nez v1, :cond_1
 
-    .line 514
+    .line 517
     invoke-static {v0}, Lcom/iboupdate/StandaloneHelper;->ensureAppInfo(Landroid/content/Context;)Lcom/flextv/livestore/models/AppInfoModel;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/flextv/livestore/models/AppInfoModel;
 
-    .line 516
+    .line 519
     :cond_1
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
 
     if-nez v0, :cond_2
 
-    .line 517
+    .line 520
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->appInfoModel:Lcom/flextv/livestore/models/AppInfoModel;
 
     invoke-virtual {v0}, Lcom/flextv/livestore/models/AppInfoModel;->getResult()Ljava/util/List;
@@ -1997,11 +2008,11 @@
 
     iput-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->urlModelList:Ljava/util/List;
 
-    .line 520
+    .line 523
     :cond_2
     nop
 
-    .line 521
+    .line 524
     if-eqz p1, :cond_3
 
     invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -2026,7 +2037,7 @@
 
     if-eqz v0, :cond_4
 
-    .line 522
+    .line 525
     :cond_3
     new-instance p1, Ljava/lang/StringBuilder;
 
@@ -2050,7 +2061,7 @@
 
     move-result-object p1
 
-    .line 524
+    .line 527
     :cond_4
     if-eqz p2, :cond_5
 
@@ -2073,55 +2084,55 @@
     :cond_5
     const-string p2, "Minha Lista"
 
-    .line 525
+    .line 528
     :goto_0
     invoke-static {p3}, Lcom/iboupdate/StandaloneHelper;->normalizePlaylistUrl(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p3
 
-    .line 527
+    .line 530
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 528
+    .line 531
     const-string v1, "id"
 
     invoke-virtual {v0, v1, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 529
+    .line 532
     const-string p1, "name"
 
     invoke-virtual {v0, p1, p2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 530
+    .line 533
     const-string p1, "url"
 
     invoke-virtual {v0, p1, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 531
+    .line 534
     const/16 p1, 0x3e8
 
     invoke-virtual {p0, v0, p1}, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->OnGetResponseResult(Lorg/json/JSONObject;I)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 537
+    .line 540
     goto :goto_1
 
-    .line 532
+    .line 535
     :catch_0
     move-exception p1
 
-    .line 533
+    .line 536
     invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
 
-    .line 534
+    .line 537
     iget-object p2, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->context:Landroid/content/Context;
 
     if-eqz p2, :cond_6
 
-    .line 535
+    .line 538
     iget-object p0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->context:Landroid/content/Context;
 
     new-instance p2, Ljava/lang/StringBuilder;
@@ -2154,7 +2165,7 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 538
+    .line 541
     :cond_6
     :goto_1
     return-void
@@ -2163,17 +2174,17 @@
 .method private static scaleSingleViewBounds(Landroid/view/View;FF)V
     .locals 2
 
-    .line 298
+    .line 301
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    .line 299
+    .line 302
     if-nez v0, :cond_0
 
     return-void
 
-    .line 300
+    .line 303
     :cond_0
     iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
 
@@ -2191,7 +2202,7 @@
 
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 301
+    .line 304
     :cond_1
     iget p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
@@ -2209,18 +2220,18 @@
 
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 302
+    .line 305
     :cond_2
     invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 303
+    .line 306
     return-void
 .end method
 
 .method private static scaleViewTree(Landroid/view/View;FFZ)V
     .locals 5
 
-    .line 306
+    .line 309
     if-eqz p0, :cond_f
 
     invoke-virtual {p0}, Landroid/view/View;->getVisibility()I
@@ -2233,26 +2244,26 @@
 
     goto/16 :goto_2
 
-    .line 309
+    .line 312
     :cond_0
     const/4 v0, 0x0
 
     if-eqz p3, :cond_d
 
-    .line 310
+    .line 313
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p3
 
-    .line 311
+    .line 314
     if-eqz p3, :cond_a
 
-    .line 312
+    .line 315
     iget v1, p3, Landroid/view/ViewGroup$LayoutParams;->width:I
 
     if-lez v1, :cond_2
 
-    .line 314
+    .line 317
     const/high16 v1, 0x3f800000    # 1.0f
 
     cmpl-float v1, p1, v1
@@ -2278,7 +2289,7 @@
     :cond_1
     move v1, p1
 
-    .line 315
+    .line 318
     :goto_0
     iget v2, p3, Landroid/view/ViewGroup$LayoutParams;->width:I
 
@@ -2292,13 +2303,13 @@
 
     iput v1, p3, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    .line 317
+    .line 320
     :cond_2
     iget v1, p3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-lez v1, :cond_3
 
-    .line 318
+    .line 321
     iget v1, p3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     int-to-float v1, v1
@@ -2311,28 +2322,28 @@
 
     iput v1, p3, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 320
+    .line 323
     :cond_3
     instance-of v1, p3, Landroid/view/ViewGroup$MarginLayoutParams;
 
     if-eqz v1, :cond_9
 
-    .line 321
+    .line 324
     move-object v1, p3
 
     check-cast v1, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 322
+    .line 325
     invoke-virtual {v1}, Landroid/view/ViewGroup$MarginLayoutParams;->getMarginStart()I
 
     move-result v2
 
-    .line 323
+    .line 326
     invoke-virtual {v1}, Landroid/view/ViewGroup$MarginLayoutParams;->getMarginEnd()I
 
     move-result v3
 
-    .line 324
+    .line 327
     iget v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
     if-eqz v4, :cond_4
@@ -2349,7 +2360,7 @@
 
     iput v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 325
+    .line 328
     :cond_4
     iget v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
@@ -2367,7 +2378,7 @@
 
     iput v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    .line 326
+    .line 329
     :cond_5
     iget v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
@@ -2385,7 +2396,7 @@
 
     iput v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 327
+    .line 330
     :cond_6
     iget v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
@@ -2403,11 +2414,11 @@
 
     iput v4, v1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 328
+    .line 331
     :cond_7
     nop
 
-    .line 329
+    .line 332
     if-eqz v2, :cond_8
 
     int-to-float v2, v2
@@ -2420,7 +2431,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginStart(I)V
 
-    .line 330
+    .line 333
     :cond_8
     if-eqz v3, :cond_9
 
@@ -2434,32 +2445,32 @@
 
     invoke-virtual {v1, v2}, Landroid/view/ViewGroup$MarginLayoutParams;->setMarginEnd(I)V
 
-    .line 333
+    .line 336
     :cond_9
     invoke-virtual {p0, p3}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 335
+    .line 338
     :cond_a
     invoke-virtual {p0}, Landroid/view/View;->getPaddingLeft()I
 
     move-result p3
 
-    .line 336
+    .line 339
     invoke-virtual {p0}, Landroid/view/View;->getPaddingTop()I
 
     move-result v1
 
-    .line 337
+    .line 340
     invoke-virtual {p0}, Landroid/view/View;->getPaddingRight()I
 
     move-result v2
 
-    .line 338
+    .line 341
     invoke-virtual {p0}, Landroid/view/View;->getPaddingBottom()I
 
     move-result v3
 
-    .line 339
+    .line 342
     if-nez p3, :cond_b
 
     if-nez v1, :cond_b
@@ -2468,7 +2479,7 @@
 
     if-eqz v3, :cond_c
 
-    .line 340
+    .line 343
     :cond_b
     int-to-float p3, p3
 
@@ -2504,30 +2515,30 @@
 
     invoke-virtual {p0, p3, v1, v2, v3}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 342
+    .line 345
     :cond_c
     instance-of p3, p0, Landroid/widget/TextView;
 
     if-eqz p3, :cond_d
 
-    .line 343
+    .line 346
     move-object p3, p0
 
     check-cast p3, Landroid/widget/TextView;
 
-    .line 344
+    .line 347
     invoke-virtual {p3}, Landroid/widget/TextView;->getTextSize()F
 
     move-result v1
 
-    .line 345
+    .line 348
     const/4 v2, 0x0
 
     cmpl-float v2, v1, v2
 
     if-lez v2, :cond_d
 
-    .line 346
+    .line 349
     invoke-static {p1, p2}, Ljava/lang/Math;->max(FF)F
 
     move-result v2
@@ -2538,21 +2549,21 @@
 
     move-result v2
 
-    .line 347
+    .line 350
     mul-float v1, v1, v2
 
     invoke-virtual {p3, v0, v1}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 351
+    .line 354
     :cond_d
     instance-of p3, p0, Landroid/view/ViewGroup;
 
     if-eqz p3, :cond_e
 
-    .line 352
+    .line 355
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 353
+    .line 356
     nop
 
     :goto_1
@@ -2562,7 +2573,7 @@
 
     if-ge v0, p3, :cond_e
 
-    .line 354
+    .line 357
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object p3
@@ -2571,307 +2582,41 @@
 
     invoke-static {p3, p1, p2, v1}, Lcom/iboupdate/StandaloneHelper;->scaleViewTree(Landroid/view/View;FFZ)V
 
-    .line 353
+    .line 356
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 357
+    .line 360
     :cond_e
     return-void
 
-    .line 307
+    .line 310
     :cond_f
     :goto_2
     return-void
 .end method
 
 .method public static showThemePicker(Landroidx/fragment/app/FragmentActivity;)V
-    .locals 10
+    .locals 0
 
-    .line 554
-    const-string v0, "fragment_theme_picker"
-
-    if-eqz p0, :cond_7
-
-    invoke-virtual {p0}, Landroidx/fragment/app/FragmentActivity;->isFinishing()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    goto/16 :goto_6
+    .line 557
+    invoke-static {p0}, Lcom/iboupdate/ThemeGalleryDialog;->show(Landroidx/fragment/app/FragmentActivity;)V
 
     .line 558
-    :cond_0
-    const/4 v1, 0x0
-
-    :try_start_0
-    invoke-static {p0}, Lcom/iboupdate/StandaloneHelper;->ensureAppInfo(Landroid/content/Context;)Lcom/flextv/livestore/models/AppInfoModel;
-
-    move-result-object v2
-
-    .line 559
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/AppInfoModel;->getTheme()Ljava/lang/String;
-
-    move-result-object v3
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
-
-    .line 560
-    nop
-
-    .line 562
-    const/16 v4, 0x1a
-
-    const/4 v5, 0x1
-
-    :try_start_1
-    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v3
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-
-    .line 563
-    if-lt v3, v5, :cond_1
-
-    if-gt v3, v4, :cond_1
-
-    .line 564
-    sub-int/2addr v3, v5
-
-    goto :goto_0
-
-    .line 567
-    :cond_1
-    const/4 v3, 0x0
-
-    :goto_0
-    goto :goto_1
-
-    .line 566
-    :catch_0
-    move-exception v3
-
-    const/4 v3, 0x0
-
-    .line 569
-    :goto_1
-    :try_start_2
-    new-instance v6, Ljava/util/ArrayList;
-
-    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
-
-    .line 570
-    const/4 v7, 0x1
-
-    :goto_2
-    if-gt v7, v4, :cond_4
-
-    .line 571
-    if-ne v7, v5, :cond_2
-
-    const-string v8, "Tema 1 (Padr\u00e3o)"
-
-    goto :goto_3
-
-    :cond_2
-    new-instance v8, Ljava/lang/StringBuilder;
-
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v9, "Tema "
-
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 572
-    :goto_3
-    add-int/lit8 v9, v7, -0x1
-
-    if-ne v9, v3, :cond_3
-
-    .line 573
-    new-instance v9, Ljava/lang/StringBuilder;
-
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    const-string v9, " \u2713"
-
-    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v8
-
-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 575
-    :cond_3
-    invoke-interface {v6, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 570
-    add-int/lit8 v7, v7, 0x1
-
-    goto :goto_2
-
-    .line 578
-    :cond_4
-    const-string v4, "Selecione o tema (1 - 26)"
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_2
-
-    .line 580
-    :try_start_3
-    invoke-static {p0}, Lcom/flextv/livestore/helper/GetSharedInfo;->getWordModel(Landroid/content/Context;)Lcom/flextv/livestore/models/WordModels;
-
-    move-result-object v5
-
-    .line 581
-    if-eqz v5, :cond_5
-
-    invoke-virtual {v5}, Lcom/flextv/livestore/models/WordModels;->getSelect_theme()Ljava/lang/String;
-
-    move-result-object v7
-
-    if-eqz v7, :cond_5
-
-    invoke-virtual {v5}, Lcom/flextv/livestore/models/WordModels;->getSelect_theme()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/String;->length()I
-
-    move-result v7
-
-    if-lez v7, :cond_5
-
-    .line 582
-    new-instance v7, Ljava/lang/StringBuilder;
-
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v5}, Lcom/flextv/livestore/models/WordModels;->getSelect_theme()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v7, " (1 - 26)"
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-    :try_end_3
-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
-
-    .line 585
-    :cond_5
-    goto :goto_4
-
-    .line 584
-    :catch_1
-    move-exception v5
-
-    .line 587
-    :goto_4
-    :try_start_4
-    invoke-virtual {p0}, Landroidx/fragment/app/FragmentActivity;->getSupportFragmentManager()Landroidx/fragment/app/FragmentManager;
-
-    move-result-object v5
-
-    .line 588
-    invoke-virtual {v5, v0}, Landroidx/fragment/app/FragmentManager;->findFragmentByTag(Ljava/lang/String;)Landroidx/fragment/app/Fragment;
-
-    move-result-object v7
-
-    if-eqz v7, :cond_6
-
-    .line 589
-    return-void
-
-    .line 591
-    :cond_6
-    new-instance v7, Lcom/iboupdate/StandaloneHelper$3;
-
-    invoke-direct {v7, v2, p0}, Lcom/iboupdate/StandaloneHelper$3;-><init>(Lcom/flextv/livestore/models/AppInfoModel;Landroidx/fragment/app/FragmentActivity;)V
-
-    invoke-static {p0, v6, v4, v3, v7}, Lcom/flextv/livestore/dlgfragment/ExternalPlayerDlgFragment;->newInstance(Landroid/content/Context;Ljava/util/List;Ljava/lang/String;ILcom/flextv/livestore/dlgfragment/ExternalPlayerDlgFragment$ItemPositionListener;)Lcom/flextv/livestore/dlgfragment/ExternalPlayerDlgFragment;
-
-    move-result-object v2
-
-    .line 615
-    invoke-virtual {v2, v5, v0}, Lcom/flextv/livestore/dlgfragment/ExternalPlayerDlgFragment;->show(Landroidx/fragment/app/FragmentManager;Ljava/lang/String;)V
-    :try_end_4
-    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_2
-
-    .line 619
-    goto :goto_5
-
-    .line 616
-    :catch_2
-    move-exception v0
-
-    .line 617
-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
-
-    .line 618
-    const-string v0, "Erro ao abrir seletor de temas"
-
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
-
-    .line 620
-    :goto_5
-    return-void
-
-    .line 555
-    :cond_7
-    :goto_6
     return-void
 .end method
 
 .method public static syncAddPlaylistTabUi(Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;)V
     .locals 4
 
-    .line 443
+    .line 446
     if-nez p0, :cond_0
 
-    .line 444
+    .line 447
     return-void
 
-    .line 447
+    .line 450
     :cond_0
     :try_start_0
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->str_mac_address:Landroid/widget/TextView;
@@ -2884,7 +2629,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 448
+    .line 451
     :cond_1
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->txt_mac_address:Landroid/widget/TextView;
 
@@ -2894,7 +2639,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 450
+    .line 453
     :cond_2
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_xc:Landroid/widget/Button;
 
@@ -2902,19 +2647,19 @@
 
     if-eqz v0, :cond_5
 
-    .line 451
+    .line 454
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_xc:Landroid/widget/Button;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setVisibility(I)V
 
-    .line 452
+    .line 455
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_xc:Landroid/widget/Button;
 
     invoke-virtual {v0}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 453
+    .line 456
     if-eqz v0, :cond_3
 
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -2931,7 +2676,7 @@
 
     if-nez v0, :cond_4
 
-    .line 454
+    .line 457
     :cond_3
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_xc:Landroid/widget/Button;
 
@@ -2939,7 +2684,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 456
+    .line 459
     :cond_4
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_xc:Landroid/widget/Button;
 
@@ -2947,7 +2692,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/Button;->setSelected(Z)V
 
-    .line 458
+    .line 461
     :cond_5
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_m3u:Landroid/widget/Button;
 
@@ -2955,19 +2700,19 @@
 
     if-eqz v0, :cond_9
 
-    .line 459
+    .line 462
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_m3u:Landroid/widget/Button;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setVisibility(I)V
 
-    .line 460
+    .line 463
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_m3u:Landroid/widget/Button;
 
     invoke-virtual {v0}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 461
+    .line 464
     if-eqz v0, :cond_6
 
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -2984,7 +2729,7 @@
 
     if-nez v0, :cond_7
 
-    .line 462
+    .line 465
     :cond_6
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_m3u:Landroid/widget/Button;
 
@@ -2992,7 +2737,7 @@
 
     invoke-virtual {v0, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 464
+    .line 467
     :cond_7
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add_m3u:Landroid/widget/Button;
 
@@ -3010,58 +2755,58 @@
     :goto_0
     invoke-virtual {v0, v3}, Landroid/widget/Button;->setSelected(Z)V
 
-    .line 466
+    .line 469
     :cond_9
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_name:Landroid/widget/EditText;
 
     if-eqz v0, :cond_a
 
-    .line 467
+    .line 470
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_name:Landroid/widget/EditText;
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
 
-    .line 468
+    .line 471
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_name:Landroid/widget/EditText;
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setEnabled(Z)V
 
-    .line 469
+    .line 472
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_name:Landroid/widget/EditText;
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setFocusable(Z)V
 
-    .line 470
+    .line 473
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_name:Landroid/widget/EditText;
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setFocusableInTouchMode(Z)V
 
-    .line 471
+    .line 474
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_name:Landroid/widget/EditText;
 
     const-string v3, "Minha Lista"
 
     invoke-virtual {v0, v3}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 473
+    .line 476
     :cond_a
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->str_url:Landroid/widget/TextView;
 
     if-eqz v0, :cond_d
 
-    .line 474
+    .line 477
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->str_url:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 475
+    .line 478
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->str_url:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 476
+    .line 479
     if-eqz v0, :cond_b
 
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -3078,7 +2823,7 @@
 
     if-nez v0, :cond_d
 
-    .line 477
+    .line 480
     :cond_b
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->str_url:Landroid/widget/TextView;
 
@@ -3096,92 +2841,92 @@
     :goto_1
     invoke-virtual {v0, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 480
+    .line 483
     :cond_d
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_url:Landroid/widget/EditText;
 
     if-eqz v0, :cond_f
 
-    .line 481
+    .line 484
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_url:Landroid/widget/EditText;
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setVisibility(I)V
 
-    .line 482
+    .line 485
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_url:Landroid/widget/EditText;
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setEnabled(Z)V
 
-    .line 483
+    .line 486
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_url:Landroid/widget/EditText;
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setFocusable(Z)V
 
-    .line 484
+    .line 487
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_url:Landroid/widget/EditText;
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setFocusableInTouchMode(Z)V
 
-    .line 485
+    .line 488
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_url:Landroid/widget/EditText;
 
     iget-boolean v1, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->is_xc:Z
 
     if-eqz v1, :cond_e
 
-    .line 486
+    .line 489
     const-string v1, "http://servidor:8080"
 
     goto :goto_2
 
-    .line 487
+    .line 490
     :cond_e
     const-string v1, "http://servidor:8080/get.php?username=...&password=..."
 
-    .line 485
+    .line 488
     :goto_2
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 489
+    .line 492
     :cond_f
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_username:Landroid/widget/EditText;
 
     if-eqz v0, :cond_10
 
-    .line 490
+    .line 493
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_username:Landroid/widget/EditText;
 
     const-string v1, "Usu\u00e1rio"
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 492
+    .line 495
     :cond_10
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_password:Landroid/widget/EditText;
 
     if-eqz v0, :cond_11
 
-    .line 493
+    .line 496
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->et_password:Landroid/widget/EditText;
 
     const-string v1, "Senha"
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 495
+    .line 498
     :cond_11
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add:Landroid/widget/Button;
 
     if-eqz v0, :cond_13
 
-    .line 496
+    .line 499
     iget-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add:Landroid/widget/Button;
 
     invoke-virtual {v0}, Landroid/widget/Button;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 497
+    .line 500
     if-eqz v0, :cond_12
 
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
@@ -3198,7 +2943,7 @@
 
     if-nez v0, :cond_13
 
-    .line 498
+    .line 501
     :cond_12
     iget-object p0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->btn_add:Landroid/widget/Button;
 
@@ -3208,15 +2953,15 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 502
+    .line 505
     :cond_13
     goto :goto_3
 
-    .line 501
+    .line 504
     :catch_0
     move-exception p0
 
-    .line 503
+    .line 506
     :goto_3
     return-void
 .end method

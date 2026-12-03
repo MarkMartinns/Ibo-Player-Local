@@ -815,7 +815,7 @@
     goto :goto_0
 
     :cond_7
-    const-string v1, "4.7"
+    const-string v1, "4.8"
 
     .line 162
     :goto_0

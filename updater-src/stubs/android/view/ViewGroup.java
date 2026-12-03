@@ -23,4 +23,6 @@ public abstract class ViewGroup extends View {
     public void addView(View child) {}
     public void addView(View child, LayoutParams params) {}
     public void removeView(View view) {}
+    public void setClipChildren(boolean clipChildren) {}
+    public void setClipToPadding(boolean clipToPadding) {}
 }

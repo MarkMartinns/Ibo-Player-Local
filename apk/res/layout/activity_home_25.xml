@@ -1,51 +1,517 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/image_bg" android:layout_width="match_parent" android:layout_height="match_parent" />
-    <com.andyhax.Task.mATVViewBG android:id="@id/image_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
-    <TextView android:textSize="@dimen/txt_middle_font" android:textColor="@color/gray" android:id="@id/txt_time" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="@dimen/_15sdp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <ImageView android:id="@id/image_logo" android:visibility="invisible" android:layout_width="@dimen/_100sdp" android:layout_height="@dimen/_50sdp" android:layout_marginBottom="@dimen/_10sdp" android:src="@drawable/home_logo" app:layout_constraintBottom_toTopOf="@id/ly_home" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <com.andyhax.Task.mATVView android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_25sdp" android:layout_marginBottom="@dimen/_5sdp" android:src="@drawable/home_logo" app:layout_constraintBottom_toTopOf="@id/ly_home" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <com.Playerapps.web.MaxViewAds android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/_5sdp" android:layout_marginBottom="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" app:layout_constraintBottom_toTopOf="@id/ly_reload" app:layout_constraintEnd_toEndOf="@id/ly_change" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ly_home" />
-    <com.Playerapps.web.MaxLogView android:id="@id/txt_add_m3u" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/_5sdp" android:scaleType="fitXY" android:layout_marginStart="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="@id/ly_change" app:layout_constraintEnd_toStartOf="@id/txt_add" app:layout_constraintStart_toEndOf="@id/ly_change" app:layout_constraintTop_toBottomOf="@id/ly_home" />
-    <com.andyhax.AtvWebView android:id="@id/txt_add" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_2sdp" app:layout_constraintBottom_toBottomOf="@id/ly_change" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/txt_add_m3u" app:layout_constraintTop_toBottomOf="@id/ly_home" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_reload" android:background="@drawable/home_item_bg" android:focusable="true" android:nextFocusLeft="@id/ly_live" android:nextFocusRight="@id/ly_exit" android:nextFocusUp="@id/ly_live" android:nextFocusDown="@id/ly_reload" android:clickable="true" android:layout_width="@dimen/_48sdp" android:layout_height="@dimen/_52sdp" android:layout_marginStart="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="@id/txt_version" app:layout_constraintStart_toStartOf="parent">
-        <ImageView android:id="@id/image_reload" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:layout_marginBottom="@dimen/_15sdp" android:src="@drawable/reload_icon" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:text="Atualizar" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/image_reload" />
-        <TextView android:textSize="@dimen/txt_small_font" android:textColor="@color/white" android:id="@id/txt_reload" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/image_reload" app:layout_constraintTop_toTopOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_exit" android:background="@drawable/home_item_bg" android:focusable="true" android:nextFocusLeft="@id/ly_reload" android:nextFocusRight="@id/ly_setting" android:nextFocusUp="@id/ly_live" android:nextFocusDown="@id/ly_exit" android:clickable="true" android:layout_width="@dimen/_48sdp" android:layout_height="@dimen/_52sdp" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintStart_toEndOf="@id/ly_reload" app:layout_constraintTop_toTopOf="@id/ly_reload">
-        <ImageView android:id="@id/image_exit" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:layout_marginBottom="@dimen/_15sdp" android:src="@drawable/exit_icon" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_exit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/image_exit" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_setting" android:background="@drawable/home_item_bg" android:focusable="true" android:nextFocusLeft="@id/ly_exit" android:nextFocusRight="@id/ly_change" android:nextFocusUp="@id/ly_live" android:nextFocusDown="@id/ly_live" android:clickable="true" android:layout_width="@dimen/_48sdp" android:layout_height="@dimen/_52sdp" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintStart_toEndOf="@id/ly_exit" app:layout_constraintTop_toTopOf="@id/ly_exit">
-        <ImageView android:id="@id/image_setting" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:layout_marginBottom="@dimen/_15sdp" android:src="@drawable/ic_setting" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_setting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/image_setting" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_change" android:background="@drawable/home_item_bg" android:focusable="true" android:visibility="visible" android:nextFocusLeft="@id/ly_setting" android:nextFocusRight="@id/ly_account" android:nextFocusUp="@id/ly_live" android:nextFocusDown="@id/ly_live" android:layout_width="@dimen/_48sdp" android:layout_height="@dimen/_52sdp" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintStart_toEndOf="@id/ly_setting" app:layout_constraintTop_toTopOf="@id/ly_reload">
-        <ImageView android:id="@id/image_change" android:visibility="visible" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:layout_marginBottom="@dimen/_15sdp" android:src="@drawable/change_m3u_icon" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_change" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/image_change" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_home" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintEnd_toEndOf="@id/txt_version" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/txt_time">
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_live" android:background="@drawable/home_item_bg" android:focusable="true" android:nextFocusLeft="@id/ly_live" android:nextFocusRight="@id/ly_movie" android:nextFocusUp="@id/ly_live" android:nextFocusDown="@id/ly_reload" android:clickable="true" android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_22sdp" app:layout_constraintEnd_toStartOf="@id/ly_movie" app:layout_constraintStart_toStartOf="@id/ly_home" app:layout_constraintTop_toTopOf="parent">
-            <ImageView android:id="@id/image_live" android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:src="@drawable/tv_icon" android:layout_marginStart="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_live" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="@dimen/_5sdp" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/ly_live" app:layout_constraintStart_toEndOf="@id/image_live" app:layout_constraintTop_toTopOf="parent" />
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="t24_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF060810"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:id="@id/image_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/t24_bg" />
+
+    <TextView
+        android:id="@id/txt_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Top Bar: Brand left + Live Date & Clock right -->
+    <LinearLayout
+        android:id="@id/ly_top"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@id/image_logo"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/t24_ic_play_logo" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_17sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:tag="t24_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:text="DEZ 03"
+            android:textColor="#FFA8B3CF"
+            android:textSize="@dimen/_11sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:tag="t24_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="19:45"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_17sdp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Center 4 Neon Gradient Square Cards -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/ly_home"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toTopOf="@id/ly_reload"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ly_top">
+
+        <!-- Card 1: Canais / Live TV -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/ly_live"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:background="@drawable/t24_card_live"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusDown="@id/ly_reload"
+            android:nextFocusLeft="@id/ly_live"
+            android:nextFocusRight="@id/ly_movie"
+            android:nextFocusUp="@id/ly_live"
+            android:padding="@dimen/_12sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@id/ly_movie"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@id/image_live"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/t24_ic_tv"
+                app:layout_constraintBottom_toTopOf="@id/txt_live"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@id/txt_live"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="Canais"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/image_live" />
+
             <requestFocus />
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_movie" android:background="@drawable/home_item_bg" android:focusable="true" android:nextFocusLeft="@id/ly_live" android:nextFocusRight="@id/ly_series" android:nextFocusUp="@id/ly_movie" android:nextFocusDown="@id/ly_reload" android:clickable="true" android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_22sdp" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintEnd_toStartOf="@id/ly_series" app:layout_constraintStart_toEndOf="@id/ly_live" app:layout_constraintTop_toTopOf="@id/ly_live">
-            <ImageView android:id="@id/image_movie" android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:src="@drawable/movie_icon" android:layout_marginStart="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_movie" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/ly_movie" app:layout_constraintStart_toEndOf="@id/image_movie" app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Card 2: Filmes / Movies -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/ly_movie"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:background="@drawable/t24_card_movie"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusDown="@id/ly_exit"
+            android:nextFocusLeft="@id/ly_live"
+            android:nextFocusRight="@id/ly_series"
+            android:nextFocusUp="@id/ly_movie"
+            android:padding="@dimen/_12sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@id/ly_series"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/ly_live"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@id/image_movie"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/t24_ic_movie"
+                app:layout_constraintBottom_toTopOf="@id/txt_movie"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@id/txt_movie"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="Filmes"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/image_movie" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_series" android:background="@drawable/home_item_bg" android:focusable="true" android:nextFocusLeft="@id/ly_movie" android:nextFocusRight="@id/ly_account" android:nextFocusUp="@id/ly_series" android:nextFocusDown="@id/ly_reload" android:clickable="true" android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_22sdp" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintEnd_toStartOf="@id/ly_change" app:layout_constraintStart_toEndOf="@id/ly_movie" app:layout_constraintTop_toTopOf="@id/ly_live">
-            <ImageView android:id="@id/image_series" android:layout_width="@dimen/_16sdp" android:layout_height="@dimen/_16sdp" android:src="@drawable/icon_series" android:layout_marginStart="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_series" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/ly_series" app:layout_constraintStart_toEndOf="@id/image_series" app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Card 3: Séries / Series -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/ly_series"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:background="@drawable/t24_card_series"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusDown="@id/ly_search"
+            android:nextFocusLeft="@id/ly_movie"
+            android:nextFocusRight="@id/ly_account"
+            android:nextFocusUp="@id/ly_series"
+            android:padding="@dimen/_12sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toStartOf="@id/ly_account"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/ly_movie"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@id/image_series"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/t24_ic_series"
+                app:layout_constraintBottom_toTopOf="@id/txt_series"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@id/txt_series"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="Séries"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/image_series" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ly_account" android:background="@drawable/home_item_bg" android:focusable="true" android:visibility="visible" android:nextFocusLeft="@id/ly_series" android:nextFocusRight="@id/ly_setting" android:nextFocusUp="@id/ly_live" android:nextFocusDown="@id/ly_reload" android:clickable="true" android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_22sdp" android:layout_marginStart="@dimen/_10sdp" app:layout_constraintEnd_toStartOf="@id/ly_setting" app:layout_constraintStart_toEndOf="@id/ly_series" app:layout_constraintTop_toTopOf="@id/ly_live">
-            <ImageView android:id="@id/image_account" android:visibility="visible" android:layout_width="@dimen/_11sdp" android:layout_height="@dimen/_11sdp" android:src="@drawable/change_m3u_icon" android:layout_marginStart="@dimen/_8sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Playlist" android:layout_marginStart="@dimen/_6sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/image_change" app:layout_constraintTop_toTopOf="parent" />
-            <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/white" android:id="@id/txt_account" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_5sdp" android:layout_marginEnd="@dimen/_5sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/ly_account" app:layout_constraintStart_toEndOf="@id/image_account" app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Card 4: Temas / Themes (wired to ly_account -> showThemePicker) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/ly_account"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/t24_card_themes"
+            android:clickable="true"
+            android:focusable="true"
+            android:nextFocusDown="@id/ly_setting"
+            android:nextFocusLeft="@id/ly_series"
+            android:nextFocusRight="@id/ly_account"
+            android:nextFocusUp="@id/ly_account"
+            android:padding="@dimen/_12sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@id/ly_series"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@id/image_account"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/t24_ic_themes"
+                app:layout_constraintBottom_toTopOf="@id/txt_account"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@id/txt_account"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="Temas"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_13sdp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/image_account" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <pl.droidsonroids.gif.GifImageView android:id="@id/progress_bar" android:visibility="gone" android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:src="@drawable/loader" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/ly_home" />
-    <TextView android:textSize="@dimen/_14sdp" android:textColor="@color/white" android:id="@id/txt_version" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:layout_marginEnd="@dimen/_15sdp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Bottom-Left Frosted Pills -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/ly_reload"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/_14sdp"
+        android:background="@drawable/t24_pill_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:nextFocusDown="@id/ly_reload"
+        android:nextFocusLeft="@id/ly_reload"
+        android:nextFocusRight="@id/ly_exit"
+        android:nextFocusUp="@id/ly_live"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@id/image_reload"
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:src="@drawable/reload_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/txt_reload"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:singleLine="true"
+            android:text="Recarregar"
+            android:textColor="#FFE2E8F0"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/image_reload"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/ly_exit"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:background="@drawable/t24_pill_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:nextFocusDown="@id/ly_exit"
+        android:nextFocusLeft="@id/ly_reload"
+        android:nextFocusRight="@id/ly_search"
+        android:nextFocusUp="@id/ly_movie"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        app:layout_constraintBottom_toBottomOf="@id/ly_reload"
+        app:layout_constraintStart_toEndOf="@id/ly_reload"
+        app:layout_constraintTop_toTopOf="@id/ly_reload">
+
+        <ImageView
+            android:id="@id/image_exit"
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:src="@drawable/exit_icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/txt_exit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:singleLine="true"
+            android:text="Sair"
+            android:textColor="#FFE2E8F0"
+            android:textSize="@dimen/_10sdp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/image_exit"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@id/txt_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:textColor="#FF64748B"
+        android:textSize="@dimen/_10sdp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/ly_reload"
+        app:layout_constraintStart_toEndOf="@id/ly_exit"
+        app:layout_constraintTop_toTopOf="@id/ly_reload" />
+
+    <!-- Bottom-Right 3 Frosted Icon Buttons (Search, Playlist, Settings) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/ly_search"
+        android:tag="t24_btn_search"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:background="@drawable/t24_icon_btn_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:nextFocusDown="@id/ly_search"
+        android:nextFocusLeft="@id/ly_exit"
+        android:nextFocusRight="@id/ly_change"
+        android:nextFocusUp="@id/ly_series"
+        app:layout_constraintBottom_toBottomOf="@id/ly_setting"
+        app:layout_constraintEnd_toStartOf="@id/ly_change"
+        app:layout_constraintTop_toTopOf="@id/ly_setting">
+
+        <ImageView
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/t24_ic_search"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/ly_change"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:background="@drawable/t24_icon_btn_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:nextFocusDown="@id/ly_change"
+        android:nextFocusLeft="@id/ly_search"
+        android:nextFocusRight="@id/ly_setting"
+        android:nextFocusUp="@id/ly_account"
+        app:layout_constraintBottom_toBottomOf="@id/ly_setting"
+        app:layout_constraintEnd_toStartOf="@id/ly_setting"
+        app:layout_constraintTop_toTopOf="@id/ly_setting">
+
+        <ImageView
+            android:id="@id/image_change"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/t24_ic_playlist"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/txt_change"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/ly_setting"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/_14sdp"
+        android:background="@drawable/t24_icon_btn_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:nextFocusDown="@id/ly_setting"
+        android:nextFocusLeft="@id/ly_change"
+        android:nextFocusRight="@id/ly_setting"
+        android:nextFocusUp="@id/ly_account"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@id/image_setting"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/t24_ic_settings"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/txt_setting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@id/progress_bar"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:src="@drawable/loader"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

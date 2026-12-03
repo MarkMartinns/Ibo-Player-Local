@@ -11,5 +11,7 @@ public class Intent {
     public Intent setDataAndType(Uri data, String type) { return this; }
     public Intent setFlags(int flags) { return this; }
     public Intent addFlags(int flags) { return this; }
+    public Intent putExtra(String name, boolean value) { return this; }
+    public Intent putExtra(String name, String value) { return this; }
     public boolean getBooleanExtra(String name, boolean defaultValue) { return defaultValue; }
 }

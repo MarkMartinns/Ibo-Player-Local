@@ -66,7 +66,7 @@ public class StandaloneHelper {
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"4.7\","
+                    + "\"app_version\":\"4.8\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","
@@ -126,6 +126,9 @@ public class StandaloneHelper {
             return;
         }
         try {
+            if (Theme24Helper.setupIfTheme24(activity)) {
+                return;
+            }
             if (GetSharedInfo.isTVDevice(activity)) {
                 return;
             }
@@ -551,71 +554,6 @@ public class StandaloneHelper {
     }
 
     public static void showThemePicker(final FragmentActivity activity) {
-        if (activity == null || activity.isFinishing()) {
-            return;
-        }
-        try {
-            final AppInfoModel appInfo = ensureAppInfo(activity);
-            String curThemeStr = appInfo.getTheme();
-            int currentIdx = 0;
-            try {
-                int parsed = Integer.parseInt(curThemeStr);
-                if (parsed >= 1 && parsed <= 26) {
-                    currentIdx = parsed - 1;
-                }
-            } catch (Exception ignored) {
-            }
-
-            List<String> themes = new ArrayList<String>();
-            for (int i = 1; i <= 26; i++) {
-                String label = (i == 1) ? "Tema 1 (Padr\u00e3o)" : ("Tema " + i);
-                if (i - 1 == currentIdx) {
-                    label = label + " \u2713";
-                }
-                themes.add(label);
-            }
-
-            String headerTitle = "Selecione o tema (1 - 26)";
-            try {
-                WordModels wm = GetSharedInfo.getWordModel(activity);
-                if (wm != null && wm.getSelect_theme() != null && wm.getSelect_theme().trim().length() > 0) {
-                    headerTitle = wm.getSelect_theme().trim() + " (1 - 26)";
-                }
-            } catch (Exception ignored) {
-            }
-
-            FragmentManager fm = activity.getSupportFragmentManager();
-            if (fm.findFragmentByTag("fragment_theme_picker") != null) {
-                return;
-            }
-            ExternalPlayerDlgFragment dlg = ExternalPlayerDlgFragment.newInstance(
-                    activity,
-                    themes,
-                    headerTitle,
-                    currentIdx,
-                    new ExternalPlayerDlgFragment.ItemPositionListener() {
-                        @Override
-                        public void onItemPosition(int pos) {
-                            String selectedTheme = String.valueOf(pos + 1);
-                            appInfo.setTheme(selectedTheme);
-                            PreferenceHelper pref = new PreferenceHelper(activity);
-                            pref.setSharedPreferenceAppInfo(appInfo);
-                            try {
-                                Utils.saveToFile(appInfo);
-                            } catch (Exception ignored) {
-                            }
-                            Toast.makeText(activity, "Tema " + selectedTheme + " aplicado!", Toast.LENGTH_SHORT).show();
-                            Intent intent = new Intent(activity, HomeActivity.class);
-                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                            activity.startActivity(intent);
-                            activity.finish();
-                        }
-                    }
-            );
-            dlg.show(fm, "fragment_theme_picker");
-        } catch (Exception e) {
-            e.printStackTrace();
-            Toast.makeText(activity, "Erro ao abrir seletor de temas", Toast.LENGTH_SHORT).show();
-        }
+        ThemeGalleryDialog.show(activity);
     }
 }
