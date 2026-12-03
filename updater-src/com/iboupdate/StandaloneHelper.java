@@ -66,7 +66,7 @@ public class StandaloneHelper {
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"5.0\","
+                    + "\"app_version\":\"5.1\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","

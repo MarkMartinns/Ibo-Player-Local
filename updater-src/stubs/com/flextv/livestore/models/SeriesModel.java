@@ -4,6 +4,7 @@ public class SeriesModel {
     public String getSeries_id() { return ""; }
     public String getStream_icon() { return ""; }
     public String getCategory_id() { return ""; }
+    public String getTmdb() { return ""; }
     public float getRating() { return 0f; }
     public int getSeason_pos() { return 0; }
     public int getEpisode_pos() { return 0; }

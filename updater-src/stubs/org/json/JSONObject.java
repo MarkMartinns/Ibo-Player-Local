@@ -6,6 +6,7 @@ public class JSONObject {
     public boolean has(String name) { return false; }
     public int optInt(String name, int fallback) { return fallback; }
     public long optLong(String name, long fallback) { return fallback; }
+    public double optDouble(String name, double fallback) { return fallback; }
     public boolean optBoolean(String name, boolean fallback) { return fallback; }
     public String optString(String name, String fallback) { return fallback; }
     public JSONObject optJSONObject(String name) { return null; }

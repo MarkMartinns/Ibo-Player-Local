@@ -3,12 +3,12 @@
 .source "HomeCatalogBannerHelper.java"
 
 # interfaces
-.implements Landroid/view/View$OnFocusChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/iboupdate/HomeCatalogBannerHelper;->populateCatalog(Landroid/app/Activity;Landroid/widget/LinearLayout;I)V
+    value = Lcom/iboupdate/HomeCatalogBannerHelper;->buildHeroUi(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$d:F
-
-.field final synthetic val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
+.field final synthetic val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
 
 # direct methods
-.method constructor <init>(Lcom/iboupdate/GlobalThemeManager$ThemeSpec;F)V
+.method constructor <init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +30,8 @@
         }
     .end annotation
 
-    .line 237
-    iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
-
-    iput p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$d:F
+    .line 559
+    iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,72 +40,22 @@
 
 
 # virtual methods
-.method public onFocusChange(Landroid/view/View;Z)V
-    .locals 4
+.method public onClick(Landroid/view/View;)V
+    .locals 2
 
-    .line 240
-    nop
+    .line 562
+    iget-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    .line 241
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
+    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    if-eqz p2, :cond_0
+    iget v0, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
 
-    iget v0, v0, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->surfaceFocus:I
+    const/4 v1, 0x1
 
-    goto :goto_0
+    sub-int/2addr v0, v1
 
-    :cond_0
-    iget v0, v0, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->surface:I
+    invoke-virtual {p1, v0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->showSlide(IZ)V
 
-    :goto_0
-    iget v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$d:F
-
-    .line 242
-    const/high16 v2, 0x41200000    # 10.0f
-
-    invoke-static {v1, v2}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
-
-    move-result v1
-
-    iget v2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$d:F
-
-    if-eqz p2, :cond_1
-
-    const/high16 v3, 0x40200000    # 2.5f
-
-    goto :goto_1
-
-    :cond_1
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    :goto_1
-    invoke-static {v2, v3}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
-
-    move-result v2
-
-    .line 243
-    if-eqz p2, :cond_2
-
-    iget-object p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
-
-    iget p2, p2, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->accentBright:I
-
-    goto :goto_2
-
-    :cond_2
-    iget-object p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$2;->val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
-
-    iget p2, p2, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->border:I
-
-    .line 240
-    :goto_2
-    invoke-static {v0, v1, v2, p2}, Lcom/iboupdate/GlobalThemeManager;->roundRect(IIII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object p2
-
-    invoke-virtual {p1, p2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 244
+    .line 563
     return-void
 .end method

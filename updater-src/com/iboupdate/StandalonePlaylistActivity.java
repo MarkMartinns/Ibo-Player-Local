@@ -158,7 +158,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
         }
         View versionView = findViewById(ID_TXT_VERSION);
         if (versionView instanceof TextView) {
-            String ver = (LTVApp.version_name != null) ? LTVApp.version_name : "5.0";
+            String ver = (LTVApp.version_name != null) ? LTVApp.version_name : "5.1";
             ((TextView) versionView).setText("v" + ver);
         }
     }

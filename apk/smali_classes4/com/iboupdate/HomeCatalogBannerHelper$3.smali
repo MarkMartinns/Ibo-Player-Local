@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/iboupdate/HomeCatalogBannerHelper;->populateCatalog(Landroid/app/Activity;Landroid/widget/LinearLayout;I)V
+    value = Lcom/iboupdate/HomeCatalogBannerHelper;->buildHeroUi(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$activity:Landroid/app/Activity;
+.field final synthetic val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
+.method constructor <init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +30,8 @@
         }
     .end annotation
 
-    .line 246
-    iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$3;->val$activity:Landroid/app/Activity;
+    .line 571
+    iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$3;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,38 +43,19 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 250
-    :try_start_0
-    new-instance p1, Landroid/content/Intent;
+    .line 574
+    iget-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$3;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$3;->val$activity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$3;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    const-class v1, Lcom/iboupdate/StandalonePlaylistActivity;
-
-    invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    .line 251
-    const-string v0, "is_home"
+    iget v0, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
 
     const/4 v1, 0x1
 
-    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+    add-int/2addr v0, v1
 
-    .line 252
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$3;->val$activity:Landroid/app/Activity;
+    invoke-virtual {p1, v0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->showSlide(IZ)V
 
-    invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 254
-    goto :goto_0
-
-    .line 253
-    :catchall_0
-    move-exception p1
-
-    .line 255
-    :goto_0
+    .line 575
     return-void
 .end method
