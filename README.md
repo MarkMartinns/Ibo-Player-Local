@@ -1,21 +1,21 @@
 <div align="center">
   <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest">
-    <img src="docs/assets/ibo-hero.svg" alt="IBO Player Pro — Edição Local v5.1" width="100%" />
+    <img src="docs/assets/ibo-hero.svg" alt="IBO Player Pro — Edição Local v5.2" width="100%" />
   </a>
 
   <br /><br />
 
   <p>
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v5.1/IBO-Player-Pro-v5.1.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20APK%20v5.1-Celular%20%E2%80%A2%20Tablet%20%E2%80%A2%20Android%20TV-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v5.1 Oficial" height="44" /></a>
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v5.2/IBO-Player-Pro-v5.2.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20APK%20v5.2-Celular%20%E2%80%A2%20Tablet%20%E2%80%A2%20Android%20TV-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v5.2 Oficial" height="44" /></a>
     &nbsp;
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20RELEASE%20ATUAL-v5.1%20Oficial-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Release Atual v5.1" height="44" /></a>
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20RELEASE%20ATUAL-v5.2%20Oficial-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Release Atual v5.2" height="44" /></a>
     &nbsp;
     <a href="#apoiar"><img src="https://img.shields.io/badge/%E2%9D%A4%EF%B8%8F%20APOIAR%20O%20EDITOR-USDT%20%E2%80%A2%20BTC-F59E0B?style=for-the-badge&logo=bitcoin&logoColor=white" alt="Apoiar o Editor" height="44" /></a>
   </p>
 
   <p>
     <sub>
-      <a href="#novidades-v51"><b>✨ Novidades v5.1</b></a>
+      <a href="#novidades-v52"><b>✨ Novidades v5.2</b></a>
       &nbsp;·&nbsp;
       <a href="#recursos"><b>💎 Recursos</b></a>
       &nbsp;·&nbsp;
@@ -37,8 +37,8 @@
 
 ---
 
-<a id="novidades-v51"></a>
-## ✨ Destaques da `v5.1`: Banners Top 10 da Semana + Apoie o Editor + Tema Global
+<a id="novidades-v52"></a>
+## ✨ Destaques da `v5.2`: Banners Top 10 Ultra-Fluid + Apoie o Editor + Tema Global
 
 Nos **14 temas com barra ou painel** que antes exibiam anúncios do painel PHP, agora roda um **Banner Hero Widescreen automático com os TOP 10 Filmes e Séries da Semana** (artes HD 16:9 ao vivo do TMDB, ranking `#1` a `#10`, nota `★`, ano, sinopse e botão **▶ Assistir agora**) — basta clicar ou pressionar **OK** no banner para abrir direto o filme ou série da sua lista!
 
@@ -149,14 +149,14 @@ Nos **14 temas com barra ou painel** que antes exibiam anúncios do painel PHP, 
 ---
 
 <a id="download"></a>
-## ⬇️ Download da Versão Atual (`v5.1`)
+## ⬇️ Download da Versão Atual (`v5.2`)
 
 Um único arquivo `.apk` universal assinado funciona em **Celulares Android**, **Tablets**, **TV Box**, **Fire TV Stick**, **Android TV** e **Projetores** (Android 5.0 ao 15+).
 
 <div align="center">
   <br />
-  <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v5.1/IBO-Player-Pro-v5.1.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20IBO%20PLAYER%20PRO%20v5.1-APK%20Universal%20Assinado-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar IBO Player Pro v5.1 APK" height="48" />
+  <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v5.2/IBO-Player-Pro-v5.2.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20IBO%20PLAYER%20PRO%20v5.2-APK%20Universal%20Assinado-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar IBO Player Pro v5.2 APK" height="48" />
   </a>
   <br /><br />
   <sub>Mantemos apenas a versão mais recente publicada nas Releases do GitHub para garantir sempre a build mais estável e segura.</sub>
@@ -169,7 +169,8 @@ Um único arquivo `.apk` universal assinado funciona em **Celulares Android**, *
 
 | Versão | Code | Principais Mudanças |
 | :---: | :---: | :--- |
-| **`v5.1`** ![Atual](https://img.shields.io/badge/ATUAL-10B981?style=flat-square) | `51` | **Banners Hero Top 10 Filmes & Séries da Semana** em todos os temas com barra/painel — artes widescreen 16:9 HD ao vivo do TMDB, ranking `🔥 TOP 1..10 DA SEMANA`, nota `★`, ano, sinopse, rotação automática com setas `‹` `›` e indicadores, cruzamento automático com a playlist (`✓ NA SUA LISTA`) e clique direto para assistir (ou busca pré-preenchida). |
+| **`v5.2`** ![Atual](https://img.shields.io/badge/ATUAL-10B981?style=flat-square) | `52` | **Correção definitiva de travamentos nos Temas com Banner:** motor do Banner Top 10 reescrito **100% assíncrono em segundo plano** (zero varredura do Realm na thread principal), conversão de `MaxViewAds` para `FrameLayout` nativo (eliminando WebView pesado e conflito de `ConstraintLayout.LayoutParams`), correção de agendamento duplicado do slideshow (`autoTicker`) e carregamento de backdrops leves (`w780`). |
+| **`v5.1`** | `51` | **Banners Hero Top 10 Filmes & Séries da Semana** em todos os temas com barra/painel — artes widescreen 16:9 HD ao vivo do TMDB, ranking `🔥 TOP 1..10 DA SEMANA`, nota `★`, ano, sinopse, rotação automática com setas `‹` `›` e indicadores, cruzamento automático com a playlist (`✓ NA SUA LISTA`) e clique direto para assistir (ou busca pré-preenchida). |
 | **`v5.0`** | `50` | Primeira versão do catálogo na Home + janela **Apoiar o Editor** e botão dedicado em **Configurações** usando as mesmas chaves do FluxTube (`USDT ERC-20` e `BTC`). |
 | **`v4.9`** | `49` | **Motor de Tema Global (`GlobalThemeManager`)** sincronizando Ajustes e todos os Catálogos com o tema escolhido na tela inicial + substituição dos **8 temas repetidos** por 8 layouts exclusivos (`Esmeralda Matrix`, `Cinema Crimson`, `Ouro Imperial`, `Aurora Cyber`, `Oceano Glass`, `Pôr do Sol AMOLED`, `Apple TV Minimal` e `Roxo Synthwave`). |
 | **`v4.8`** | `48` | Novo **Tema 24 — Neon Glow** (degradês luminosos, relógio/data ao vivo, busca global e rodapé em vidro fosco) + **Galeria Visual com fotos 16:9 dos 26 temas** nas Configurações e no cartão Temas. |

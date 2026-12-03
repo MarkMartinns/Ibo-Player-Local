@@ -29,25 +29,23 @@ import com.flextv.livestore.helper.RealmController;
 import com.flextv.livestore.models.MovieModel;
 import com.flextv.livestore.models.SeriesModel;
 import com.flextv.livestore.utils.ImageLoaderJava;
+import io.realm.Case;
+import io.realm.Realm;
+import io.realm.RealmConfiguration;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Replaces the legacy PHP-panel ad WebView (MaxViewAds) inside bar/panel Home themes
- * with a full-bleed cinematic "TOP 10 FILMES & SÉRIES DA SEMANA" Hero Banner slideshow.
- * Matches weekly TMDB trending hits directly against the user's loaded Realm playlist
- * so clicking any banner jumps straight to that movie/series (or pre-filled search).
+ * Full-bleed cinematic "TOP 10 FILMES & SÉRIES DA SEMANA" Hero Banner slideshow
+ * replacing MaxViewAds in all bar/panel Home themes.
+ * 100% asynchronous: ZERO Realm queries, ZERO loops, and ZERO network work on the UI thread.
  */
 public class HomeCatalogBannerHelper {
 
@@ -68,12 +66,10 @@ public class HomeCatalogBannerHelper {
         final String overview;
         final String year;
         final String rating;
-        final String backdropUrl;
-        final String posterUrl;
+        final String imageUrl;
 
         TmdbHit(boolean isSeries, String tmdbId, String title, String origTitle,
-                String overview, String year, String rating,
-                String backdropUrl, String posterUrl) {
+                String overview, String year, String rating, String imageUrl) {
             this.isSeries = isSeries;
             this.tmdbId = tmdbId;
             this.title = title;
@@ -81,20 +77,7 @@ public class HomeCatalogBannerHelper {
             this.overview = overview;
             this.year = year;
             this.rating = rating;
-            this.backdropUrl = backdropUrl;
-            this.posterUrl = posterUrl;
-        }
-    }
-
-    private static final class LocalMatch {
-        final String id;
-        final String name;
-        final String extra;
-
-        LocalMatch(String id, String name, String extra) {
-            this.id = (id != null) ? id : "";
-            this.name = (name != null) ? name : "";
-            this.extra = (extra != null) ? extra : "";
+            this.imageUrl = imageUrl;
         }
     }
 
@@ -109,7 +92,7 @@ public class HomeCatalogBannerHelper {
         final boolean inPlaylist;
         final String localId;
         final String localName;
-        final String localExtra; // category_name (movie) or category_id (series)
+        final String localExtra;
 
         BannerItem(int rank, boolean isSeries, String title, String overview,
                    String year, String rating, String imageUrl,
@@ -135,8 +118,7 @@ public class HomeCatalogBannerHelper {
         List<BannerItem> items = new ArrayList<BannerItem>();
         int currentIndex = 0;
         boolean paused = false;
-        boolean loadedOnce = false;
-        int lastRealmSignature = -1;
+        boolean loadingStarted = false;
 
         ImageView ivBackdrop;
         TextView tvRank;
@@ -147,17 +129,18 @@ public class HomeCatalogBannerHelper {
         TextView tvOverview;
         TextView tvAction;
         LinearLayout dotsRow;
-        FrameLayout heroTapTarget;
 
         final Runnable autoTicker = new Runnable() {
             @Override
             public void run() {
-                if (activity.isFinishing() || activity.isDestroyed()) {
+                if (activity.isFinishing() || activity.isDestroyed() || !container.isAttachedToWindow()) {
+                    handler.removeCallbacks(this);
                     return;
                 }
                 if (!paused && items.size() > 1) {
-                    showSlide((currentIndex + 1) % items.size(), true);
+                    showSlide((currentIndex + 1) % items.size(), false);
                 }
+                handler.removeCallbacks(this);
                 handler.postDelayed(this, AUTO_SLIDE_MS);
             }
         };
@@ -292,23 +275,9 @@ public class HomeCatalogBannerHelper {
                 return;
             }
 
-            View existing = root.findViewWithTag(TAG_BANNER_BOX);
-            if (existing instanceof FrameLayout) {
-                Object ctrlTag = existing.getTag();
-                // Refresh matching against Realm if playlist count changed
-                FrameLayout existingBox = (FrameLayout) existing;
-                if (existingBox.getChildCount() > 0) {
-                    Object childTag = existingBox.getChildAt(0).getTag();
-                    if (childTag instanceof BannerController) {
-                        BannerController ctrl = (BannerController) childTag;
-                        int sig = computeRealmSignature(activity);
-                        if (!ctrl.loadedOnce || sig != ctrl.lastRealmSignature) {
-                            ctrl.lastRealmSignature = sig;
-                            loadAndBindTop10(ctrl);
-                        }
-                        return;
-                    }
-                }
+            // Already attached on this HomeActivity -> ZERO work on onResume()!
+            if (root.findViewWithTag(TAG_BANNER_BOX) != null) {
+                return;
             }
 
             View adView = findMaxViewAds(root);
@@ -321,31 +290,54 @@ public class HomeCatalogBannerHelper {
                 return;
             }
             ViewGroup parent = (ViewGroup) vp;
-            int idx = parent.indexOfChild(adView);
-            ViewGroup.LayoutParams lp = adView.getLayoutParams();
-            adView.setVisibility(View.GONE);
-            parent.setVisibility(View.VISIBLE);
-
-            final FrameLayout bannerContainer = new FrameLayout(activity);
-            bannerContainer.setTag(TAG_BANNER_BOX);
-            bannerContainer.setClipChildren(true);
-            bannerContainer.setClipToPadding(true);
-
-            if (lp != null) {
-                parent.addView(bannerContainer, idx + 1, lp);
+            final FrameLayout bannerContainer;
+            if (adView instanceof FrameLayout) {
+                // MaxViewAds now extends FrameLayout: render directly inside it with ZERO LayoutParams sharing!
+                bannerContainer = (FrameLayout) adView;
+                bannerContainer.setTag(TAG_BANNER_BOX);
+                bannerContainer.setBackground(null);
+                bannerContainer.setVisibility(View.VISIBLE);
+                bannerContainer.setClipChildren(true);
+                bannerContainer.setClipToPadding(true);
+                parent.setVisibility(View.VISIBLE);
+                bannerContainer.bringToFront();
             } else {
-                parent.addView(bannerContainer, new ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                int idx = parent.indexOfChild(adView);
+                ViewGroup.LayoutParams lp = adView.getLayoutParams();
+                parent.removeView(adView);
+                parent.setVisibility(View.VISIBLE);
+
+                bannerContainer = new FrameLayout(activity);
+                bannerContainer.setTag(TAG_BANNER_BOX);
+                bannerContainer.setClipChildren(true);
+                bannerContainer.setClipToPadding(true);
+
+                if (lp != null) {
+                    parent.addView(bannerContainer, idx, lp);
+                } else {
+                    parent.addView(bannerContainer, idx, new ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                }
             }
 
             final BannerController ctrl = new BannerController(activity, bannerContainer);
+            bannerContainer.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                    ctrl.handler.removeCallbacks(ctrl.autoTicker);
+                }
+            });
             bannerContainer.post(new Runnable() {
                 @Override
                 public void run() {
-                    if (!activity.isFinishing()) {
+                    if (!activity.isFinishing() && !ctrl.loadingStarted) {
+                        ctrl.loadingStarted = true;
                         buildHeroUi(ctrl);
-                        ctrl.lastRealmSignature = computeRealmSignature(activity);
-                        loadAndBindTop10(ctrl);
+                        loadTop10Async(ctrl);
                     }
                 }
             });
@@ -371,7 +363,6 @@ public class HomeCatalogBannerHelper {
         final boolean compact = (boxW < dp(d, 320) || boxH < dp(d, 155));
 
         final FrameLayout hero = new FrameLayout(activity);
-        hero.setTag(ctrl);
         hero.setFocusable(true);
         hero.setClickable(true);
         hero.setLayoutParams(new FrameLayout.LayoutParams(
@@ -380,7 +371,6 @@ public class HomeCatalogBannerHelper {
         if (Build.VERSION.SDK_INT >= 21) {
             hero.setClipToOutline(true);
         }
-        ctrl.heroTapTarget = hero;
 
         // Layer 1: Full-Bleed Widescreen Backdrop Image
         ImageView backdrop = new ImageView(activity);
@@ -397,7 +387,7 @@ public class HomeCatalogBannerHelper {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         leftScrim.setBackground(new GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{ 0xEB050812, 0xB8060A16, 0x26060A16 }));
+                new int[]{ 0xEB050812, 0xB0060A16, 0x22060A16 }));
         hero.addView(leftScrim);
 
         // Layer 2B: Bottom-to-Top Vignette Scrim
@@ -406,7 +396,7 @@ public class HomeCatalogBannerHelper {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         bottomScrim.setBackground(new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{ 0x20050812, 0x10050812, 0xE6040710 }));
+                new int[]{ 0x18050812, 0x0C050812, 0xE6040710 }));
         hero.addView(bottomScrim);
 
         // Layer 3: Glowing Focus Border Overlay
@@ -416,7 +406,7 @@ public class HomeCatalogBannerHelper {
         focusRing.setBackground(GlobalThemeManager.roundRect(0x00000000, dp(d, 14), dp(d, 1.5f), spec.border));
         hero.addView(focusRing);
 
-        // Layer 4: Content Column (Top badges + Bottom Hero Title, Synopsis, CTA)
+        // Layer 4: Content Overlay
         LinearLayout contentCol = new LinearLayout(activity);
         contentCol.setOrientation(LinearLayout.VERTICAL);
         int padH = dp(d, compact ? 10 : 18);
@@ -425,7 +415,7 @@ public class HomeCatalogBannerHelper {
         contentCol.setLayoutParams(new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Top Ribbon: TOP # DA SEMANA + FILME/SÉRIE + ★ Rating + ✓ NA LISTA
+        // Top Ribbon
         LinearLayout topRibbon = new LinearLayout(activity);
         topRibbon.setOrientation(LinearLayout.HORIZONTAL);
         topRibbon.setGravity(Gravity.CENTER_VERTICAL);
@@ -487,12 +477,10 @@ public class HomeCatalogBannerHelper {
         }
         contentCol.addView(topRibbon);
 
-        // Flexible spacer pushing title/synopsis/CTA to bottom
         View spacer = new View(activity);
         spacer.setLayoutParams(new LinearLayout.LayoutParams(1, 0, 1.0f));
         contentCol.addView(spacer);
 
-        // Hero Title
         TextView tvTitle = new TextView(activity);
         tvTitle.setText("Carregando Top 10 da Semana...");
         tvTitle.setTextColor(Color.WHITE);
@@ -503,7 +491,6 @@ public class HomeCatalogBannerHelper {
         contentCol.addView(tvTitle);
         ctrl.tvTitle = tvTitle;
 
-        // Hero Synopsis (hidden on very small compact slots)
         if (!compact) {
             TextView tvOverview = new TextView(activity);
             tvOverview.setTextColor(0xFFD8E1F0);
@@ -519,7 +506,6 @@ public class HomeCatalogBannerHelper {
             ctrl.tvOverview = tvOverview;
         }
 
-        // Bottom Bar: Left CTA Button + Right Dots & Prev/Next Arrows
         LinearLayout bottomRow = new LinearLayout(activity);
         bottomRow.setOrientation(LinearLayout.HORIZONTAL);
         bottomRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -543,7 +529,6 @@ public class HomeCatalogBannerHelper {
         bottomSpacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1.0f));
         bottomRow.addView(bottomSpacer);
 
-        // Slide Indicator Dots
         LinearLayout dotsRow = new LinearLayout(activity);
         dotsRow.setOrientation(LinearLayout.HORIZONTAL);
         dotsRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -554,7 +539,6 @@ public class HomeCatalogBannerHelper {
         bottomRow.addView(dotsRow);
         ctrl.dotsRow = dotsRow;
 
-        // Prev & Next frosted circular arrows (clickable + TV D-Pad focusable)
         TextView btnPrev = makeNavArrow(activity, "\u2039", spec, d, compact);
         btnPrev.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -579,7 +563,6 @@ public class HomeCatalogBannerHelper {
         contentCol.addView(bottomRow);
         hero.addView(contentCol);
 
-        // Focus & Click on the Hero Banner itself
         hero.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
@@ -609,7 +592,7 @@ public class HomeCatalogBannerHelper {
     private static TextView makeNavArrow(
             Activity activity, String glyph, final GlobalThemeManager.ThemeSpec spec,
             final float d, boolean compact) {
-        int sz = dp(d, compact ? 22 : 28);
+        final int sz = dp(d, compact ? 22 : 28);
         TextView btn = new TextView(activity);
         btn.setText(glyph);
         btn.setTextColor(Color.WHITE);
@@ -632,42 +615,42 @@ public class HomeCatalogBannerHelper {
         return btn;
     }
 
-    private static void loadAndBindTop10(final BannerController ctrl) {
+    /**
+     * 100% off-UI-thread loader: grabs O(1) RealmConfiguration on UI thread,
+     * then runs TMDB HTTP fetch + targeted native Realm lookups on a background thread.
+     */
+    private static void loadTop10Async(final BannerController ctrl) {
         final Activity activity = ctrl.activity;
-        ctrl.loadedOnce = true;
-
-        // Snapshot user's local Realm movies & series into plain thread-safe Strings on main thread
-        final Map<String, LocalMatch> movieByTmdb = new HashMap<String, LocalMatch>();
-        final Map<String, LocalMatch> movieByNorm = new HashMap<String, LocalMatch>();
-        final Map<String, LocalMatch> seriesByTmdb = new HashMap<String, LocalMatch>();
-        final Map<String, LocalMatch> seriesByNorm = new HashMap<String, LocalMatch>();
-        final List<BannerItem> localFallback = new ArrayList<BannerItem>();
-
-        snapshotLocalRealm(activity, movieByTmdb, movieByNorm, seriesByTmdb, seriesByNorm, localFallback);
-
-        // Immediately display local fallback if available so there is zero blank delay while TMDB loads
-        if (localFallback.size() > 0 && ctrl.items.size() == 0) {
-            ctrl.items = localFallback;
-            ctrl.showSlide(0, true);
-        }
-
         final String tmdbLang = resolveTmdbLang(activity);
+
+        RealmConfiguration cfg = null;
+        try {
+            RealmController rc = RealmController.with();
+            if (rc != null && rc.realm != null) {
+                cfg = rc.realm.getConfiguration();
+            }
+        } catch (Throwable ignored) {
+        }
+        final RealmConfiguration realmConfig = cfg;
+
         new Thread(new Runnable() {
             @Override
             public void run() {
-                final List<TmdbHit> hits = getOrFetchWeeklyTrending(tmdbLang);
-                final List<BannerItem> built = mergeTop10(
-                        hits, movieByTmdb, movieByNorm, seriesByTmdb, seriesByNorm, localFallback);
+                List<TmdbHit> hits = getOrFetchWeeklyTrending(tmdbLang);
+                List<BannerItem> built = buildTop10InBackground(hits, realmConfig);
 
+                final List<BannerItem> finalList = built;
                 ctrl.handler.post(new Runnable() {
                     @Override
                     public void run() {
                         if (activity.isFinishing() || activity.isDestroyed()) {
                             return;
                         }
-                        if (built.size() > 0) {
-                            ctrl.items = built;
+                        if (finalList != null && finalList.size() > 0) {
+                            ctrl.items = finalList;
                             ctrl.showSlide(0, true);
+                        } else if (ctrl.tvTitle != null) {
+                            ctrl.tvTitle.setText("Adicione sua lista para ver os destaques");
                         }
                     }
                 });
@@ -675,49 +658,74 @@ public class HomeCatalogBannerHelper {
         }).start();
     }
 
-    private static List<BannerItem> mergeTop10(
-            List<TmdbHit> tmdbHits,
-            Map<String, LocalMatch> movieByTmdb,
-            Map<String, LocalMatch> movieByNorm,
-            Map<String, LocalMatch> seriesByTmdb,
-            Map<String, LocalMatch> seriesByNorm,
-            List<BannerItem> localFallback) {
+    private static List<BannerItem> buildTop10InBackground(
+            List<TmdbHit> tmdbHits, RealmConfiguration realmConfig) {
         List<BannerItem> matched = new ArrayList<BannerItem>();
         List<BannerItem> unmatched = new ArrayList<BannerItem>();
+        List<BannerItem> offlineFallback = new ArrayList<BannerItem>();
 
-        if (tmdbHits != null && tmdbHits.size() > 0) {
-            for (int i = 0; i < tmdbHits.size(); i++) {
-                TmdbHit h = tmdbHits.get(i);
-                String img = (h.backdropUrl.length() > 4) ? h.backdropUrl : h.posterUrl;
-                if (img.length() <= 4) continue;
+        Realm bgRealm = null;
+        try {
+            if (realmConfig != null) {
+                bgRealm = Realm.getInstance(realmConfig);
+            }
 
-                if (!h.isSeries) {
-                    LocalMatch m = null;
-                    if (h.tmdbId.length() > 0) m = movieByTmdb.get(h.tmdbId);
-                    if (m == null) m = movieByNorm.get(normalizeTitle(h.title));
-                    if (m == null && h.origTitle.length() > 0) m = movieByNorm.get(normalizeTitle(h.origTitle));
+            if (tmdbHits != null && tmdbHits.size() > 0) {
+                int maxCheck = Math.min(tmdbHits.size(), 20);
+                for (int i = 0; i < maxCheck; i++) {
+                    TmdbHit h = tmdbHits.get(i);
+                    if (h == null || h.imageUrl.length() <= 4) continue;
 
-                    if (m != null) {
-                        matched.add(new BannerItem(0, false, h.title, h.overview, h.year, h.rating, img,
-                                true, m.id, m.name, m.extra));
-                    } else if (unmatched.size() < 10) {
-                        unmatched.add(new BannerItem(0, false, h.title, h.overview, h.year, h.rating, img,
-                                false, "", h.title, ""));
+                    BannerItem matchedItem = null;
+                    if (bgRealm != null) {
+                        matchedItem = findInBgRealm(bgRealm, h);
                     }
-                } else {
-                    LocalMatch s = null;
-                    if (h.tmdbId.length() > 0) s = seriesByTmdb.get(h.tmdbId);
-                    if (s == null) s = seriesByNorm.get(normalizeTitle(h.title));
-                    if (s == null && h.origTitle.length() > 0) s = seriesByNorm.get(normalizeTitle(h.origTitle));
-
-                    if (s != null) {
-                        matched.add(new BannerItem(0, true, h.title, h.overview, h.year, h.rating, img,
-                                true, s.id, s.name, s.extra));
+                    if (matchedItem != null) {
+                        matched.add(matchedItem);
                     } else if (unmatched.size() < 10) {
-                        unmatched.add(new BannerItem(0, true, h.title, h.overview, h.year, h.rating, img,
-                                false, "", h.title, ""));
+                        unmatched.add(new BannerItem(0, h.isSeries, h.title, h.overview,
+                                h.year, h.rating, h.imageUrl, false, "", h.title, ""));
                     }
                 }
+            } else if (bgRealm != null) {
+                // Offline fallback: grab ONLY up to 5 newest movies + 5 newest series (zero full scan!)
+                List<MovieModel> movies = bgRealm.where(MovieModel.class).findAll();
+                if (movies != null && movies.size() > 0) {
+                    int total = movies.size();
+                    int floor = Math.max(0, total - 30);
+                    for (int i = total - 1; i >= floor && offlineFallback.size() < 5; i--) {
+                        MovieModel m = movies.get(i);
+                        if (m == null || m.getName() == null) continue;
+                        String icon = m.getStream_icon();
+                        if (icon != null && icon.trim().startsWith("http")) {
+                            offlineFallback.add(new BannerItem(0, false, m.getName().trim(),
+                                    "", "", formatRating(m.getRating()), icon.trim(),
+                                    true, m.getStream_id(), m.getName(), m.getCategory_name()));
+                        }
+                    }
+                }
+                List<SeriesModel> series = bgRealm.where(SeriesModel.class).findAll();
+                if (series != null && series.size() > 0) {
+                    int total = series.size();
+                    int floor = Math.max(0, total - 30);
+                    for (int i = total - 1; i >= floor && offlineFallback.size() < 10; i--) {
+                        SeriesModel s = series.get(i);
+                        if (s == null || s.getName() == null) continue;
+                        String icon = s.getStream_icon();
+                        if (icon != null && icon.trim().startsWith("http")) {
+                            String r = (s.getRating() > 0f) ? formatFloatRating(s.getRating()) : "";
+                            offlineFallback.add(new BannerItem(0, true, s.getName().trim(),
+                                    "", "", r, icon.trim(),
+                                    true, s.getSeries_id(), s.getName(), s.getCategory_id()));
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            try {
+                if (bgRealm != null) bgRealm.close();
+            } catch (Throwable ignored) {
             }
         }
 
@@ -728,17 +736,66 @@ public class HomeCatalogBannerHelper {
         for (int i = 0; i < unmatched.size() && finalTop10.size() < 10; i++) {
             finalTop10.add(unmatched.get(i));
         }
-        if (finalTop10.size() == 0 && localFallback != null) {
-            for (int i = 0; i < localFallback.size() && finalTop10.size() < 10; i++) {
-                finalTop10.add(localFallback.get(i));
+        if (finalTop10.size() == 0) {
+            for (int i = 0; i < offlineFallback.size() && finalTop10.size() < 10; i++) {
+                finalTop10.add(offlineFallback.get(i));
             }
         }
-
-        // Assign clean sequential rank #1 .. #10
         for (int i = 0; i < finalTop10.size(); i++) {
             finalTop10.get(i).rank = i + 1;
         }
         return finalTop10;
+    }
+
+    private static BannerItem findInBgRealm(Realm bgRealm, TmdbHit h) {
+        try {
+            String shortTitle = shortenQuery(h.title);
+            String shortOrig = shortenQuery(h.origTitle);
+
+            if (!h.isSeries) {
+                MovieModel m = null;
+                if (h.tmdbId.length() > 0 && !"0".equals(h.tmdbId)) {
+                    m = bgRealm.where(MovieModel.class).equalTo("tmdb_id", h.tmdbId).findFirst();
+                }
+                if (m == null && shortTitle.length() >= 3) {
+                    m = bgRealm.where(MovieModel.class).contains("name", shortTitle, Case.INSENSITIVE).findFirst();
+                }
+                if (m == null && shortOrig.length() >= 3 && !shortOrig.equalsIgnoreCase(shortTitle)) {
+                    m = bgRealm.where(MovieModel.class).contains("name", shortOrig, Case.INSENSITIVE).findFirst();
+                }
+                if (m != null && m.getName() != null) {
+                    return new BannerItem(0, false, h.title, h.overview, h.year, h.rating, h.imageUrl,
+                            true, m.getStream_id(), m.getName(), m.getCategory_name());
+                }
+            } else {
+                SeriesModel s = null;
+                if (h.tmdbId.length() > 0 && !"0".equals(h.tmdbId)) {
+                    s = bgRealm.where(SeriesModel.class).equalTo("tmdb", h.tmdbId).findFirst();
+                }
+                if (s == null && shortTitle.length() >= 3) {
+                    s = bgRealm.where(SeriesModel.class).contains("name", shortTitle, Case.INSENSITIVE).findFirst();
+                }
+                if (s == null && shortOrig.length() >= 3 && !shortOrig.equalsIgnoreCase(shortTitle)) {
+                    s = bgRealm.where(SeriesModel.class).contains("name", shortOrig, Case.INSENSITIVE).findFirst();
+                }
+                if (s != null && s.getName() != null) {
+                    return new BannerItem(0, true, h.title, h.overview, h.year, h.rating, h.imageUrl,
+                            true, s.getSeries_id(), s.getName(), s.getCategory_id());
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private static String shortenQuery(String raw) {
+        if (raw == null) return "";
+        String s = raw.trim();
+        int colon = s.indexOf(':');
+        if (colon >= 4) {
+            s = s.substring(0, colon).trim();
+        }
+        return s;
     }
 
     private static List<TmdbHit> getOrFetchWeeklyTrending(String lang) {
@@ -755,20 +812,17 @@ public class HomeCatalogBannerHelper {
         }
 
         List<TmdbHit> result = new ArrayList<TmdbHit>();
-        for (int page = 1; page <= 2; page++) {
-            HttpURLConnection conn = null;
-            BufferedReader br = null;
-            try {
-                String endpoint = "https://api.themoviedb.org/3/trending/all/week?api_key="
-                        + apiKey + "&language=" + lang + "&page=" + page;
-                URL url = new URL(endpoint);
-                conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("GET");
-                conn.setConnectTimeout(7000);
-                conn.setReadTimeout(7000);
-                if (conn.getResponseCode() != 200) {
-                    continue;
-                }
+        HttpURLConnection conn = null;
+        BufferedReader br = null;
+        try {
+            String endpoint = "https://api.themoviedb.org/3/trending/all/week?api_key="
+                    + apiKey + "&language=" + lang + "&page=1";
+            URL url = new URL(endpoint);
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(5500);
+            conn.setReadTimeout(5500);
+            if (conn.getResponseCode() == 200) {
                 InputStream is = conn.getInputStream();
                 br = new BufferedReader(new InputStreamReader(is, "UTF-8"));
                 StringBuilder sb = new StringBuilder();
@@ -778,48 +832,50 @@ public class HomeCatalogBannerHelper {
                 }
                 JSONObject json = new JSONObject(sb.toString());
                 JSONArray arr = json.optJSONArray("results");
-                if (arr == null) continue;
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject obj = arr.optJSONObject(i);
+                        if (obj == null) continue;
+                        String mediaType = obj.optString("media_type", "");
+                        boolean isSeries;
+                        if ("movie".equalsIgnoreCase(mediaType)) {
+                            isSeries = false;
+                        } else if ("tv".equalsIgnoreCase(mediaType)) {
+                            isSeries = true;
+                        } else {
+                            continue;
+                        }
+                        String id = String.valueOf(obj.optInt("id", 0));
+                        String title = isSeries ? obj.optString("name", "") : obj.optString("title", "");
+                        String origTitle = isSeries ? obj.optString("original_name", "") : obj.optString("original_title", "");
+                        if (title.trim().length() == 0) title = origTitle;
+                        if (title.trim().length() == 0) continue;
 
-                for (int i = 0; i < arr.length(); i++) {
-                    JSONObject obj = arr.optJSONObject(i);
-                    if (obj == null) continue;
-                    String mediaType = obj.optString("media_type", "");
-                    boolean isSeries;
-                    if ("movie".equalsIgnoreCase(mediaType)) {
-                        isSeries = false;
-                    } else if ("tv".equalsIgnoreCase(mediaType)) {
-                        isSeries = true;
-                    } else {
-                        continue; // skip "person"
+                        String backdrop = obj.optString("backdrop_path", "");
+                        String poster = obj.optString("poster_path", "");
+                        if ("null".equalsIgnoreCase(backdrop)) backdrop = "";
+                        if ("null".equalsIgnoreCase(poster)) poster = "";
+                        // Use fast w780 backdrop for smooth memory footprint on TV Boxes & phones
+                        String imgUrl = (backdrop.length() > 2)
+                                ? ("https://image.tmdb.org/t/p/w780" + backdrop)
+                                : ((poster.length() > 2) ? ("https://image.tmdb.org/t/p/w500" + poster) : "");
+                        if (imgUrl.length() == 0) continue;
+
+                        String overview = obj.optString("overview", "").trim();
+                        String date = isSeries ? obj.optString("first_air_date", "") : obj.optString("release_date", "");
+                        String year = (date != null && date.length() >= 4) ? date.substring(0, 4) : "";
+                        double vote = obj.optDouble("vote_average", 0.0);
+                        String rating = (vote > 0.1) ? formatFloatRating((float) vote) : "";
+
+                        result.add(new TmdbHit(isSeries, id, title.trim(), origTitle.trim(),
+                                overview, year, rating, imgUrl));
                     }
-                    String id = String.valueOf(obj.optInt("id", 0));
-                    String title = isSeries ? obj.optString("name", "") : obj.optString("title", "");
-                    String origTitle = isSeries ? obj.optString("original_name", "") : obj.optString("original_title", "");
-                    if (title.trim().length() == 0) title = origTitle;
-                    if (title.trim().length() == 0) continue;
-
-                    String backdrop = obj.optString("backdrop_path", "");
-                    String poster = obj.optString("poster_path", "");
-                    if ("null".equalsIgnoreCase(backdrop)) backdrop = "";
-                    if ("null".equalsIgnoreCase(poster)) poster = "";
-                    String backdropUrl = (backdrop.length() > 2) ? ("https://image.tmdb.org/t/p/w1280" + backdrop) : "";
-                    String posterUrl = (poster.length() > 2) ? ("https://image.tmdb.org/t/p/w780" + poster) : "";
-                    if (backdropUrl.length() == 0 && posterUrl.length() == 0) continue;
-
-                    String overview = obj.optString("overview", "").trim();
-                    String date = isSeries ? obj.optString("first_air_date", "") : obj.optString("release_date", "");
-                    String year = (date != null && date.length() >= 4) ? date.substring(0, 4) : "";
-                    double vote = obj.optDouble("vote_average", 0.0);
-                    String rating = (vote > 0.1) ? formatFloatRating((float) vote) : "";
-
-                    result.add(new TmdbHit(isSeries, id, title.trim(), origTitle.trim(),
-                            overview, year, rating, backdropUrl, posterUrl));
                 }
-            } catch (Throwable ignored) {
-            } finally {
-                try { if (br != null) br.close(); } catch (Throwable ignored) {}
-                try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) {}
             }
+        } catch (Throwable ignored) {
+        } finally {
+            try { if (br != null) br.close(); } catch (Throwable ignored) {}
+            try { if (conn != null) conn.disconnect(); } catch (Throwable ignored) {}
         }
 
         if (result.size() > 0) {
@@ -828,86 +884,6 @@ public class HomeCatalogBannerHelper {
             sCachedLang = lang;
         }
         return result;
-    }
-
-    private static void snapshotLocalRealm(
-            Activity activity,
-            Map<String, LocalMatch> movieByTmdb,
-            Map<String, LocalMatch> movieByNorm,
-            Map<String, LocalMatch> seriesByTmdb,
-            Map<String, LocalMatch> seriesByNorm,
-            List<BannerItem> localFallback) {
-        try {
-            boolean isM3u = false;
-            try {
-                isM3u = new PreferenceHelper(activity).getSharedPreferenceISM3U();
-            } catch (Throwable ignored) {
-            }
-            RealmController rc = RealmController.with();
-            if (rc == null) return;
-
-            List<MovieModel> movies = rc.getMoviesByKey("", isM3u);
-            if (movies != null) {
-                int total = movies.size();
-                for (int i = 0; i < total; i++) {
-                    MovieModel m = movies.get(i);
-                    if (m == null) continue;
-                    String nm = m.getName();
-                    if (nm == null || nm.trim().length() == 0) continue;
-                    LocalMatch lm = new LocalMatch(m.getStream_id(), nm, m.getCategory_name());
-                    String tid = m.getTmdb_id();
-                    if (tid != null && tid.trim().length() > 0 && !"0".equals(tid.trim())) {
-                        movieByTmdb.put(tid.trim(), lm);
-                    }
-                    String norm = normalizeTitle(nm);
-                    if (norm.length() > 1 && !movieByNorm.containsKey(norm)) {
-                        movieByNorm.put(norm, lm);
-                    }
-                }
-                for (int i = total - 1; i >= 0 && localFallback.size() < 5; i--) {
-                    MovieModel m = movies.get(i);
-                    if (m == null || m.getName() == null) continue;
-                    String icon = m.getStream_icon();
-                    if (icon != null && icon.trim().startsWith("http")) {
-                        localFallback.add(new BannerItem(localFallback.size() + 1, false,
-                                m.getName().trim(), "", "", formatRating(m.getRating()), icon.trim(),
-                                true, m.getStream_id(), m.getName(), m.getCategory_name()));
-                    }
-                }
-            }
-
-            List<SeriesModel> series = rc.getSeriesByKey("");
-            if (series != null) {
-                int total = series.size();
-                for (int i = 0; i < total; i++) {
-                    SeriesModel s = series.get(i);
-                    if (s == null) continue;
-                    String nm = s.getName();
-                    if (nm == null || nm.trim().length() == 0) continue;
-                    LocalMatch ls = new LocalMatch(s.getSeries_id(), nm, s.getCategory_id());
-                    String tid = s.getTmdb();
-                    if (tid != null && tid.trim().length() > 0 && !"0".equals(tid.trim())) {
-                        seriesByTmdb.put(tid.trim(), ls);
-                    }
-                    String norm = normalizeTitle(nm);
-                    if (norm.length() > 1 && !seriesByNorm.containsKey(norm)) {
-                        seriesByNorm.put(norm, ls);
-                    }
-                }
-                for (int i = total - 1; i >= 0 && localFallback.size() < 10; i--) {
-                    SeriesModel s = series.get(i);
-                    if (s == null || s.getName() == null) continue;
-                    String icon = s.getStream_icon();
-                    if (icon != null && icon.trim().startsWith("http")) {
-                        String r = (s.getRating() > 0f) ? formatFloatRating(s.getRating()) : "";
-                        localFallback.add(new BannerItem(localFallback.size() + 1, true,
-                                s.getName().trim(), "", "", r, icon.trim(),
-                                true, s.getSeries_id(), s.getName(), s.getCategory_id()));
-                    }
-                }
-            }
-        } catch (Throwable ignored) {
-        }
     }
 
     private static void openBannerItem(Activity activity, BannerItem item) {
@@ -928,78 +904,13 @@ public class HomeCatalogBannerHelper {
                 }
                 return;
             }
-
-            // Try quick Realm substring lookup on title before falling back to SearchActivity
-            RealmController rc = RealmController.with();
-            if (rc != null && item.title.length() >= 3) {
-                String query = item.title;
-                int colon = query.indexOf(':');
-                if (colon >= 4) {
-                    query = query.substring(0, colon).trim();
-                }
-                if (item.isSeries) {
-                    List<SeriesModel> hits = rc.getSeriesByKey(query);
-                    if (hits != null && hits.size() > 0 && hits.get(0) != null) {
-                        SeriesModel s = hits.get(0);
-                        Intent intent = new Intent(activity, SeriesInfoActivity.class);
-                        intent.putExtra("series_id", s.getSeries_id() != null ? s.getSeries_id() : "");
-                        intent.putExtra("name", s.getName() != null ? s.getName() : "");
-                        intent.putExtra("category_id", s.getCategory_id() != null ? s.getCategory_id() : "");
-                        activity.startActivity(intent);
-                        return;
-                    }
-                } else {
-                    boolean isM3u = false;
-                    try { isM3u = new PreferenceHelper(activity).getSharedPreferenceISM3U(); } catch (Throwable ignored) {}
-                    List<MovieModel> hits = rc.getMoviesByKey(query, isM3u);
-                    if (hits != null && hits.size() > 0 && hits.get(0) != null) {
-                        MovieModel m = hits.get(0);
-                        Intent intent = new Intent(activity, MovieInfoActivity.class);
-                        intent.putExtra("stream_id", m.getStream_id() != null ? m.getStream_id() : "");
-                        intent.putExtra("name", m.getName() != null ? m.getName() : "");
-                        intent.putExtra("category_name", m.getCategory_name() != null ? m.getCategory_name() : "");
-                        activity.startActivity(intent);
-                        return;
-                    }
-                }
-            }
-
-            // Fallback: open SearchActivity pre-filled with the exact Top 10 title!
+            // Instant pre-filled search with zero UI-thread Realm blocking!
             Intent search = new Intent(activity, SearchActivity.class);
             search.putExtra("is_live", false);
             search.putExtra("search_key", item.title);
             activity.startActivity(search);
         } catch (Throwable ignored) {
         }
-    }
-
-    private static int computeRealmSignature(Activity activity) {
-        try {
-            boolean isM3u = false;
-            try { isM3u = new PreferenceHelper(activity).getSharedPreferenceISM3U(); } catch (Throwable ignored) {}
-            RealmController rc = RealmController.with();
-            if (rc == null) return 0;
-            List<MovieModel> m = rc.getMoviesByKey("", isM3u);
-            List<SeriesModel> s = rc.getSeriesByKey("");
-            return ((m != null) ? m.size() : 0) * 31 + ((s != null) ? s.size() : 0);
-        } catch (Throwable ignored) {
-            return 0;
-        }
-    }
-
-    private static String normalizeTitle(String raw) {
-        if (raw == null) return "";
-        String s = raw.trim();
-        // Strip common IPTV quality / year / tag suffixes: (2025), [4K], [L], [LEG], [DUB], | FHD
-        s = s.replaceAll("\\([^)]*\\)", " ");
-        s = s.replaceAll("\\[[^\\]]*\\]", " ");
-        s = s.replaceAll("(?i)\\b(4k|uhd|fhd|hd|sd|dub|dublado|leg|legendado|dual|cam|ts)\\b", " ");
-        try {
-            s = Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{InCombiningDiacriticalMarks}+", "");
-        } catch (Throwable ignored) {
-        }
-        s = s.toLowerCase(Locale.US).replaceAll("[^a-z0-9]+", " ").trim();
-        return s;
     }
 
     private static String resolveTmdbLang(Context ctx) {

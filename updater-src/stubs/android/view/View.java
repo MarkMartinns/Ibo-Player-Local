@@ -8,6 +8,10 @@ public class View {
     public interface OnFocusChangeListener {
         void onFocusChange(View v, boolean hasFocus);
     }
+    public interface OnAttachStateChangeListener {
+        void onViewAttachedToWindow(View v);
+        void onViewDetachedFromWindow(View v);
+    }
     public static final int VISIBLE = 0;
     public static final int INVISIBLE = 4;
     public static final int GONE = 8;
@@ -45,6 +49,8 @@ public class View {
     public boolean requestFocus() { return false; }
     public void setOnClickListener(OnClickListener l) {}
     public void setOnFocusChangeListener(OnFocusChangeListener l) {}
+    public void addOnAttachStateChangeListener(OnAttachStateChangeListener listener) {}
+    public boolean isAttachedToWindow() { return true; }
     public void setScaleX(float scaleX) {}
     public void setScaleY(float scaleY) {}
     public void setClipToOutline(boolean clipToOutline) {}

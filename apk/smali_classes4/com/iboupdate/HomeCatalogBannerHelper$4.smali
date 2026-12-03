@@ -3,7 +3,7 @@
 .source "HomeCatalogBannerHelper.java"
 
 # interfaces
-.implements Landroid/view/View$OnFocusChangeListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,15 +20,9 @@
 # instance fields
 .field final synthetic val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-.field final synthetic val$d:F
-
-.field final synthetic val$focusRing:Landroid/view/View;
-
-.field final synthetic val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
-
 
 # direct methods
-.method constructor <init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/view/View;FLcom/iboupdate/GlobalThemeManager$ThemeSpec;)V
+.method constructor <init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,14 +30,8 @@
         }
     .end annotation
 
-    .line 583
+    .line 555
     iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
-
-    iput-object p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$focusRing:Landroid/view/View;
-
-    iput p3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$d:F
-
-    iput-object p4, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,89 +40,22 @@
 
 
 # virtual methods
-.method public onFocusChange(Landroid/view/View;Z)V
-    .locals 5
+.method public onClick(Landroid/view/View;)V
+    .locals 2
 
-    .line 586
+    .line 558
+    iget-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
+
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    iput-boolean p2, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->paused:Z
+    iget v0, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
 
-    .line 587
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$focusRing:Landroid/view/View;
+    const/4 v1, 0x1
 
-    iget v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$d:F
+    add-int/2addr v0, v1
 
-    .line 588
-    const/high16 v2, 0x41600000    # 14.0f
+    invoke-virtual {p1, v0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->showSlide(IZ)V
 
-    invoke-static {v1, v2}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
-
-    move-result v1
-
-    iget v2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$d:F
-
-    .line 589
-    if-eqz p2, :cond_0
-
-    const/high16 v3, 0x40400000    # 3.0f
-
-    goto :goto_0
-
-    :cond_0
-    const/high16 v3, 0x3fc00000    # 1.5f
-
-    :goto_0
-    invoke-static {v2, v3}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
-
-    move-result v2
-
-    .line 590
-    iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$spec:Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
-
-    if-eqz p2, :cond_1
-
-    iget v3, v3, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->accentBright:I
-
-    goto :goto_1
-
-    :cond_1
-    iget v3, v3, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->border:I
-
-    .line 587
-    :goto_1
-    const/4 v4, 0x0
-
-    invoke-static {v4, v1, v2, v3}, Lcom/iboupdate/GlobalThemeManager;->roundRect(IIII)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 591
-    nop
-
-    .line 592
-    iget v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$4;->val$d:F
-
-    if-eqz p2, :cond_2
-
-    const/high16 p2, 0x41200000    # 10.0f
-
-    goto :goto_2
-
-    :cond_2
-    const/high16 p2, 0x40000000    # 2.0f
-
-    :goto_2
-    invoke-static {v0, p2}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
-
-    move-result p2
-
-    int-to-float p2, p2
-
-    invoke-virtual {p1, p2}, Landroid/view/View;->setElevation(F)V
-
-    .line 594
+    .line 559
     return-void
 .end method

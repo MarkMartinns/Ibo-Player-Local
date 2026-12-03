@@ -42,34 +42,34 @@
 .method constructor <init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
 
-    .line 116
+    .line 99
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 117
+    .line 100
     iput p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->rank:I
 
-    .line 118
+    .line 101
     iput-boolean p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->isSeries:Z
 
-    .line 119
+    .line 102
     iput-object p3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->title:Ljava/lang/String;
 
-    .line 120
+    .line 103
     iput-object p4, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->overview:Ljava/lang/String;
 
-    .line 121
+    .line 104
     iput-object p5, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->year:Ljava/lang/String;
 
-    .line 122
+    .line 105
     iput-object p6, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->rating:Ljava/lang/String;
 
-    .line 123
+    .line 106
     iput-object p7, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->imageUrl:Ljava/lang/String;
 
-    .line 124
+    .line 107
     iput-boolean p8, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->inPlaylist:Z
 
-    .line 125
+    .line 108
     const-string p1, ""
 
     if-eqz p9, :cond_0
@@ -82,7 +82,7 @@
     :goto_0
     iput-object p9, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localId:Ljava/lang/String;
 
-    .line 126
+    .line 109
     if-eqz p10, :cond_1
 
     goto :goto_1
@@ -93,7 +93,7 @@
     :goto_1
     iput-object p10, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localName:Ljava/lang/String;
 
-    .line 127
+    .line 110
     if-eqz p11, :cond_2
 
     goto :goto_2
@@ -104,6 +104,6 @@
     :goto_2
     iput-object p11, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localExtra:Ljava/lang/String;
 
-    .line 128
+    .line 111
     return-void
 .end method

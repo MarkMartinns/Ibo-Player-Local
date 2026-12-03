@@ -8,8 +8,7 @@
     value = {
         Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;,
         Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;,
-        Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;,
-        Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
+        Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;
     }
 .end annotation
 
@@ -42,17 +41,17 @@
 .method static constructor <clinit>()V
     .locals 2
 
-    .line 59
+    .line 57
     const/4 v0, 0x0
 
     sput-object v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
 
-    .line 60
+    .line 58
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdbTime:J
 
-    .line 61
+    .line 59
     const-string v0, ""
 
     sput-object v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedLang:Ljava/lang/String;
@@ -63,7 +62,7 @@
 .method public constructor <init>()V
     .locals 0
 
-    .line 52
+    .line 50
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -72,7 +71,7 @@
 .method static synthetic access$000(Landroid/content/Context;)F
     .locals 0
 
-    .line 52
+    .line 50
     invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->getDensity(Landroid/content/Context;)F
 
     move-result p0
@@ -83,7 +82,7 @@
 .method static synthetic access$100(FF)I
     .locals 0
 
-    .line 52
+    .line 50
     invoke-static {p0, p1}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
 
     move-result p0
@@ -94,45 +93,34 @@
 .method static synthetic access$200(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 0
 
-    .line 52
+    .line 50
     invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->buildHeroUi(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 
     return-void
 .end method
 
-.method static synthetic access$300(Landroid/app/Activity;)I
+.method static synthetic access$300(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 0
 
-    .line 52
-    invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->computeRealmSignature(Landroid/app/Activity;)I
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$400(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
-    .locals 0
-
-    .line 52
-    invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->loadAndBindTop10(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+    .line 50
+    invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->loadTop10Async(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 
     return-void
 .end method
 
-.method static synthetic access$500(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;)V
+.method static synthetic access$400(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;)V
     .locals 0
 
-    .line 52
+    .line 50
     invoke-static {p0, p1}, Lcom/iboupdate/HomeCatalogBannerHelper;->openBannerItem(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;)V
 
     return-void
 .end method
 
-.method static synthetic access$600(Ljava/lang/String;)Ljava/util/List;
+.method static synthetic access$500(Ljava/lang/String;)Ljava/util/List;
     .locals 0
 
-    .line 52
+    .line 50
     invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->getOrFetchWeeklyTrending(Ljava/lang/String;)Ljava/util/List;
 
     move-result-object p0
@@ -140,11 +128,11 @@
     return-object p0
 .end method
 
-.method static synthetic access$700(Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)Ljava/util/List;
+.method static synthetic access$600(Ljava/util/List;Lio/realm/RealmConfiguration;)Ljava/util/List;
     .locals 0
 
-    .line 52
-    invoke-static/range {p0 .. p5}, Lcom/iboupdate/HomeCatalogBannerHelper;->mergeTop10(Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)Ljava/util/List;
+    .line 50
+    invoke-static {p0, p1}, Lcom/iboupdate/HomeCatalogBannerHelper;->buildTop10InBackground(Ljava/util/List;Lio/realm/RealmConfiguration;)Ljava/util/List;
 
     move-result-object p0
 
@@ -154,10 +142,10 @@
 .method public static attachOrRefresh(Landroid/app/Activity;)V
     .locals 7
 
-    .line 282
+    .line 265
     const-string v0, "ibo_top10_hero_banner"
 
-    if-eqz p0, :cond_a
+    if-eqz p0, :cond_9
 
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
@@ -167,7 +155,7 @@
 
     goto/16 :goto_3
 
-    .line 286
+    .line 269
     :cond_0
     const v1, 0x1020002
 
@@ -176,10 +164,10 @@
 
     move-result-object v1
 
-    .line 287
+    .line 270
     instance-of v2, v1, Landroid/view/ViewGroup;
 
-    if-eqz v2, :cond_9
+    if-eqz v2, :cond_8
 
     move-object v2, v1
 
@@ -193,7 +181,7 @@
 
     goto/16 :goto_1
 
-    .line 290
+    .line 273
     :cond_1
     check-cast v1, Landroid/view/ViewGroup;
 
@@ -203,195 +191,177 @@
 
     move-result-object v1
 
-    .line 291
+    .line 274
     if-nez v1, :cond_2
 
-    .line 292
+    .line 275
     return-void
 
-    .line 295
+    .line 279
     :cond_2
     invoke-virtual {v1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v3
 
-    .line 296
-    instance-of v4, v3, Landroid/widget/FrameLayout;
+    if-eqz v3, :cond_3
 
-    if-eqz v4, :cond_5
-
-    .line 297
-    invoke-virtual {v3}, Landroid/view/View;->getTag()Ljava/lang/Object;
-
-    .line 299
-    check-cast v3, Landroid/widget/FrameLayout;
-
-    .line 300
-    invoke-virtual {v3}, Landroid/widget/FrameLayout;->getChildCount()I
-
-    move-result v4
-
-    if-lez v4, :cond_5
-
-    .line 301
-    invoke-virtual {v3, v2}, Landroid/widget/FrameLayout;->getChildAt(I)Landroid/view/View;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Landroid/view/View;->getTag()Ljava/lang/Object;
-
-    move-result-object v3
-
-    .line 302
-    instance-of v4, v3, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
-
-    if-eqz v4, :cond_5
-
-    .line 303
-    check-cast v3, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
-
-    .line 304
-    invoke-static {p0}, Lcom/iboupdate/HomeCatalogBannerHelper;->computeRealmSignature(Landroid/app/Activity;)I
-
-    move-result p0
-
-    .line 305
-    iget-boolean v0, v3, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->loadedOnce:Z
-
-    if-eqz v0, :cond_3
-
-    iget v0, v3, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->lastRealmSignature:I
-
-    if-eq p0, v0, :cond_4
-
-    .line 306
-    :cond_3
-    iput p0, v3, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->lastRealmSignature:I
-
-    .line 307
-    invoke-static {v3}, Lcom/iboupdate/HomeCatalogBannerHelper;->loadAndBindTop10(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
-
-    .line 309
-    :cond_4
+    .line 280
     return-void
 
-    .line 314
-    :cond_5
+    .line 283
+    :cond_3
     invoke-static {v1}, Lcom/iboupdate/HomeCatalogBannerHelper;->findMaxViewAds(Landroid/view/View;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 315
-    if-nez v1, :cond_6
+    .line 284
+    if-nez v1, :cond_4
 
-    .line 316
+    .line 285
     return-void
 
-    .line 319
-    :cond_6
+    .line 288
+    :cond_4
     invoke-virtual {v1}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
 
-    .line 320
+    .line 289
     instance-of v4, v3, Landroid/view/ViewGroup;
 
-    if-nez v4, :cond_7
+    if-nez v4, :cond_5
 
-    .line 321
+    .line 290
     return-void
 
-    .line 323
-    :cond_7
+    .line 292
+    :cond_5
     check-cast v3, Landroid/view/ViewGroup;
 
-    .line 324
+    .line 294
+    instance-of v4, v1, Landroid/widget/FrameLayout;
+
+    const/4 v5, 0x1
+
+    if-eqz v4, :cond_6
+
+    .line 296
+    check-cast v1, Landroid/widget/FrameLayout;
+
+    .line 297
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
+
+    .line 298
+    const/4 v0, 0x0
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 299
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    .line 300
+    invoke-virtual {v1, v5}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
+
+    .line 301
+    invoke-virtual {v1, v5}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
+
+    .line 302
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->setVisibility(I)V
+
+    .line 303
+    invoke-virtual {v1}, Landroid/widget/FrameLayout;->bringToFront()V
+
+    goto :goto_0
+
+    .line 305
+    :cond_6
     invoke-virtual {v3, v1}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v4
 
-    .line 325
+    .line 306
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
-    move-result-object v5
+    move-result-object v6
 
-    .line 326
-    const/16 v6, 0x8
+    .line 307
+    invoke-virtual {v3, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    invoke-virtual {v1, v6}, Landroid/view/View;->setVisibility(I)V
-
-    .line 327
+    .line 308
     invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->setVisibility(I)V
 
-    .line 329
+    .line 310
     new-instance v1, Landroid/widget/FrameLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 330
+    .line 311
     invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 331
-    const/4 v0, 0x1
+    .line 312
+    invoke-virtual {v1, v5}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
 
-    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
+    .line 313
+    invoke-virtual {v1, v5}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
 
-    .line 332
-    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->setClipToPadding(Z)V
+    .line 315
+    if-eqz v6, :cond_7
 
-    .line 334
-    if-eqz v5, :cond_8
-
-    .line 335
-    add-int/2addr v4, v0
-
-    invoke-virtual {v3, v1, v4, v5}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    .line 316
+    invoke-virtual {v3, v1, v4, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     goto :goto_0
 
-    .line 337
-    :cond_8
+    .line 318
+    :cond_7
     new-instance v0, Landroid/view/ViewGroup$LayoutParams;
 
     const/4 v2, -0x1
 
     invoke-direct {v0, v2, v2}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v3, v1, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v3, v1, v4, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 341
+    .line 323
     :goto_0
     new-instance v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
     invoke-direct {v0, p0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;-><init>(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
 
-    .line 342
+    .line 324
     new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$1;
 
-    invoke-direct {v2, p0, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$1;-><init>(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+    invoke-direct {v2, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$1;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
+
+    .line 334
+    new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$2;
+
+    invoke-direct {v2, p0, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$2;-><init>(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->post(Ljava/lang/Runnable;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 353
+    .line 345
     goto :goto_2
 
-    .line 288
-    :cond_9
+    .line 271
+    :cond_8
     :goto_1
     return-void
 
-    .line 352
+    .line 344
     :catchall_0
     move-exception p0
 
-    .line 354
+    .line 346
     :goto_2
     return-void
 
-    .line 283
-    :cond_a
+    .line 266
+    :cond_9
     :goto_3
     return-void
 .end method
@@ -399,43 +369,43 @@
 .method private static buildHeroUi(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 18
 
-    .line 357
+    .line 349
     move-object/from16 v0, p0
 
     iget-object v1, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
 
-    .line 358
+    .line 350
     iget-object v2, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->container:Landroid/widget/FrameLayout;
 
-    .line 359
+    .line 351
     invoke-virtual {v2}, Landroid/widget/FrameLayout;->removeAllViews()V
 
-    .line 361
+    .line 353
     invoke-static {v1}, Lcom/iboupdate/HomeCatalogBannerHelper;->getDensity(Landroid/content/Context;)F
 
     move-result v3
 
-    .line 362
+    .line 354
     invoke-static {v1}, Lcom/iboupdate/GlobalThemeManager;->getCurrentSpec(Landroid/content/Context;)Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
 
     move-result-object v4
 
-    .line 364
+    .line 356
     invoke-virtual {v2}, Landroid/widget/FrameLayout;->getWidth()I
 
     move-result v5
 
-    .line 365
+    .line 357
     invoke-virtual {v2}, Landroid/widget/FrameLayout;->getHeight()I
 
     move-result v6
 
-    .line 366
+    .line 358
     if-lez v5, :cond_0
 
     if-gtz v6, :cond_3
 
-    .line 367
+    .line 359
     :cond_0
     invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -445,7 +415,7 @@
 
     move-result-object v5
 
-    .line 368
+    .line 360
     if-eqz v5, :cond_1
 
     iget v6, v5, Landroid/util/DisplayMetrics;->widthPixels:I
@@ -469,7 +439,7 @@
 
     move-result v6
 
-    .line 369
+    .line 361
     :goto_0
     if-eqz v5, :cond_2
 
@@ -501,7 +471,7 @@
 
     move/from16 v5, v17
 
-    .line 371
+    .line 363
     :cond_3
     const/high16 v7, 0x43a00000    # 320.0f
 
@@ -532,22 +502,19 @@
     :goto_2
     const/4 v6, 0x1
 
-    .line 373
+    .line 365
     :goto_3
     new-instance v7, Landroid/widget/FrameLayout;
 
     invoke-direct {v7, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 374
-    invoke-virtual {v7, v0}, Landroid/widget/FrameLayout;->setTag(Ljava/lang/Object;)V
-
-    .line 375
+    .line 366
     invoke-virtual {v7, v9}, Landroid/widget/FrameLayout;->setFocusable(Z)V
 
-    .line 376
+    .line 367
     invoke-virtual {v7, v9}, Landroid/widget/FrameLayout;->setClickable(Z)V
 
-    .line 377
+    .line 368
     new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v11, -0x1
@@ -556,7 +523,7 @@
 
     invoke-virtual {v7, v10}, Landroid/widget/FrameLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 379
+    .line 370
     iget v10, v4, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->bgTop:I
 
     const/high16 v12, 0x41600000    # 14.0f
@@ -579,63 +546,60 @@
 
     invoke-virtual {v7, v8}, Landroid/widget/FrameLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 380
+    .line 371
     nop
 
-    .line 381
+    .line 372
     invoke-virtual {v7, v9}, Landroid/widget/FrameLayout;->setClipToOutline(Z)V
 
-    .line 383
-    iput-object v7, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->heroTapTarget:Landroid/widget/FrameLayout;
-
-    .line 386
+    .line 376
     new-instance v8, Landroid/widget/ImageView;
 
     invoke-direct {v8, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 387
+    .line 377
     new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v10, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v8, v10}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 389
+    .line 379
     sget-object v10, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v8, v10}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 390
+    .line 380
     iget v10, v4, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->bgTop:I
 
     invoke-virtual {v8, v10}, Landroid/widget/ImageView;->setBackgroundColor(I)V
 
-    .line 391
+    .line 381
     invoke-virtual {v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 392
+    .line 382
     iput-object v8, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->ivBackdrop:Landroid/widget/ImageView;
 
-    .line 395
+    .line 385
     new-instance v8, Landroid/view/View;
 
     invoke-direct {v8, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 396
+    .line 386
     new-instance v10, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v10, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v8, v10}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 398
+    .line 388
     new-instance v10, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v13, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
 
-    const v15, -0x47f9f5ea
+    const v15, -0x4ff9f5ea
 
-    const v9, 0x26060a16
+    const v9, 0x22060a16
 
     const v14, -0x14faf7ee
 
@@ -647,31 +611,31 @@
 
     invoke-virtual {v8, v10}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 401
+    .line 391
     invoke-virtual {v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 404
+    .line 394
     new-instance v8, Landroid/view/View;
 
     invoke-direct {v8, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 405
+    .line 395
     new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v9, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 407
+    .line 397
     new-instance v9, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v10, Landroid/graphics/drawable/GradientDrawable$Orientation;->TOP_BOTTOM:Landroid/graphics/drawable/GradientDrawable$Orientation;
 
-    const v13, 0x10050812
+    const v13, 0xc050812
 
     const v14, -0x19fbf8f0
 
-    const v15, 0x20050812
+    const v15, 0x18050812
 
     filled-new-array {v15, v13, v14}, [I
 
@@ -681,22 +645,22 @@
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 410
+    .line 400
     invoke-virtual {v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 413
+    .line 403
     new-instance v8, Landroid/view/View;
 
     invoke-direct {v8, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 414
+    .line 404
     new-instance v9, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v9, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 416
+    .line 406
     invoke-static {v3, v12}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
 
     move-result v9
@@ -717,20 +681,20 @@
 
     invoke-virtual {v8, v9}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 417
+    .line 407
     invoke-virtual {v7, v8}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 420
+    .line 410
     new-instance v9, Landroid/widget/LinearLayout;
 
     invoke-direct {v9, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 421
+    .line 411
     const/4 v10, 0x1
 
     invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 422
+    .line 412
     if-eqz v6, :cond_6
 
     const/high16 v13, 0x41200000    # 10.0f
@@ -745,7 +709,7 @@
 
     move-result v13
 
-    .line 423
+    .line 413
     if-eqz v6, :cond_7
 
     const/high16 v15, 0x41000000    # 8.0f
@@ -760,32 +724,32 @@
 
     move-result v15
 
-    .line 424
+    .line 414
     invoke-virtual {v9, v13, v15, v13, v15}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 425
+    .line 415
     new-instance v13, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v13, v11, v11}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v9, v13}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 429
+    .line 419
     new-instance v13, Landroid/widget/LinearLayout;
 
     invoke-direct {v13, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 430
+    .line 420
     const/4 v15, 0x0
 
     invoke-virtual {v13, v15}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 431
+    .line 421
     const/16 v15, 0x10
 
     invoke-virtual {v13, v15}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 432
+    .line 422
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v12, -0x2
@@ -794,27 +758,27 @@
 
     invoke-virtual {v13, v10}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 435
+    .line 425
     new-instance v10, Landroid/widget/TextView;
 
     invoke-direct {v10, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 436
+    .line 426
     const-string v14, "\ud83d\udd25 TOP 10 DA SEMANA"
 
     invoke-virtual {v10, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 437
+    .line 427
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 438
+    .line 428
     sget-object v14, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v15, 0x1
 
     invoke-virtual {v10, v14, v15}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 439
+    .line 429
     if-eqz v6, :cond_8
 
     const/high16 v15, 0x41080000    # 8.5f
@@ -829,7 +793,7 @@
 
     invoke-virtual {v10, v14, v15}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 440
+    .line 430
     if-eqz v6, :cond_9
 
     const/high16 v12, 0x40c00000    # 6.0f
@@ -872,7 +836,7 @@
 
     invoke-virtual {v10, v12, v11, v15, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 441
+    .line 431
     const/high16 v2, 0x40c00000    # 6.0f
 
     invoke-static {v3, v2}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -895,35 +859,35 @@
 
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 442
+    .line 432
     invoke-virtual {v13, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 443
+    .line 433
     iput-object v10, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvRank:Landroid/widget/TextView;
 
-    .line 445
+    .line 435
     new-instance v10, Landroid/widget/TextView;
 
     invoke-direct {v10, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 446
+    .line 436
     const-string v11, "FILME"
 
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 447
+    .line 437
     const/4 v11, -0x1
 
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 448
+    .line 438
     sget-object v11, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v12, 0x1
 
     invoke-virtual {v10, v11, v12}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 449
+    .line 439
     if-eqz v6, :cond_b
 
     const/high16 v12, 0x41000000    # 8.0f
@@ -938,7 +902,7 @@
 
     invoke-virtual {v10, v15, v12}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 450
+    .line 440
     const/high16 v12, 0x40c00000    # 6.0f
 
     invoke-static {v3, v12}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -959,14 +923,14 @@
 
     invoke-virtual {v10, v15, v11, v2, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 451
+    .line 441
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v11, -0x2
 
     invoke-direct {v2, v11, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 453
+    .line 443
     const/high16 v11, 0x40c00000    # 6.0f
 
     invoke-static {v3, v11}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -975,33 +939,33 @@
 
     iput v12, v2, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 454
+    .line 444
     invoke-virtual {v10, v2}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 455
+    .line 445
     invoke-virtual {v13, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 456
+    .line 446
     iput-object v10, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvType:Landroid/widget/TextView;
 
-    .line 458
+    .line 448
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 459
+    .line 449
     const v10, -0x21fb9
 
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 460
+    .line 450
     sget-object v10, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v11, 0x1
 
     invoke-virtual {v2, v10, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 461
+    .line 451
     if-eqz v6, :cond_c
 
     const/high16 v10, 0x41080000    # 8.5f
@@ -1016,7 +980,7 @@
 
     invoke-virtual {v2, v11, v10}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 462
+    .line 452
     const/high16 v10, 0x40c00000    # 6.0f
 
     invoke-static {v3, v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -1039,7 +1003,7 @@
 
     invoke-virtual {v2, v11, v15, v14, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 463
+    .line 453
     const v11, -0x4cf9f5ea
 
     invoke-static {v3, v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -1054,67 +1018,67 @@
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 464
+    .line 454
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v12, -0x2
 
     invoke-direct {v11, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 466
+    .line 456
     invoke-static {v3, v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
 
     move-result v12
 
     iput v12, v11, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 467
+    .line 457
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 468
+    .line 458
     const/16 v10, 0x8
 
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 469
+    .line 459
     invoke-virtual {v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 470
+    .line 460
     iput-object v2, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvMeta:Landroid/widget/TextView;
 
-    .line 472
+    .line 462
     if-nez v6, :cond_d
 
-    .line 473
+    .line 463
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 474
+    .line 464
     const-string v11, "\u2713 NA SUA LISTA"
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 475
+    .line 465
     const/4 v11, -0x1
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 476
+    .line 466
     sget-object v11, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v12, 0x1
 
     invoke-virtual {v2, v11, v12}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 477
+    .line 467
     const/high16 v11, 0x41100000    # 9.0f
 
     const/4 v12, 0x2
 
     invoke-virtual {v2, v12, v11}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 478
+    .line 468
     const/high16 v11, 0x40e00000    # 7.0f
 
     invoke-static {v3, v11}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -1137,7 +1101,7 @@
 
     invoke-virtual {v2, v12, v15, v11, v14}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 479
+    .line 469
     const v11, -0x22ef467f
 
     const/high16 v12, 0x40c00000    # 6.0f
@@ -1154,48 +1118,48 @@
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 480
+    .line 470
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v14, -0x2
 
     invoke-direct {v11, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 482
+    .line 472
     invoke-static {v3, v12}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
 
     move-result v14
 
     iput v14, v11, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 483
+    .line 473
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 484
+    .line 474
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 485
+    .line 475
     invoke-virtual {v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 486
+    .line 476
     iput-object v2, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvInList:Landroid/widget/TextView;
 
     goto :goto_b
 
-    .line 472
+    .line 462
     :cond_d
     const/high16 v12, 0x40c00000    # 6.0f
 
-    .line 488
+    .line 478
     :goto_b
     invoke-virtual {v9, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 491
+    .line 480
     new-instance v2, Landroid/view/View;
 
     invoke-direct {v2, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 492
+    .line 481
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v13, 0x3f800000    # 1.0f
@@ -1208,32 +1172,32 @@
 
     invoke-virtual {v2, v11}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 493
+    .line 482
     invoke-virtual {v9, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 496
+    .line 484
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 497
+    .line 485
     const-string v11, "Carregando Top 10 da Semana..."
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 498
+    .line 486
     const/4 v11, -0x1
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 499
+    .line 487
     sget-object v11, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v13, 0x1
 
     invoke-virtual {v2, v11, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 500
+    .line 488
     if-eqz v6, :cond_e
 
     const/high16 v11, 0x41580000    # 13.5f
@@ -1248,7 +1212,7 @@
 
     invoke-virtual {v2, v13, v11}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 501
+    .line 489
     if-eqz v6, :cond_f
 
     const/4 v11, 0x2
@@ -1261,48 +1225,48 @@
     :goto_d
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 502
+    .line 490
     sget-object v11, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v2, v11}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 503
+    .line 491
     invoke-virtual {v9, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 504
+    .line 492
     iput-object v2, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvTitle:Landroid/widget/TextView;
 
-    .line 507
+    .line 494
     const/high16 v2, 0x40800000    # 4.0f
 
     if-nez v6, :cond_10
 
-    .line 508
+    .line 495
     new-instance v11, Landroid/widget/TextView;
 
     invoke-direct {v11, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 509
+    .line 496
     const v13, -0x271e10
 
     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 510
+    .line 497
     const/high16 v13, 0x41300000    # 11.0f
 
     const/4 v14, 0x2
 
     invoke-virtual {v11, v14, v13}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 511
+    .line 498
     invoke-virtual {v11, v14}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 512
+    .line 499
     sget-object v13, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    .line 513
+    .line 500
     new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
 
     int-to-float v5, v5
@@ -1311,7 +1275,7 @@
 
     mul-float v5, v5, v14
 
-    .line 514
+    .line 501
     invoke-static {v5}, Ljava/lang/Math;->round(F)I
 
     move-result v5
@@ -1320,42 +1284,42 @@
 
     invoke-direct {v13, v5, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 515
+    .line 502
     invoke-static {v3, v2}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
 
     move-result v5
 
     iput v5, v13, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 516
+    .line 503
     invoke-virtual {v11, v13}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 517
+    .line 504
     invoke-virtual {v11, v10}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 518
+    .line 505
     invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 519
+    .line 506
     iput-object v11, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvOverview:Landroid/widget/TextView;
 
-    .line 523
+    .line 509
     :cond_10
     new-instance v5, Landroid/widget/LinearLayout;
 
     invoke-direct {v5, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 524
+    .line 510
     const/4 v10, 0x0
 
     invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 525
+    .line 511
     const/16 v10, 0x10
 
     invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 526
+    .line 512
     new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v11, -0x2
@@ -1364,7 +1328,7 @@
 
     invoke-direct {v10, v13, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 528
+    .line 514
     if-eqz v6, :cond_11
 
     const/high16 v11, 0x40c00000    # 6.0f
@@ -1381,32 +1345,32 @@
 
     iput v11, v10, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    .line 529
+    .line 515
     invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 531
+    .line 517
     new-instance v10, Landroid/widget/TextView;
 
     invoke-direct {v10, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 532
+    .line 518
     const-string v11, "\u25b6  Assistir agora"
 
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 533
+    .line 519
     const/4 v11, -0x1
 
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 534
+    .line 520
     sget-object v11, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 v13, 0x1
 
     invoke-virtual {v10, v11, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 535
+    .line 521
     if-eqz v6, :cond_12
 
     const/high16 v11, 0x41180000    # 9.5f
@@ -1421,7 +1385,7 @@
 
     invoke-virtual {v10, v13, v11}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 536
+    .line 522
     if-eqz v6, :cond_13
 
     const/high16 v11, 0x41200000    # 10.0f
@@ -1450,7 +1414,7 @@
 
     move-result v13
 
-    .line 537
+    .line 523
     if-eqz v6, :cond_15
 
     const/high16 v14, 0x41200000    # 10.0f
@@ -1479,10 +1443,10 @@
 
     move-result v12
 
-    .line 536
+    .line 522
     invoke-virtual {v10, v11, v13, v14, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 538
+    .line 524
     iget v11, v4, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->accent:I
 
     const/high16 v12, 0x41000000    # 8.0f
@@ -1505,18 +1469,18 @@
 
     invoke-virtual {v10, v11}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 539
+    .line 525
     invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 540
+    .line 526
     iput-object v10, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvAction:Landroid/widget/TextView;
 
-    .line 542
+    .line 528
     new-instance v10, Landroid/view/View;
 
     invoke-direct {v10, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 543
+    .line 529
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v13, 0x3f800000    # 1.0f
@@ -1529,30 +1493,30 @@
 
     invoke-virtual {v10, v11}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 544
+    .line 530
     invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 547
+    .line 532
     new-instance v10, Landroid/widget/LinearLayout;
 
     invoke-direct {v10, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 548
+    .line 533
     invoke-virtual {v10, v14}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 549
+    .line 534
     const/16 v11, 0x10
 
     invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 550
+    .line 535
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v13, -0x2
 
     invoke-direct {v11, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 552
+    .line 537
     if-eqz v6, :cond_17
 
     const/high16 v14, 0x40800000    # 4.0f
@@ -1569,47 +1533,47 @@
 
     iput v2, v11, Landroid/view/ViewGroup$MarginLayoutParams;->rightMargin:I
 
-    .line 553
+    .line 538
     invoke-virtual {v10, v11}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 554
+    .line 539
     invoke-virtual {v5, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 555
+    .line 540
     iput-object v10, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->dotsRow:Landroid/widget/LinearLayout;
 
-    .line 558
+    .line 542
     const-string v2, "\u2039"
 
     invoke-static {v1, v2, v4, v3, v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->makeNavArrow(Landroid/app/Activity;Ljava/lang/String;Lcom/iboupdate/GlobalThemeManager$ThemeSpec;FZ)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 559
-    new-instance v10, Lcom/iboupdate/HomeCatalogBannerHelper$2;
+    .line 543
+    new-instance v10, Lcom/iboupdate/HomeCatalogBannerHelper$3;
 
-    invoke-direct {v10, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$2;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+    invoke-direct {v10, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$3;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 
     invoke-virtual {v2, v10}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 565
+    .line 549
     invoke-virtual {v5, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 567
+    .line 551
     const-string v2, "\u203a"
 
     invoke-static {v1, v2, v4, v3, v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->makeNavArrow(Landroid/app/Activity;Ljava/lang/String;Lcom/iboupdate/GlobalThemeManager$ThemeSpec;FZ)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 568
+    .line 552
     invoke-virtual {v2}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v6
 
     check-cast v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 569
+    .line 553
     const/high16 v10, 0x40a00000    # 5.0f
 
     invoke-static {v3, v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->dp(FF)I
@@ -1618,138 +1582,756 @@
 
     iput v10, v6, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 570
+    .line 554
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 571
-    new-instance v6, Lcom/iboupdate/HomeCatalogBannerHelper$3;
+    .line 555
+    new-instance v6, Lcom/iboupdate/HomeCatalogBannerHelper$4;
 
-    invoke-direct {v6, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$3;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+    invoke-direct {v6, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$4;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 577
+    .line 561
     invoke-virtual {v5, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 579
+    .line 563
     invoke-virtual {v9, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 580
+    .line 564
     invoke-virtual {v7, v9}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 583
-    new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$4;
+    .line 566
+    new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$5;
 
-    invoke-direct {v2, v0, v8, v3, v4}, Lcom/iboupdate/HomeCatalogBannerHelper$4;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/view/View;FLcom/iboupdate/GlobalThemeManager$ThemeSpec;)V
+    invoke-direct {v2, v0, v8, v3, v4}, Lcom/iboupdate/HomeCatalogBannerHelper$5;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/view/View;FLcom/iboupdate/GlobalThemeManager$ThemeSpec;)V
 
     invoke-virtual {v7, v2}, Landroid/widget/FrameLayout;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
-    .line 597
-    new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$5;
+    .line 580
+    new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$6;
 
-    invoke-direct {v2, v0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$5;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/app/Activity;)V
+    invoke-direct {v2, v0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$6;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/app/Activity;)V
 
     invoke-virtual {v7, v2}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 606
+    .line 589
     move-object/from16 v0, v16
 
     invoke-virtual {v0, v7}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 607
+    .line 590
     return-void
 .end method
 
-.method private static computeRealmSignature(Landroid/app/Activity;)I
-    .locals 3
+.method private static buildTop10InBackground(Ljava/util/List;Lio/realm/RealmConfiguration;)Ljava/util/List;
+    .locals 24
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;",
+            ">;",
+            "Lio/realm/RealmConfiguration;",
+            ")",
+            "Ljava/util/List<",
+            "Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;",
+            ">;"
+        }
+    .end annotation
 
-    .line 978
-    const-string v0, ""
+    .line 663
+    move-object/from16 v0, p0
 
-    .line 979
-    const/4 v1, 0x0
+    new-instance v1, Ljava/util/ArrayList;
 
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    .line 664
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    .line 665
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    .line 667
+    nop
+
+    .line 669
+    const/16 v4, 0xa
+
+    const/4 v5, 0x0
+
+    if-eqz p1, :cond_0
+
+    .line 670
     :try_start_0
-    new-instance v2, Lcom/flextv/livestore/helper/PreferenceHelper;
+    invoke-static/range {p1 .. p1}, Lio/realm/Realm;->getInstance(Lio/realm/RealmConfiguration;)Lio/realm/Realm;
 
-    invoke-direct {v2, p0}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceISM3U()Z
-
-    move-result p0
+    move-result-object v7
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
+    .line 724
     :catchall_0
-    move-exception p0
+    move-exception v0
 
-    const/4 p0, 0x0
+    const/4 v6, 0x0
 
-    .line 980
-    :goto_0
-    :try_start_1
-    invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
+    goto/16 :goto_9
 
-    move-result-object v2
-
-    .line 981
-    if-nez v2, :cond_0
-
-    return v1
-
-    .line 982
+    .line 669
     :cond_0
-    invoke-virtual {v2, v0, p0}, Lcom/flextv/livestore/helper/RealmController;->getMoviesByKey(Ljava/lang/String;Z)Lio/realm/RealmResults;
+    const/4 v7, 0x0
 
-    move-result-object p0
+    .line 673
+    :goto_0
+    if-eqz v0, :cond_5
 
-    .line 983
-    invoke-virtual {v2, v0}, Lcom/flextv/livestore/helper/RealmController;->getSeriesByKey(Ljava/lang/String;)Lio/realm/RealmResults;
+    :try_start_1
+    invoke-interface/range {p0 .. p0}, Ljava/util/List;->size()I
 
-    move-result-object v0
+    move-result v8
 
-    .line 984
-    if-eqz p0, :cond_1
+    if-lez v8, :cond_5
 
-    invoke-interface {p0}, Ljava/util/List;->size()I
+    .line 674
+    invoke-interface/range {p0 .. p0}, Ljava/util/List;->size()I
 
-    move-result p0
+    move-result v8
+
+    const/16 v9, 0x14
+
+    invoke-static {v8, v9}, Ljava/lang/Math;->min(II)I
+
+    move-result v8
+
+    .line 675
+    const/4 v9, 0x0
+
+    :goto_1
+    if-ge v9, v8, :cond_c
+
+    .line 676
+    invoke-interface {v0, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v10
+
+    check-cast v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;
+
+    .line 677
+    if-eqz v10, :cond_4
+
+    iget-object v11, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->imageUrl:Ljava/lang/String;
+
+    invoke-virtual {v11}, Ljava/lang/String;->length()I
+
+    move-result v11
+
+    const/4 v12, 0x4
+
+    if-gt v11, v12, :cond_1
+
+    goto :goto_3
+
+    .line 679
+    :cond_1
+    nop
+
+    .line 680
+    if-eqz v7, :cond_2
+
+    .line 681
+    invoke-static {v7, v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->findInBgRealm(Lio/realm/Realm;Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;)Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    move-result-object v11
+
+    goto :goto_2
+
+    .line 680
+    :cond_2
+    const/4 v11, 0x0
+
+    .line 683
+    :goto_2
+    if-eqz v11, :cond_3
+
+    .line 684
+    invoke-interface {v1, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_3
+
+    .line 685
+    :cond_3
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v11
+
+    if-ge v11, v4, :cond_4
+
+    .line 686
+    new-instance v11, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    iget-boolean v14, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->isSeries:Z
+
+    iget-object v15, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
+
+    iget-object v13, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
+
+    iget-object v12, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
+
+    iget-object v6, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
+
+    iget-object v4, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->imageUrl:Ljava/lang/String;
+
+    const-string v21, ""
+
+    iget-object v10, v10, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
+
+    const-string v23, ""
+
+    const/16 v16, 0x0
+
+    const/16 v20, 0x0
+
+    move-object/from16 v17, v12
+
+    move-object v12, v11
+
+    move-object/from16 v18, v13
+
+    move/from16 v13, v16
+
+    move-object/from16 v16, v18
+
+    move-object/from16 v18, v6
+
+    move-object/from16 v19, v4
+
+    move-object/from16 v22, v10
+
+    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-interface {v2, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 675
+    :cond_4
+    :goto_3
+    add-int/lit8 v9, v9, 0x1
+
+    const/16 v4, 0xa
 
     goto :goto_1
 
-    :cond_1
-    const/4 p0, 0x0
+    .line 724
+    :catchall_1
+    move-exception v0
 
-    :goto_1
-    mul-int/lit8 p0, p0, 0x1f
+    move-object v6, v7
 
-    if-eqz v0, :cond_2
+    goto/16 :goto_9
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    .line 690
+    :cond_5
+    if-eqz v7, :cond_c
 
-    move-result v1
+    .line 692
+    const-class v0, Lcom/flextv/livestore/models/MovieModel;
+
+    invoke-virtual {v7, v0}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lio/realm/RealmQuery;->findAll()Lio/realm/RealmResults;
+
+    move-result-object v0
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    :cond_2
-    add-int/2addr p0, v1
+    .line 693
+    const-string v4, "http"
 
-    return p0
+    if-eqz v0, :cond_8
 
-    .line 985
-    :catchall_1
-    move-exception p0
+    :try_start_2
+    invoke-interface {v0}, Ljava/util/List;->size()I
 
-    .line 986
-    return v1
+    move-result v6
+
+    if-lez v6, :cond_8
+
+    .line 694
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    .line 695
+    add-int/lit8 v8, v6, -0x1e
+
+    invoke-static {v5, v8}, Ljava/lang/Math;->max(II)I
+
+    move-result v8
+
+    .line 696
+    add-int/lit8 v6, v6, -0x1
+
+    :goto_4
+    if-lt v6, v8, :cond_8
+
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v9
+
+    const/4 v10, 0x5
+
+    if-ge v9, v10, :cond_8
+
+    .line 697
+    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lcom/flextv/livestore/models/MovieModel;
+
+    .line 698
+    if-eqz v9, :cond_7
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    if-nez v10, :cond_6
+
+    goto :goto_5
+
+    .line 699
+    :cond_6
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getStream_icon()Ljava/lang/String;
+
+    move-result-object v10
+
+    .line 700
+    if-eqz v10, :cond_7
+
+    invoke-virtual {v10}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v11, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v11
+
+    if-eqz v11, :cond_7
+
+    .line 701
+    new-instance v11, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v15
+
+    const-string v16, ""
+
+    const-string v17, ""
+
+    .line 702
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getRating()Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-static {v12}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatRating(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v18
+
+    invoke-virtual {v10}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v19
+
+    .line 703
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getStream_id()Ljava/lang/String;
+
+    move-result-object v21
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
+
+    move-result-object v22
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/MovieModel;->getCategory_name()Ljava/lang/String;
+
+    move-result-object v23
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x0
+
+    const/16 v20, 0x1
+
+    move-object v12, v11
+
+    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 701
+    invoke-interface {v3, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 696
+    :cond_7
+    :goto_5
+    add-int/lit8 v6, v6, -0x1
+
+    goto :goto_4
+
+    .line 707
+    :cond_8
+    const-class v0, Lcom/flextv/livestore/models/SeriesModel;
+
+    invoke-virtual {v7, v0}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lio/realm/RealmQuery;->findAll()Lio/realm/RealmResults;
+
+    move-result-object v0
+
+    .line 708
+    if-eqz v0, :cond_d
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    if-lez v6, :cond_d
+
+    .line 709
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    .line 710
+    add-int/lit8 v8, v6, -0x1e
+
+    invoke-static {v5, v8}, Ljava/lang/Math;->max(II)I
+
+    move-result v8
+
+    .line 711
+    add-int/lit8 v6, v6, -0x1
+
+    :goto_6
+    if-lt v6, v8, :cond_d
+
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v9
+
+    const/16 v10, 0xa
+
+    if-ge v9, v10, :cond_d
+
+    .line 712
+    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lcom/flextv/livestore/models/SeriesModel;
+
+    .line 713
+    if-eqz v9, :cond_b
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
+
+    move-result-object v10
+
+    if-nez v10, :cond_9
+
+    goto :goto_8
+
+    .line 714
+    :cond_9
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getStream_icon()Ljava/lang/String;
+
+    move-result-object v10
+
+    .line 715
+    if-eqz v10, :cond_b
+
+    invoke-virtual {v10}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v11, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v11
+
+    if-eqz v11, :cond_b
+
+    .line 716
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getRating()F
+
+    move-result v11
+
+    const/4 v12, 0x0
+
+    cmpl-float v11, v11, v12
+
+    if-lez v11, :cond_a
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getRating()F
+
+    move-result v11
+
+    invoke-static {v11}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatFloatRating(F)Ljava/lang/String;
+
+    move-result-object v11
+
+    goto :goto_7
+
+    :cond_a
+    const-string v11, ""
+
+    :goto_7
+    move-object/from16 v18, v11
+
+    .line 717
+    new-instance v11, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v15
+
+    const-string v16, ""
+
+    const-string v17, ""
+
+    .line 718
+    invoke-virtual {v10}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v19
+
+    .line 719
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getSeries_id()Ljava/lang/String;
+
+    move-result-object v21
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
+
+    move-result-object v22
+
+    invoke-virtual {v9}, Lcom/flextv/livestore/models/SeriesModel;->getCategory_id()Ljava/lang/String;
+
+    move-result-object v23
+
+    const/4 v13, 0x0
+
+    const/4 v14, 0x1
+
+    const/16 v20, 0x1
+
+    move-object v12, v11
+
+    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 717
+    invoke-interface {v3, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    .line 711
+    :cond_b
+    :goto_8
+    add-int/lit8 v6, v6, -0x1
+
+    goto :goto_6
+
+    .line 727
+    :goto_9
+    if-eqz v6, :cond_e
+
+    :try_start_3
+    invoke-virtual {v6}, Lio/realm/Realm;->close()V
+
+    goto :goto_a
+
+    .line 690
+    :cond_c
+    nop
+
+    .line 727
+    :cond_d
+    if-eqz v7, :cond_e
+
+    invoke-virtual {v7}, Lio/realm/Realm;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+
+    goto :goto_a
+
+    .line 728
+    :catchall_2
+    move-exception v0
+
+    .line 730
+    goto :goto_b
+
+    .line 729
+    :cond_e
+    :goto_a
+    nop
+
+    .line 732
+    :goto_b
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 733
+    const/4 v4, 0x0
+
+    :goto_c
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    if-ge v4, v6, :cond_f
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    const/16 v7, 0xa
+
+    if-ge v6, v7, :cond_f
+
+    .line 734
+    invoke-interface {v1, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    invoke-interface {v0, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 733
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_c
+
+    .line 736
+    :cond_f
+    const/4 v1, 0x0
+
+    :goto_d
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-ge v1, v4, :cond_10
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    const/16 v6, 0xa
+
+    if-ge v4, v6, :cond_10
+
+    .line 737
+    invoke-interface {v2, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    invoke-interface {v0, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 736
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_d
+
+    .line 739
+    :cond_10
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-nez v1, :cond_11
+
+    .line 740
+    const/4 v1, 0x0
+
+    :goto_e
+    invoke-interface {v3}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_11
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const/16 v4, 0xa
+
+    if-ge v2, v4, :cond_11
+
+    .line 741
+    invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 740
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_e
+
+    .line 744
+    :cond_11
+    :goto_f
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge v5, v1, :cond_12
+
+    .line 745
+    invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    add-int/lit8 v5, v5, 0x1
+
+    iput v5, v1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->rank:I
+
+    goto :goto_f
+
+    .line 747
+    :cond_12
+    return-object v0
 .end method
 
 .method private static dp(FF)I
     .locals 0
 
-    .line 1059
+    .line 970
     mul-float p1, p1, p0
 
     invoke-static {p1}, Ljava/lang/Math;->round(F)I
@@ -1765,17 +2347,398 @@
     return p0
 .end method
 
+.method private static findInBgRealm(Lio/realm/Realm;Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;)Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+    .locals 18
+
+    .line 752
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    const/4 v2, 0x0
+
+    :try_start_0
+    iget-object v3, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
+
+    invoke-static {v3}, Lcom/iboupdate/HomeCatalogBannerHelper;->shortenQuery(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 753
+    iget-object v4, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->origTitle:Ljava/lang/String;
+
+    invoke-static {v4}, Lcom/iboupdate/HomeCatalogBannerHelper;->shortenQuery(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    .line 755
+    iget-boolean v5, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->isSeries:Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const-string v6, "0"
+
+    const-string v7, "name"
+
+    const/4 v8, 0x3
+
+    if-nez v5, :cond_4
+
+    .line 756
+    nop
+
+    .line 757
+    :try_start_1
+    iget-object v5, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
+
+    invoke-virtual {v5}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-lez v5, :cond_0
+
+    iget-object v5, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_0
+
+    .line 758
+    const-class v5, Lcom/flextv/livestore/models/MovieModel;
+
+    invoke-virtual {v0, v5}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    const-string v6, "tmdb_id"
+
+    iget-object v9, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
+
+    invoke-virtual {v5, v6, v9}, Lio/realm/RealmQuery;->equalTo(Ljava/lang/String;Ljava/lang/String;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lio/realm/RealmQuery;->findFirst()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/flextv/livestore/models/MovieModel;
+
+    goto :goto_0
+
+    .line 760
+    :cond_0
+    move-object v5, v2
+
+    :goto_0
+    if-nez v5, :cond_1
+
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
+
+    move-result v6
+
+    if-lt v6, v8, :cond_1
+
+    .line 761
+    const-class v5, Lcom/flextv/livestore/models/MovieModel;
+
+    invoke-virtual {v0, v5}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    sget-object v6, Lio/realm/Case;->INSENSITIVE:Lio/realm/Case;
+
+    invoke-virtual {v5, v7, v3, v6}, Lio/realm/RealmQuery;->contains(Ljava/lang/String;Ljava/lang/String;Lio/realm/Case;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lio/realm/RealmQuery;->findFirst()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/flextv/livestore/models/MovieModel;
+
+    .line 763
+    :cond_1
+    if-nez v5, :cond_2
+
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    move-result v6
+
+    if-lt v6, v8, :cond_2
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_2
+
+    .line 764
+    const-class v3, Lcom/flextv/livestore/models/MovieModel;
+
+    invoke-virtual {v0, v3}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v0
+
+    sget-object v3, Lio/realm/Case;->INSENSITIVE:Lio/realm/Case;
+
+    invoke-virtual {v0, v7, v4, v3}, Lio/realm/RealmQuery;->contains(Ljava/lang/String;Ljava/lang/String;Lio/realm/Case;)Lio/realm/RealmQuery;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lio/realm/RealmQuery;->findFirst()Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v5, v0
+
+    check-cast v5, Lcom/flextv/livestore/models/MovieModel;
+
+    .line 766
+    :cond_2
+    if-eqz v5, :cond_3
+
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    .line 767
+    new-instance v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    iget-object v9, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
+
+    iget-object v10, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
+
+    iget-object v11, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
+
+    iget-object v12, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
+
+    iget-object v13, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->imageUrl:Ljava/lang/String;
+
+    .line 768
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/MovieModel;->getStream_id()Ljava/lang/String;
+
+    move-result-object v15
+
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
+
+    move-result-object v16
+
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/MovieModel;->getCategory_name()Ljava/lang/String;
+
+    move-result-object v17
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v14, 0x1
+
+    move-object v6, v0
+
+    invoke-direct/range {v6 .. v17}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 767
+    return-object v0
+
+    .line 770
+    :cond_3
+    goto/16 :goto_2
+
+    .line 771
+    :cond_4
+    nop
+
+    .line 772
+    iget-object v5, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
+
+    invoke-virtual {v5}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-lez v5, :cond_5
+
+    iget-object v5, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_5
+
+    .line 773
+    const-class v5, Lcom/flextv/livestore/models/SeriesModel;
+
+    invoke-virtual {v0, v5}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    const-string v6, "tmdb"
+
+    iget-object v9, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
+
+    invoke-virtual {v5, v6, v9}, Lio/realm/RealmQuery;->equalTo(Ljava/lang/String;Ljava/lang/String;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lio/realm/RealmQuery;->findFirst()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/flextv/livestore/models/SeriesModel;
+
+    goto :goto_1
+
+    .line 775
+    :cond_5
+    move-object v5, v2
+
+    :goto_1
+    if-nez v5, :cond_6
+
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
+
+    move-result v6
+
+    if-lt v6, v8, :cond_6
+
+    .line 776
+    const-class v5, Lcom/flextv/livestore/models/SeriesModel;
+
+    invoke-virtual {v0, v5}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    sget-object v6, Lio/realm/Case;->INSENSITIVE:Lio/realm/Case;
+
+    invoke-virtual {v5, v7, v3, v6}, Lio/realm/RealmQuery;->contains(Ljava/lang/String;Ljava/lang/String;Lio/realm/Case;)Lio/realm/RealmQuery;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Lio/realm/RealmQuery;->findFirst()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lcom/flextv/livestore/models/SeriesModel;
+
+    .line 778
+    :cond_6
+    if-nez v5, :cond_7
+
+    invoke-virtual {v4}, Ljava/lang/String;->length()I
+
+    move-result v6
+
+    if-lt v6, v8, :cond_7
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_7
+
+    .line 779
+    const-class v3, Lcom/flextv/livestore/models/SeriesModel;
+
+    invoke-virtual {v0, v3}, Lio/realm/Realm;->where(Ljava/lang/Class;)Lio/realm/RealmQuery;
+
+    move-result-object v0
+
+    sget-object v3, Lio/realm/Case;->INSENSITIVE:Lio/realm/Case;
+
+    invoke-virtual {v0, v7, v4, v3}, Lio/realm/RealmQuery;->contains(Ljava/lang/String;Ljava/lang/String;Lio/realm/Case;)Lio/realm/RealmQuery;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lio/realm/RealmQuery;->findFirst()Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v5, v0
+
+    check-cast v5, Lcom/flextv/livestore/models/SeriesModel;
+
+    .line 781
+    :cond_7
+    if-eqz v5, :cond_8
+
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_8
+
+    .line 782
+    new-instance v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
+
+    iget-object v9, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
+
+    iget-object v10, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
+
+    iget-object v11, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
+
+    iget-object v12, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
+
+    iget-object v13, v1, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->imageUrl:Ljava/lang/String;
+
+    .line 783
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/SeriesModel;->getSeries_id()Ljava/lang/String;
+
+    move-result-object v15
+
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
+
+    move-result-object v16
+
+    invoke-virtual {v5}, Lcom/flextv/livestore/models/SeriesModel;->getCategory_id()Ljava/lang/String;
+
+    move-result-object v17
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x1
+
+    const/4 v14, 0x1
+
+    move-object v6, v0
+
+    invoke-direct/range {v6 .. v17}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    .line 782
+    return-object v0
+
+    .line 787
+    :cond_8
+    :goto_2
+    goto :goto_3
+
+    .line 786
+    :catchall_0
+    move-exception v0
+
+    .line 788
+    :goto_3
+    return-object v2
+.end method
+
 .method private static findMaxViewAds(Landroid/view/View;)Landroid/view/View;
     .locals 3
 
-    .line 1035
+    .line 946
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 1036
+    .line 947
     :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1793,19 +2756,19 @@
 
     if-eqz v1, :cond_1
 
-    .line 1037
+    .line 948
     return-object p0
 
-    .line 1039
+    .line 950
     :cond_1
     instance-of v1, p0, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_3
 
-    .line 1040
+    .line 951
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 1041
+    .line 952
     const/4 v1, 0x0
 
     :goto_0
@@ -1815,7 +2778,7 @@
 
     if-ge v1, v2, :cond_3
 
-    .line 1042
+    .line 953
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
@@ -1824,18 +2787,18 @@
 
     move-result-object v2
 
-    .line 1043
+    .line 954
     if-eqz v2, :cond_2
 
     return-object v2
 
-    .line 1041
+    .line 952
     :cond_2
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 1046
+    .line 957
     :cond_3
     return-object v0
 .end method
@@ -1843,7 +2806,7 @@
 .method private static formatFloatRating(F)Ljava/lang/String;
     .locals 2
 
-    .line 1030
+    .line 941
     const/high16 v0, 0x41200000    # 10.0f
 
     mul-float p0, p0, v0
@@ -1852,7 +2815,7 @@
 
     move-result p0
 
-    .line 1031
+    .line 942
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1885,20 +2848,20 @@
 .method private static formatRating(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    .line 1017
+    .line 928
     const-string v0, ""
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 1018
+    .line 929
     :cond_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 1019
+    .line 930
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -1931,14 +2894,14 @@
 
     goto :goto_0
 
-    .line 1021
+    .line 932
     :cond_1
     :try_start_0
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
     move-result v1
 
-    .line 1022
+    .line 933
     const/4 v2, 0x0
 
     cmpg-float v2, v1, v2
@@ -1947,7 +2910,7 @@
 
     return-object v0
 
-    .line 1023
+    .line 934
     :cond_2
     invoke-static {v1}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatFloatRating(F)Ljava/lang/String;
 
@@ -1957,11 +2920,11 @@
 
     return-object p0
 
-    .line 1024
+    .line 935
     :catchall_0
     move-exception v1
 
-    .line 1025
+    .line 936
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -1975,7 +2938,7 @@
     :cond_3
     return-object v0
 
-    .line 1019
+    .line 930
     :cond_4
     :goto_0
     return-object v0
@@ -1984,7 +2947,7 @@
 .method private static getDensity(Landroid/content/Context;)F
     .locals 2
 
-    .line 1051
+    .line 962
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -1994,7 +2957,7 @@
 
     move-result-object p0
 
-    .line 1052
+    .line 963
     if-eqz p0, :cond_0
 
     iget v0, p0, Landroid/util/DisplayMetrics;->density:F
@@ -2011,15 +2974,15 @@
 
     return p0
 
-    .line 1054
+    .line 965
     :cond_0
     goto :goto_0
 
-    .line 1053
+    .line 964
     :catchall_0
     move-exception p0
 
-    .line 1055
+    .line 966
     :goto_0
     const/high16 p0, 0x40000000    # 2.0f
 
@@ -2027,7 +2990,7 @@
 .end method
 
 .method private static getOrFetchWeeklyTrending(Ljava/lang/String;)Ljava/util/List;
-    .locals 29
+    .locals 25
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -2039,62 +3002,62 @@
         }
     .end annotation
 
-    .line 745
+    .line 802
     move-object/from16 v1, p0
 
-    const-string v2, "null"
+    const-string v0, "null"
 
-    const-string v3, ""
+    const-string v2, ""
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v4
+    move-result-wide v3
 
-    .line 746
-    sget-object v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
+    .line 803
+    sget-object v5, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
 
-    if-eqz v0, :cond_0
+    if-eqz v5, :cond_0
 
-    sget-object v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
+    sget-object v5, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    invoke-interface {v5}, Ljava/util/List;->size()I
 
-    move-result v0
+    move-result v5
 
-    if-lez v0, :cond_0
+    if-lez v5, :cond_0
 
-    sget-object v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedLang:Ljava/lang/String;
+    sget-object v5, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedLang:Ljava/lang/String;
 
-    .line 747
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 804
+    invoke-virtual {v1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result v5
 
-    if-eqz v0, :cond_0
+    if-eqz v5, :cond_0
 
-    sget-wide v6, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdbTime:J
+    sget-wide v5, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdbTime:J
 
-    sub-long v6, v4, v6
+    sub-long v5, v3, v5
 
-    const-wide/32 v8, 0x1b7740
+    const-wide/32 v7, 0x1b7740
 
-    cmp-long v0, v6, v8
+    cmp-long v9, v5, v7
 
-    if-gez v0, :cond_0
+    if-gez v9, :cond_0
 
-    .line 749
+    .line 806
     sget-object v0, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
 
     return-object v0
 
-    .line 752
+    .line 809
     :cond_0
-    sget-object v0, Lcom/flextv/livestore/apps/Constants;->IMDB_KEY:Ljava/lang/String;
+    sget-object v5, Lcom/flextv/livestore/apps/Constants;->IMDB_KEY:Ljava/lang/String;
 
-    .line 753
-    if-eqz v0, :cond_2
+    .line 810
+    if-eqz v5, :cond_1
 
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
 
@@ -2104,934 +3067,779 @@
 
     const/16 v7, 0x8
 
-    if-ge v6, v7, :cond_1
+    if-ge v6, v7, :cond_2
+
+    .line 811
+    :cond_1
+    const-string v5, "d96abf17668601f56b3d7b8336a61933"
+
+    .line 814
+    :cond_2
+    new-instance v6, Ljava/util/ArrayList;
+
+    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
+
+    .line 815
+    nop
+
+    .line 816
+    nop
+
+    .line 818
+    const/4 v7, 0x0
+
+    :try_start_0
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, "https://api.themoviedb.org/3/trending/all/week?api_key="
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v8, "&language="
+
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    const-string v8, "&page=1"
+
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 820
+    new-instance v8, Ljava/net/URL;
+
+    invoke-direct {v8, v5}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+
+    .line 821
+    invoke-virtual {v8}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/net/HttpURLConnection;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_5
+
+    .line 822
+    :try_start_1
+    const-string v8, "GET"
+
+    invoke-virtual {v5, v8}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+
+    .line 823
+    const/16 v8, 0x157c
+
+    invoke-virtual {v5, v8}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+
+    .line 824
+    invoke-virtual {v5, v8}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+
+    .line 825
+    invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getResponseCode()I
+
+    move-result v8
+
+    const/16 v9, 0xc8
+
+    if-ne v8, v9, :cond_15
+
+    .line 826
+    invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+
+    move-result-object v8
+
+    .line 827
+    new-instance v9, Ljava/io/BufferedReader;
+
+    new-instance v10, Ljava/io/InputStreamReader;
+
+    const-string v11, "UTF-8"
+
+    invoke-direct {v10, v8, v11}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/lang/String;)V
+
+    invoke-direct {v9, v10}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_4
+
+    .line 828
+    :try_start_2
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 830
+    :goto_0
+    invoke-virtual {v9}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+
+    move-result-object v8
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_2
+
+    if-eqz v8, :cond_3
+
+    .line 831
+    :try_start_3
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
     goto :goto_0
 
-    :cond_1
-    move-object v6, v0
-
-    goto :goto_1
-
-    .line 754
-    :cond_2
-    :goto_0
-    const-string v0, "d96abf17668601f56b3d7b8336a61933"
-
-    move-object v6, v0
-
-    .line 757
-    :goto_1
-    new-instance v7, Ljava/util/ArrayList;
-
-    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
-
-    .line 758
-    const/4 v9, 0x1
-
-    :goto_2
-    const/4 v0, 0x2
-
-    if-gt v9, v0, :cond_19
-
-    .line 759
-    nop
-
-    .line 760
-    nop
-
-    .line 762
-    const/4 v10, 0x0
-
-    :try_start_0
-    new-instance v11, Ljava/lang/StringBuilder;
-
-    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v12, "https://api.themoviedb.org/3/trending/all/week?api_key="
-
-    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v11
-
-    invoke-virtual {v11, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v11
-
-    const-string v12, "&language="
-
-    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v11
-
-    invoke-virtual {v11, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v11
-
-    const-string v12, "&page="
-
-    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v11
-
-    invoke-virtual {v11, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v11
-
-    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v11
-
-    .line 764
-    new-instance v12, Ljava/net/URL;
-
-    invoke-direct {v12, v11}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
-
-    .line 765
-    invoke-virtual {v12}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
-
-    move-result-object v11
-
-    check-cast v11, Ljava/net/HttpURLConnection;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_9
-
-    .line 766
-    :try_start_1
-    const-string v12, "GET"
-
-    invoke-virtual {v11, v12}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
-
-    .line 767
-    const/16 v12, 0x1b58
-
-    invoke-virtual {v11, v12}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
-
-    .line 768
-    invoke-virtual {v11, v12}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
-
-    .line 769
-    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->getResponseCode()I
-
-    move-result v12
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_8
-
-    const/16 v13, 0xc8
-
-    if-eq v12, v13, :cond_4
-
-    .line 820
-    nop
-
-    .line 821
-    if-eqz v11, :cond_3
-
-    :try_start_2
-    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->disconnect()V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    goto :goto_3
-
+    .line 875
     :catchall_0
     move-exception v0
 
-    .line 770
-    move-object/from16 v27, v2
+    move-object v7, v9
 
-    move-object/from16 v26, v6
+    goto/16 :goto_e
 
-    goto/16 :goto_15
-
-    .line 821
+    .line 833
     :cond_3
-    :goto_3
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    goto/16 :goto_15
-
-    .line 772
-    :cond_4
-    :try_start_3
-    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
-
-    move-result-object v12
-
-    .line 773
-    new-instance v13, Ljava/io/BufferedReader;
-
-    new-instance v14, Ljava/io/InputStreamReader;
-
-    const-string v15, "UTF-8"
-
-    invoke-direct {v14, v12, v15}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/lang/String;)V
-
-    invoke-direct {v13, v14}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_8
-
-    .line 774
     :try_start_4
-    new-instance v10, Ljava/lang/StringBuilder;
+    new-instance v8, Lorg/json/JSONObject;
 
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 776
-    :goto_4
-    invoke-virtual {v13}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+    move-result-object v7
+
+    invoke-direct {v8, v7}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    .line 834
+    const-string v7, "results"
+
+    invoke-virtual {v8, v7}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v7
+
+    .line 835
+    if-eqz v7, :cond_14
+
+    .line 836
+    const/4 v8, 0x0
+
+    const/4 v10, 0x0
+
+    :goto_1
+    invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
+
+    move-result v11
+
+    if-ge v10, v11, :cond_13
+
+    .line 837
+    invoke-virtual {v7, v10}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v11
+
+    .line 838
+    if-nez v11, :cond_4
+
+    move-object/from16 v23, v0
+
+    move-object/from16 v22, v7
+
+    move-object/from16 v24, v9
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_9
+
+    .line 839
+    :cond_4
+    const-string v12, "media_type"
+
+    invoke-virtual {v11, v12, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v12
 
-    if-eqz v12, :cond_5
+    .line 841
+    const-string v13, "movie"
 
-    .line 777
-    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v13, v12}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    goto :goto_4
+    move-result v13
 
-    .line 779
+    if-eqz v13, :cond_5
+
+    .line 842
+    const/4 v14, 0x0
+
+    goto :goto_2
+
+    .line 843
     :cond_5
-    new-instance v12, Lorg/json/JSONObject;
+    const-string v13, "tv"
 
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v13, v12}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    move-result-object v10
+    move-result v12
 
-    invoke-direct {v12, v10}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    if-eqz v12, :cond_12
 
-    .line 780
-    const-string v10, "results"
+    .line 844
+    const/4 v12, 0x1
 
-    invoke-virtual {v12, v10}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    const/4 v14, 0x1
 
-    move-result-object v10
+    .line 848
+    :goto_2
+    const-string v12, "id"
+
+    invoke-virtual {v11, v12, v8}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v12
+
+    invoke-static {v12}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    move-result-object v15
     :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_7
+    .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 781
-    if-nez v10, :cond_6
+    .line 849
+    if-eqz v14, :cond_6
 
-    .line 820
     :try_start_5
-    invoke-virtual {v13}, Ljava/io/BufferedReader;->close()V
+    const-string v12, "name"
+
+    invoke-virtual {v11, v12, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v12
     :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_1
-
-    goto :goto_5
-
-    :catchall_1
-    move-exception v0
-
-    .line 821
-    :goto_5
-    if-eqz v11, :cond_3
-
-    :try_start_6
-    invoke-virtual {v11}, Ljava/net/HttpURLConnection;->disconnect()V
-    :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_2
+    .catchall {:try_start_5 .. :try_end_5} :catchall_0
 
     goto :goto_3
 
-    :catchall_2
-    move-exception v0
-
-    .line 781
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    goto/16 :goto_15
-
-    .line 783
     :cond_6
-    const/4 v12, 0x0
+    :try_start_6
+    const-string v12, "title"
 
-    const/4 v14, 0x0
+    invoke-virtual {v11, v12, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    :goto_6
+    move-result-object v12
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_2
+
+    .line 850
+    :goto_3
+    if-eqz v14, :cond_7
+
     :try_start_7
-    invoke-virtual {v10}, Lorg/json/JSONArray;->length()I
+    const-string v13, "original_name"
 
-    move-result v15
+    invoke-virtual {v11, v13, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    if-ge v14, v15, :cond_16
+    move-result-object v13
+    :try_end_7
+    .catchall {:try_start_7 .. :try_end_7} :catchall_0
 
-    .line 784
-    invoke-virtual {v10, v14}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    goto :goto_4
 
-    move-result-object v15
-
-    .line 785
-    if-nez v15, :cond_7
-
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    move-object/from16 v28, v10
-
-    move-object v12, v11
-
-    const/4 v6, 0x0
-
-    goto/16 :goto_f
-
-    .line 786
     :cond_7
-    const-string v8, "media_type"
+    :try_start_8
+    const-string v13, "original_title"
 
-    invoke-virtual {v15, v8, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v11, v13, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v13
+
+    .line 851
+    :goto_4
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v16
+
+    invoke-virtual/range {v16 .. v16}, Ljava/lang/String;->length()I
+
+    move-result v16
+
+    if-nez v16, :cond_8
+
+    move-object v12, v13
+
+    .line 852
+    :cond_8
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v16
+
+    invoke-virtual/range {v16 .. v16}, Ljava/lang/String;->length()I
+
+    move-result v16
+
+    if-nez v16, :cond_9
+
+    move-object/from16 v23, v0
+
+    move-object/from16 v22, v7
+
+    move-object/from16 v24, v9
+
+    const/4 v7, 0x0
+
+    goto/16 :goto_9
+
+    .line 854
+    :cond_9
+    const-string v8, "backdrop_path"
+
+    invoke-virtual {v11, v8, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v8
 
-    .line 788
-    const-string v0, "movie"
+    .line 855
+    move-object/from16 v22, v7
 
+    const-string v7, "poster_path"
+
+    invoke-virtual {v11, v7, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 856
     invoke-virtual {v0, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    move-result v0
+    move-result v16
 
-    if-eqz v0, :cond_8
+    if-eqz v16, :cond_a
 
-    .line 789
-    const/16 v17, 0x0
+    move-object v8, v2
 
-    goto :goto_7
+    .line 857
+    :cond_a
+    invoke-virtual {v0, v7}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    .line 790
-    :cond_8
-    const-string v0, "tv"
+    move-result v16
 
-    invoke-virtual {v0, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    if-eqz v16, :cond_b
 
-    move-result v0
+    move-object v7, v2
 
-    if-eqz v0, :cond_15
+    .line 859
+    :cond_b
+    move-object/from16 v23, v0
 
-    .line 791
-    const/16 v17, 0x1
-
-    .line 795
-    :goto_7
-    const-string v0, "id"
-
-    invoke-virtual {v15, v0, v12}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+    invoke-virtual {v8}, Ljava/lang/String;->length()I
 
     move-result v0
+    :try_end_8
+    .catchall {:try_start_8 .. :try_end_8} :catchall_2
 
-    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-object/from16 v24, v9
 
-    move-result-object v18
+    const/4 v9, 0x2
 
-    .line 796
-    if-eqz v17, :cond_9
+    if-le v0, v9, :cond_c
 
-    const-string v0, "name"
+    .line 860
+    :try_start_9
+    new-instance v0, Ljava/lang/StringBuilder;
 
-    goto :goto_8
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    :cond_9
-    const-string v0, "title"
+    const-string v7, "https://image.tmdb.org/t/p/w780"
 
-    :goto_8
-    invoke-virtual {v15, v0, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 797
-    if-eqz v17, :cond_a
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v8, "original_name"
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    move-object/from16 v21, v0
+
+    goto :goto_5
+
+    .line 861
+    :cond_c
+    invoke-virtual {v7}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-le v0, v9, :cond_d
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "https://image.tmdb.org/t/p/w500"
+
+    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    move-object/from16 v21, v0
+
+    goto :goto_5
+
+    :cond_d
+    move-object/from16 v21, v2
+
+    .line 862
+    :goto_5
+    invoke-virtual/range {v21 .. v21}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-nez v0, :cond_e
+
+    const/4 v7, 0x0
 
     goto :goto_9
 
-    :cond_a
-    const-string v8, "original_title"
-
-    :goto_9
-    invoke-virtual {v15, v8, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v8
-
-    .line 798
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v16
-
-    invoke-virtual/range {v16 .. v16}, Ljava/lang/String;->length()I
-
-    move-result v16
-
-    if-nez v16, :cond_b
-
-    move-object v0, v8
-
-    .line 799
-    :cond_b
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v16
-
-    invoke-virtual/range {v16 .. v16}, Ljava/lang/String;->length()I
-
-    move-result v16
-
-    if-nez v16, :cond_c
-
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    move-object/from16 v28, v10
-
-    move-object v12, v11
-
-    const/4 v6, 0x0
-
-    goto/16 :goto_f
-
-    .line 801
-    :cond_c
-    const-string v12, "backdrop_path"
-
-    invoke-virtual {v15, v12, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v12
-    :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_7
-
-    .line 802
-    move-object/from16 v26, v6
-
-    :try_start_8
-    const-string v6, "poster_path"
-
-    invoke-virtual {v15, v6, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 803
-    invoke-virtual {v2, v12}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v16
-
-    if-eqz v16, :cond_d
-
-    move-object v12, v3
-
-    .line 804
-    :cond_d
-    invoke-virtual {v2, v6}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v16
-    :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_5
-
-    if-eqz v16, :cond_e
-
-    move-object v6, v3
-
-    .line 805
+    .line 864
     :cond_e
-    move-object/from16 v27, v2
+    const-string v0, "overview"
 
-    :try_start_9
-    invoke-virtual {v12}, Ljava/lang/String;->length()I
+    invoke-virtual {v11, v0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result v2
+    move-result-object v0
 
-    move-object/from16 v28, v10
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    const/4 v10, 0x2
+    move-result-object v18
 
-    if-le v2, v10, :cond_f
+    .line 865
+    if-eqz v14, :cond_f
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    const-string v0, "first_air_date"
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v10, "https://image.tmdb.org/t/p/w1280"
-
-    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    move-object/from16 v24, v2
-
-    goto :goto_a
+    goto :goto_6
 
     :cond_f
-    move-object/from16 v24, v3
+    const-string v0, "release_date"
 
-    .line 806
-    :goto_a
-    invoke-virtual {v6}, Ljava/lang/String;->length()I
+    :goto_6
+    invoke-virtual {v11, v0, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result v2
+    move-result-object v0
 
-    const/4 v10, 0x2
+    .line 866
+    if-eqz v0, :cond_10
 
-    if-le v2, v10, :cond_10
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    move-result v7
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    const/4 v8, 0x4
 
-    const-string v12, "https://image.tmdb.org/t/p/w780"
+    if-lt v7, v8, :cond_10
 
-    invoke-virtual {v2, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v7, 0x0
 
-    move-result-object v2
+    invoke-virtual {v0, v7, v8}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    move-result-object v2
+    move-object/from16 v19, v0
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    goto :goto_7
 
-    move-result-object v2
+    :cond_10
+    const/4 v7, 0x0
 
-    move-object/from16 v25, v2
+    move-object/from16 v19, v2
+
+    .line 867
+    :goto_7
+    const-string v0, "vote_average"
+
+    const-wide/16 v8, 0x0
+
+    invoke-virtual {v11, v0, v8, v9}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;D)D
+
+    move-result-wide v8
+
+    .line 868
+    const-wide v16, 0x3fb999999999999aL    # 0.1
+
+    cmpl-double v0, v8, v16
+
+    if-lez v0, :cond_11
+
+    double-to-float v0, v8
+
+    invoke-static {v0}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatFloatRating(F)Ljava/lang/String;
+
+    move-result-object v0
+
+    move-object/from16 v20, v0
+
+    goto :goto_8
+
+    :cond_11
+    move-object/from16 v20, v2
+
+    .line 870
+    :goto_8
+    new-instance v0, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;
+
+    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v16
+
+    invoke-virtual {v13}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v17
+
+    move-object v13, v0
+
+    invoke-direct/range {v13 .. v21}, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;-><init>(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-interface {v6, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_9
+    .catchall {:try_start_9 .. :try_end_9} :catchall_1
+
+    goto :goto_9
+
+    .line 875
+    :catchall_1
+    move-exception v0
 
     goto :goto_b
 
-    :cond_10
-    move-object/from16 v25, v3
+    .line 843
+    :cond_12
+    move-object/from16 v23, v0
 
-    .line 807
-    :goto_b
-    invoke-virtual/range {v24 .. v24}, Ljava/lang/String;->length()I
+    move-object/from16 v22, v7
 
-    move-result v2
+    move-object/from16 v24, v9
 
-    if-nez v2, :cond_11
+    const/4 v7, 0x0
 
-    invoke-virtual/range {v25 .. v25}, Ljava/lang/String;->length()I
+    .line 836
+    :goto_9
+    add-int/lit8 v10, v10, 0x1
 
-    move-result v2
+    move-object/from16 v7, v22
 
-    if-nez v2, :cond_11
+    move-object/from16 v0, v23
 
-    move-object v12, v11
+    move-object/from16 v9, v24
 
-    const/4 v6, 0x0
+    const/4 v8, 0x0
 
-    goto/16 :goto_f
+    goto/16 :goto_1
 
-    .line 809
-    :cond_11
-    const-string v2, "overview"
+    :cond_13
+    move-object/from16 v24, v9
 
-    invoke-virtual {v15, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    goto :goto_a
 
-    move-result-object v2
+    .line 835
+    :cond_14
+    move-object/from16 v24, v9
 
-    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v21
-
-    .line 810
-    if-eqz v17, :cond_12
-
-    const-string v2, "first_air_date"
+    .line 877
+    :goto_a
+    move-object/from16 v7, v24
 
     goto :goto_c
 
-    :cond_12
-    const-string v2, "release_date"
+    .line 875
+    :catchall_2
+    move-exception v0
 
-    :goto_c
-    invoke-virtual {v15, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-object/from16 v24, v9
 
-    move-result-object v2
-
-    .line 811
-    if-eqz v2, :cond_13
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
-    move-result v6
-
-    const/4 v12, 0x4
-
-    if-lt v6, v12, :cond_13
-
-    const/4 v6, 0x0
-
-    invoke-virtual {v2, v6, v12}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v2
-
-    move-object/from16 v22, v2
-
-    goto :goto_d
-
-    :cond_13
-    const/4 v6, 0x0
-
-    move-object/from16 v22, v3
-
-    .line 812
-    :goto_d
-    const-string v2, "vote_average"
-    :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_4
-
-    move-object v12, v11
-
-    const-wide/16 v10, 0x0
-
-    :try_start_a
-    invoke-virtual {v15, v2, v10, v11}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;D)D
-
-    move-result-wide v10
-
-    .line 813
-    const-wide v19, 0x3fb999999999999aL    # 0.1
-
-    cmpl-double v2, v10, v19
-
-    if-lez v2, :cond_14
-
-    double-to-float v2, v10
-
-    invoke-static {v2}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatFloatRating(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    move-object/from16 v23, v2
+    :goto_b
+    move-object/from16 v7, v24
 
     goto :goto_e
 
-    :cond_14
-    move-object/from16 v23, v3
+    .line 877
+    :cond_15
+    :goto_c
+    if-eqz v7, :cond_16
 
-    .line 815
-    :goto_e
-    new-instance v2, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;
-
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v19
-
-    invoke-virtual {v8}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v20
-
-    move-object/from16 v16, v2
-
-    invoke-direct/range {v16 .. v25}, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;-><init>(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-interface {v7, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_start_a
+    invoke-virtual {v7}, Ljava/io/BufferedReader;->close()V
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_3
 
-    goto :goto_f
+    goto :goto_d
 
-    .line 818
     :catchall_3
     move-exception v0
 
-    goto :goto_12
+    .line 878
+    :cond_16
+    :goto_d
+    if-eqz v5, :cond_18
 
+    :try_start_b
+    invoke-virtual {v5}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_7
+
+    goto :goto_10
+
+    .line 875
     :catchall_4
     move-exception v0
 
-    goto :goto_11
+    goto :goto_e
 
     :catchall_5
     move-exception v0
 
-    move-object/from16 v27, v2
+    move-object v5, v7
 
-    goto :goto_11
+    .line 877
+    :goto_e
+    if-eqz v7, :cond_17
 
-    .line 790
-    :cond_15
-    move-object/from16 v27, v2
+    :try_start_c
+    invoke-virtual {v7}, Ljava/io/BufferedReader;->close()V
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_6
 
-    move-object/from16 v26, v6
-
-    move-object/from16 v28, v10
-
-    move-object v12, v11
-
-    const/4 v6, 0x0
-
-    .line 783
-    :goto_f
-    add-int/lit8 v14, v14, 0x1
-
-    move-object v11, v12
-
-    move-object/from16 v6, v26
-
-    move-object/from16 v2, v27
-
-    move-object/from16 v10, v28
-
-    const/4 v0, 0x2
-
-    const/4 v12, 0x0
-
-    goto/16 :goto_6
-
-    .line 820
-    :cond_16
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    move-object v12, v11
-
-    :try_start_b
-    invoke-virtual {v13}, Ljava/io/BufferedReader;->close()V
-    :try_end_b
-    .catchall {:try_start_b .. :try_end_b} :catchall_6
-
-    goto :goto_10
+    goto :goto_f
 
     :catchall_6
     move-exception v0
 
-    .line 821
-    :goto_10
-    if-eqz v12, :cond_18
+    .line 878
+    :cond_17
+    :goto_f
+    if-eqz v5, :cond_18
 
-    :try_start_c
-    invoke-virtual {v12}, Ljava/net/HttpURLConnection;->disconnect()V
-    :try_end_c
-    .catchall {:try_start_c .. :try_end_c} :catchall_b
+    :try_start_d
+    invoke-virtual {v5}, Ljava/net/HttpURLConnection;->disconnect()V
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_7
 
-    goto :goto_15
+    goto :goto_10
 
-    .line 818
     :catchall_7
     move-exception v0
 
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    :goto_11
-    move-object v12, v11
-
-    :goto_12
-    move-object v10, v13
-
-    goto :goto_13
-
-    :catchall_8
-    move-exception v0
-
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    move-object v12, v11
-
-    goto :goto_13
-
-    :catchall_9
-    move-exception v0
-
-    move-object/from16 v27, v2
-
-    move-object/from16 v26, v6
-
-    move-object v12, v10
-
-    .line 820
-    :goto_13
-    if-eqz v10, :cond_17
-
-    :try_start_d
-    invoke-virtual {v10}, Ljava/io/BufferedReader;->close()V
-    :try_end_d
-    .catchall {:try_start_d .. :try_end_d} :catchall_a
-
-    goto :goto_14
-
-    :catchall_a
-    move-exception v0
-
-    .line 821
-    :cond_17
-    :goto_14
-    if-eqz v12, :cond_18
-
-    :try_start_e
-    invoke-virtual {v12}, Ljava/net/HttpURLConnection;->disconnect()V
-    :try_end_e
-    .catchall {:try_start_e .. :try_end_e} :catchall_b
-
-    goto :goto_15
-
-    :catchall_b
-    move-exception v0
-
-    .line 822
+    .line 879
     nop
 
-    .line 758
+    .line 881
     :cond_18
-    :goto_15
-    add-int/lit8 v9, v9, 0x1
-
-    move-object/from16 v6, v26
-
-    move-object/from16 v2, v27
-
-    goto/16 :goto_2
-
-    .line 825
-    :cond_19
-    invoke-interface {v7}, Ljava/util/List;->size()I
+    :goto_10
+    invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-lez v0, :cond_1a
+    if-lez v0, :cond_19
 
-    .line 826
-    sput-object v7, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
+    .line 882
+    sput-object v6, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdb:Ljava/util/List;
 
-    .line 827
-    sput-wide v4, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdbTime:J
+    .line 883
+    sput-wide v3, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedTmdbTime:J
 
-    .line 828
+    .line 884
     sput-object v1, Lcom/iboupdate/HomeCatalogBannerHelper;->sCachedLang:Ljava/lang/String;
 
-    .line 830
-    :cond_1a
-    return-object v7
+    .line 886
+    :cond_19
+    return-object v6
 .end method
 
-.method private static loadAndBindTop10(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
-    .locals 15
+.method private static loadTop10Async(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+    .locals 5
 
-    .line 636
-    iget-object v8, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
+    .line 623
+    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
 
-    .line 637
-    const/4 v6, 0x1
-
-    iput-boolean v6, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->loadedOnce:Z
-
-    .line 640
-    new-instance v7, Ljava/util/HashMap;
-
-    invoke-direct {v7}, Ljava/util/HashMap;-><init>()V
-
-    .line 641
-    new-instance v9, Ljava/util/HashMap;
-
-    invoke-direct {v9}, Ljava/util/HashMap;-><init>()V
-
-    .line 642
-    new-instance v10, Ljava/util/HashMap;
-
-    invoke-direct {v10}, Ljava/util/HashMap;-><init>()V
-
-    .line 643
-    new-instance v11, Ljava/util/HashMap;
-
-    invoke-direct {v11}, Ljava/util/HashMap;-><init>()V
-
-    .line 644
-    new-instance v12, Ljava/util/ArrayList;
-
-    invoke-direct {v12}, Ljava/util/ArrayList;-><init>()V
-
-    .line 646
-    move-object v0, v8
-
-    move-object v1, v7
-
-    move-object v2, v9
-
-    move-object v3, v10
-
-    move-object v4, v11
-
-    move-object v5, v12
-
-    invoke-static/range {v0 .. v5}, Lcom/iboupdate/HomeCatalogBannerHelper;->snapshotLocalRealm(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)V
-
-    .line 649
-    invoke-interface {v12}, Ljava/util/List;->size()I
-
-    move-result v0
-
-    if-lez v0, :cond_0
-
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    .line 650
-    iput-object v12, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
-
-    .line 651
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, v0, v6}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->showSlide(IZ)V
-
-    .line 654
-    :cond_0
-    invoke-static {v8}, Lcom/iboupdate/HomeCatalogBannerHelper;->resolveTmdbLang(Landroid/content/Context;)Ljava/lang/String;
+    .line 624
+    invoke-static {v0}, Lcom/iboupdate/HomeCatalogBannerHelper;->resolveTmdbLang(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 655
-    new-instance v13, Ljava/lang/Thread;
+    .line 626
+    nop
 
-    new-instance v14, Lcom/iboupdate/HomeCatalogBannerHelper$7;
+    .line 628
+    const/4 v2, 0x0
 
-    move-object v0, v14
+    :try_start_0
+    invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
 
-    move-object v2, v7
+    move-result-object v3
 
-    move-object v3, v9
+    .line 629
+    if-eqz v3, :cond_0
 
-    move-object v4, v10
+    iget-object v4, v3, Lcom/flextv/livestore/helper/RealmController;->realm:Lio/realm/Realm;
 
-    move-object v5, v11
+    if-eqz v4, :cond_0
 
-    move-object v6, v12
+    .line 630
+    iget-object v3, v3, Lcom/flextv/livestore/helper/RealmController;->realm:Lio/realm/Realm;
 
-    move-object v7, p0
+    invoke-virtual {v3}, Lio/realm/Realm;->getConfiguration()Lio/realm/RealmConfiguration;
 
-    invoke-direct/range {v0 .. v8}, Lcom/iboupdate/HomeCatalogBannerHelper$7;-><init>(Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/app/Activity;)V
+    move-result-object v2
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-direct {v13, v14}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+    .line 633
+    :cond_0
+    goto :goto_0
 
-    .line 675
-    invoke-virtual {v13}, Ljava/lang/Thread;->start()V
+    .line 632
+    :catchall_0
+    move-exception v3
 
-    .line 676
+    .line 634
+    :goto_0
+    nop
+
+    .line 636
+    new-instance v3, Ljava/lang/Thread;
+
+    new-instance v4, Lcom/iboupdate/HomeCatalogBannerHelper$8;
+
+    invoke-direct {v4, v1, v2, p0, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$8;-><init>(Ljava/lang/String;Lio/realm/RealmConfiguration;Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;Landroid/app/Activity;)V
+
+    invoke-direct {v3, v4}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 658
+    invoke-virtual {v3}, Ljava/lang/Thread;->start()V
+
+    .line 659
     return-void
 .end method
 
 .method private static makeNavArrow(Landroid/app/Activity;Ljava/lang/String;Lcom/iboupdate/GlobalThemeManager$ThemeSpec;FZ)Landroid/widget/TextView;
     .locals 3
 
-    .line 612
+    .line 595
     if-eqz p4, :cond_0
 
     const/high16 v0, 0x41b00000    # 22.0f
@@ -3046,27 +3854,27 @@
 
     move-result v0
 
-    .line 613
+    .line 596
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 614
+    .line 597
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 615
+    .line 598
     const/4 p0, -0x1
 
     invoke-virtual {v1, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 616
+    .line 599
     sget-object p0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     const/4 p1, 0x1
 
     invoke-virtual {v1, p0, p1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 617
+    .line 600
     if-eqz p4, :cond_1
 
     const/high16 p0, 0x41500000    # 13.0f
@@ -3081,25 +3889,25 @@
 
     invoke-virtual {v1, p4, p0}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 618
+    .line 601
     const/16 p0, 0x11
 
     invoke-virtual {v1, p0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 619
+    .line 602
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 620
+    .line 603
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 621
+    .line 604
     new-instance p0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v1, p0}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 622
+    .line 605
     div-int/lit8 p0, v0, 0x2
 
     const/high16 p1, 0x3f800000    # 1.0f
@@ -3118,752 +3926,26 @@
 
     invoke-virtual {v1, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 623
-    new-instance p0, Lcom/iboupdate/HomeCatalogBannerHelper$6;
+    .line 606
+    new-instance p0, Lcom/iboupdate/HomeCatalogBannerHelper$7;
 
-    invoke-direct {p0, p2, v0, p3}, Lcom/iboupdate/HomeCatalogBannerHelper$6;-><init>(Lcom/iboupdate/GlobalThemeManager$ThemeSpec;IF)V
+    invoke-direct {p0, p2, v0, p3}, Lcom/iboupdate/HomeCatalogBannerHelper$7;-><init>(Lcom/iboupdate/GlobalThemeManager$ThemeSpec;IF)V
 
     invoke-virtual {v1, p0}, Landroid/widget/TextView;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
-    .line 632
+    .line 615
     return-object v1
 .end method
 
-.method private static mergeTop10(Ljava/util/List;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)Ljava/util/List;
-    .locals 24
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/List<",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/List<",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;",
-            ">;)",
-            "Ljava/util/List<",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;",
-            ">;"
-        }
-    .end annotation
-
-    .line 685
-    move-object/from16 v0, p0
-
-    move-object/from16 v1, p2
-
-    move-object/from16 v2, p4
-
-    move-object/from16 v3, p5
-
-    new-instance v4, Ljava/util/ArrayList;
-
-    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
-
-    .line 686
-    new-instance v5, Ljava/util/ArrayList;
-
-    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
-
-    .line 688
-    if-eqz v0, :cond_d
-
-    invoke-interface/range {p0 .. p0}, Ljava/util/List;->size()I
-
-    move-result v8
-
-    if-lez v8, :cond_d
-
-    .line 689
-    const/4 v8, 0x0
-
-    :goto_0
-    invoke-interface/range {p0 .. p0}, Ljava/util/List;->size()I
-
-    move-result v9
-
-    if-ge v8, v9, :cond_d
-
-    .line 690
-    invoke-interface {v0, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v9
-
-    check-cast v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;
-
-    .line 691
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->backdropUrl:Ljava/lang/String;
-
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    const/4 v11, 0x4
-
-    if-le v10, v11, :cond_0
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->backdropUrl:Ljava/lang/String;
-
-    goto :goto_1
-
-    :cond_0
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->posterUrl:Ljava/lang/String;
-
-    :goto_1
-    move-object/from16 v19, v10
-
-    .line 692
-    invoke-virtual/range {v19 .. v19}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    if-gt v10, v11, :cond_1
-
-    move-object/from16 v7, p3
-
-    goto/16 :goto_5
-
-    .line 694
-    :cond_1
-    iget-boolean v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->isSeries:Z
-
-    const/4 v11, 0x0
-
-    if-nez v10, :cond_7
-
-    .line 695
-    nop
-
-    .line 696
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
-
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    if-lez v10, :cond_2
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
-
-    move-object/from16 v15, p1
-
-    invoke-interface {v15, v10}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v10
-
-    move-object v11, v10
-
-    check-cast v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    goto :goto_2
-
-    :cond_2
-    move-object/from16 v15, p1
-
-    .line 697
-    :goto_2
-    if-nez v11, :cond_3
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    invoke-static {v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-interface {v1, v10}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v10
-
-    move-object v11, v10
-
-    check-cast v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    .line 698
-    :cond_3
-    if-nez v11, :cond_4
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->origTitle:Ljava/lang/String;
-
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    if-lez v10, :cond_4
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->origTitle:Ljava/lang/String;
-
-    invoke-static {v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-interface {v1, v10}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v10
-
-    move-object v11, v10
-
-    check-cast v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    .line 700
-    :cond_4
-    if-eqz v11, :cond_5
-
-    .line 701
-    new-instance v10, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    iget-object v14, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    iget-object v13, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
-
-    iget-object v12, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
-
-    iget-object v9, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
-
-    iget-object v7, v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;->id:Ljava/lang/String;
-
-    iget-object v6, v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;->name:Ljava/lang/String;
-
-    iget-object v11, v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;->extra:Ljava/lang/String;
-
-    const/16 v16, 0x0
-
-    const/16 v17, 0x0
-
-    const/16 v20, 0x1
-
-    move-object/from16 v18, v12
-
-    move-object v12, v10
-
-    move-object/from16 v21, v13
-
-    move/from16 v13, v16
-
-    move-object/from16 v16, v14
-
-    move/from16 v14, v17
-
-    move-object/from16 v15, v16
-
-    move-object/from16 v16, v21
-
-    move-object/from16 v17, v18
-
-    move-object/from16 v18, v9
-
-    move-object/from16 v21, v7
-
-    move-object/from16 v22, v6
-
-    move-object/from16 v23, v11
-
-    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-interface {v4, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_3
-
-    .line 703
-    :cond_5
-    invoke-interface {v5}, Ljava/util/List;->size()I
-
-    move-result v6
-
-    const/16 v7, 0xa
-
-    if-ge v6, v7, :cond_6
-
-    .line 704
-    new-instance v6, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    iget-object v15, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    iget-object v7, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
-
-    iget-object v11, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
-
-    iget-object v9, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    const-string v23, ""
-
-    const/4 v13, 0x0
-
-    const/4 v14, 0x0
-
-    const/16 v20, 0x0
-
-    const-string v21, ""
-
-    move-object v12, v6
-
-    move-object/from16 v16, v7
-
-    move-object/from16 v17, v10
-
-    move-object/from16 v18, v11
-
-    move-object/from16 v22, v9
-
-    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-interface {v5, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 707
-    :cond_6
-    :goto_3
-    move-object/from16 v7, p3
-
-    goto/16 :goto_5
-
-    .line 708
-    :cond_7
-    nop
-
-    .line 709
-    iget-object v6, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
-
-    invoke-virtual {v6}, Ljava/lang/String;->length()I
-
-    move-result v6
-
-    if-lez v6, :cond_8
-
-    iget-object v6, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->tmdbId:Ljava/lang/String;
-
-    move-object/from16 v7, p3
-
-    invoke-interface {v7, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v6
-
-    move-object v11, v6
-
-    check-cast v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    goto :goto_4
-
-    :cond_8
-    move-object/from16 v7, p3
-
-    .line 710
-    :goto_4
-    if-nez v11, :cond_9
-
-    iget-object v6, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    invoke-static {v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-interface {v2, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v6
-
-    move-object v11, v6
-
-    check-cast v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    .line 711
-    :cond_9
-    if-nez v11, :cond_a
-
-    iget-object v6, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->origTitle:Ljava/lang/String;
-
-    invoke-virtual {v6}, Ljava/lang/String;->length()I
-
-    move-result v6
-
-    if-lez v6, :cond_a
-
-    iget-object v6, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->origTitle:Ljava/lang/String;
-
-    invoke-static {v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-interface {v2, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v6
-
-    move-object v11, v6
-
-    check-cast v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    .line 713
-    :cond_a
-    if-eqz v11, :cond_b
-
-    .line 714
-    new-instance v6, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    iget-object v15, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
-
-    iget-object v14, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
-
-    iget-object v9, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
-
-    iget-object v13, v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;->id:Ljava/lang/String;
-
-    iget-object v12, v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;->name:Ljava/lang/String;
-
-    iget-object v11, v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;->extra:Ljava/lang/String;
-
-    const/16 v16, 0x0
-
-    const/16 v17, 0x1
-
-    const/16 v20, 0x1
-
-    move-object/from16 v22, v12
-
-    move-object v12, v6
-
-    move-object/from16 v21, v13
-
-    move/from16 v13, v16
-
-    move-object/from16 v18, v14
-
-    move/from16 v14, v17
-
-    move-object/from16 v16, v10
-
-    move-object/from16 v17, v18
-
-    move-object/from16 v18, v9
-
-    move-object/from16 v23, v11
-
-    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-interface {v4, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_5
-
-    .line 716
-    :cond_b
-    invoke-interface {v5}, Ljava/util/List;->size()I
-
-    move-result v6
-
-    const/16 v10, 0xa
-
-    if-ge v6, v10, :cond_c
-
-    .line 717
-    new-instance v6, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    iget-object v15, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    iget-object v10, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->overview:Ljava/lang/String;
-
-    iget-object v11, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->year:Ljava/lang/String;
-
-    iget-object v14, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->rating:Ljava/lang/String;
-
-    iget-object v9, v9, Lcom/iboupdate/HomeCatalogBannerHelper$TmdbHit;->title:Ljava/lang/String;
-
-    const-string v23, ""
-
-    const/4 v13, 0x0
-
-    const/16 v16, 0x1
-
-    const/16 v20, 0x0
-
-    const-string v21, ""
-
-    move-object v12, v6
-
-    move-object/from16 v18, v14
-
-    move/from16 v14, v16
-
-    move-object/from16 v16, v10
-
-    move-object/from16 v17, v11
-
-    move-object/from16 v22, v9
-
-    invoke-direct/range {v12 .. v23}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-interface {v5, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 689
-    :cond_c
-    :goto_5
-    add-int/lit8 v8, v8, 0x1
-
-    goto/16 :goto_0
-
-    .line 724
-    :cond_d
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    .line 725
-    const/4 v1, 0x0
-
-    :goto_6
-    invoke-interface {v4}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-ge v1, v2, :cond_e
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    const/16 v6, 0xa
-
-    if-ge v2, v6, :cond_e
-
-    .line 726
-    invoke-interface {v4, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 725
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_6
-
-    .line 728
-    :cond_e
-    const/4 v1, 0x0
-
-    :goto_7
-    invoke-interface {v5}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-ge v1, v2, :cond_f
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    const/16 v4, 0xa
-
-    if-ge v2, v4, :cond_f
-
-    .line 729
-    invoke-interface {v5, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 728
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_7
-
-    .line 731
-    :cond_f
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v1
-
-    if-nez v1, :cond_10
-
-    if-eqz v3, :cond_10
-
-    .line 732
-    const/4 v1, 0x0
-
-    :goto_8
-    invoke-interface/range {p5 .. p5}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-ge v1, v2, :cond_10
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    const/16 v4, 0xa
-
-    if-ge v2, v4, :cond_10
-
-    .line 733
-    invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 732
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_8
-
-    .line 738
-    :cond_10
-    const/4 v7, 0x0
-
-    :goto_9
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v1
-
-    if-ge v7, v1, :cond_11
-
-    .line 739
-    invoke-interface {v0, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    add-int/lit8 v7, v7, 0x1
-
-    iput v7, v1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->rank:I
-
-    .line 738
-    goto :goto_9
-
-    .line 741
-    :cond_11
-    return-object v0
-.end method
-
-.method private static normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
+.method private static openBannerItem(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;)V
     .locals 4
 
-    .line 991
-    const-string v0, ""
-
-    if-nez p0, :cond_0
-
-    return-object v0
-
-    .line 992
-    :cond_0
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 994
-    const-string v1, "\\([^)]*\\)"
-
-    const-string v2, " "
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 995
-    const-string v1, "\\[[^\\]]*\\]"
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 996
-    const-string v1, "(?i)\\b(4k|uhd|fhd|hd|sd|dub|dublado|leg|legendado|dual|cam|ts)\\b"
-
-    invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 998
-    :try_start_0
-    sget-object v1, Ljava/text/Normalizer$Form;->NFD:Ljava/text/Normalizer$Form;
-
-    invoke-static {p0, v1}, Ljava/text/Normalizer;->normalize(Ljava/lang/CharSequence;Ljava/text/Normalizer$Form;)Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v3, "\\p{InCombiningDiacriticalMarks}+"
-
-    invoke-virtual {v1, v3, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    .line 1000
-    goto :goto_0
-
-    .line 999
-    :catchall_0
-    move-exception v0
-
-    .line 1001
-    :goto_0
-    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object p0
-
-    const-string v0, "[^a-z0-9]+"
-
-    invoke-virtual {p0, v0, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 1002
-    return-object p0
-.end method
-
-.method private static openBannerItem(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;)V
-    .locals 10
-
-    .line 915
+    .line 891
     :try_start_0
     iget-boolean v0, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->inPlaylist:Z
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
-
-    const-string v1, "category_id"
-
-    const-string v2, "category_name"
-
-    const-string v3, "series_id"
-
-    const-string v4, "stream_id"
-
-    const-string v5, "name"
 
     if-eqz v0, :cond_1
 
-    :try_start_1
     iget-object v0, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localName:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -3872,382 +3954,125 @@
 
     if-lez v0, :cond_1
 
-    .line 916
+    .line 892
     iget-boolean v0, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->isSeries:Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const-string v1, "name"
 
     if-eqz v0, :cond_0
 
-    .line 917
+    .line 893
+    :try_start_1
     new-instance v0, Landroid/content/Intent;
 
     const-class v2, Lcom/flextv/livestore/activities/SeriesInfoActivity;
 
     invoke-direct {v0, p0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 918
-    iget-object v2, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localId:Ljava/lang/String;
+    .line 894
+    const-string v2, "series_id"
 
-    invoke-virtual {v0, v3, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    iget-object v3, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localId:Ljava/lang/String;
 
-    .line 919
+    invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 895
     iget-object v2, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localName:Ljava/lang/String;
 
-    invoke-virtual {v0, v5, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 920
+    .line 896
+    const-string v1, "category_id"
+
     iget-object p1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localExtra:Ljava/lang/String;
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 921
+    .line 897
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 922
+    .line 898
     goto :goto_0
 
-    .line 923
+    .line 899
     :cond_0
     new-instance v0, Landroid/content/Intent;
 
-    const-class v1, Lcom/flextv/livestore/activities/MovieInfoActivity;
-
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    .line 924
-    iget-object v1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localId:Ljava/lang/String;
-
-    invoke-virtual {v0, v4, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 925
-    iget-object v1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localName:Ljava/lang/String;
-
-    invoke-virtual {v0, v5, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 926
-    iget-object p1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localExtra:Ljava/lang/String;
-
-    invoke-virtual {v0, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 927
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-
-    .line 929
-    :goto_0
-    return-void
-
-    .line 933
-    :cond_1
-    invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
-
-    move-result-object v0
-
-    .line 934
-    const/4 v6, 0x0
-
-    if-eqz v0, :cond_b
-
-    iget-object v7, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->title:Ljava/lang/String;
-
-    invoke-virtual {v7}, Ljava/lang/String;->length()I
-
-    move-result v7
-
-    const/4 v8, 0x3
-
-    if-lt v7, v8, :cond_b
-
-    .line 935
-    iget-object v7, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->title:Ljava/lang/String;
-
-    .line 936
-    const/16 v8, 0x3a
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v8
-
-    .line 937
-    const/4 v9, 0x4
-
-    if-lt v8, v9, :cond_2
-
-    .line 938
-    invoke-virtual {v7, v6, v8}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v7
-
-    .line 940
-    :cond_2
-    iget-boolean v8, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->isSeries:Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    const-string v9, ""
-
-    if-eqz v8, :cond_7
-
-    .line 941
-    :try_start_2
-    invoke-virtual {v0, v7}, Lcom/flextv/livestore/helper/RealmController;->getSeriesByKey(Ljava/lang/String;)Lio/realm/RealmResults;
-
-    move-result-object v0
-
-    .line 942
-    if-eqz v0, :cond_6
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-lez v2, :cond_6
-
-    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_6
-
-    .line 943
-    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Lcom/flextv/livestore/models/SeriesModel;
-
-    .line 944
-    new-instance v0, Landroid/content/Intent;
-
-    const-class v2, Lcom/flextv/livestore/activities/SeriesInfoActivity;
+    const-class v2, Lcom/flextv/livestore/activities/MovieInfoActivity;
 
     invoke-direct {v0, p0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 945
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getSeries_id()Ljava/lang/String;
+    .line 900
+    const-string v2, "stream_id"
 
-    move-result-object v2
+    iget-object v3, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localId:Ljava/lang/String;
 
-    if-eqz v2, :cond_3
+    invoke-virtual {v0, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getSeries_id()Ljava/lang/String;
+    .line 901
+    iget-object v2, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localName:Ljava/lang/String;
 
-    move-result-object v2
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    goto :goto_1
+    .line 902
+    const-string v1, "category_name"
 
-    :cond_3
-    move-object v2, v9
+    iget-object p1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->localExtra:Ljava/lang/String;
 
-    :goto_1
-    invoke-virtual {v0, v3, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 946
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_4
-
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
-
-    move-result-object v2
-
-    goto :goto_2
-
-    :cond_4
-    move-object v2, v9
-
-    :goto_2
-    invoke-virtual {v0, v5, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 947
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getCategory_id()Ljava/lang/String;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_5
-
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/SeriesModel;->getCategory_id()Ljava/lang/String;
-
-    move-result-object v9
-
-    :cond_5
-    invoke-virtual {v0, v1, v9}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 948
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    .line 949
-    return-void
-
-    .line 951
-    :cond_6
-    goto :goto_6
-
-    .line 952
-    :cond_7
-    nop
-
-    .line 953
-    :try_start_3
-    new-instance v1, Lcom/flextv/livestore/helper/PreferenceHelper;
-
-    invoke-direct {v1, p0}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceISM3U()Z
-
-    move-result v1
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    goto :goto_3
-
-    :catchall_0
-    move-exception v1
-
-    const/4 v1, 0x0
-
-    .line 954
-    :goto_3
-    :try_start_4
-    invoke-virtual {v0, v7, v1}, Lcom/flextv/livestore/helper/RealmController;->getMoviesByKey(Ljava/lang/String;Z)Lio/realm/RealmResults;
-
-    move-result-object v0
-
-    .line 955
-    if-eqz v0, :cond_b
-
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v1
-
-    if-lez v1, :cond_b
-
-    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_b
-
-    .line 956
-    invoke-interface {v0, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Lcom/flextv/livestore/models/MovieModel;
-
-    .line 957
-    new-instance v0, Landroid/content/Intent;
-
-    const-class v1, Lcom/flextv/livestore/activities/MovieInfoActivity;
-
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    .line 958
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getStream_id()Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_8
-
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getStream_id()Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :goto_4
-
-    :cond_8
-    move-object v1, v9
-
-    :goto_4
-    invoke-virtual {v0, v4, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 959
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_9
-
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
-
-    move-result-object v1
-
-    goto :goto_5
-
-    :cond_9
-    move-object v1, v9
-
-    :goto_5
-    invoke-virtual {v0, v5, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 960
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getCategory_name()Ljava/lang/String;
-
-    move-result-object v1
-
-    if-eqz v1, :cond_a
-
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getCategory_name()Ljava/lang/String;
-
-    move-result-object v9
-
-    :cond_a
-    invoke-virtual {v0, v2, v9}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 961
+    .line 903
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 962
+    .line 905
+    :goto_0
     return-void
 
-    .line 968
-    :cond_b
-    :goto_6
+    .line 908
+    :cond_1
     new-instance v0, Landroid/content/Intent;
 
     const-class v1, Lcom/flextv/livestore/activities/SearchActivity;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 969
+    .line 909
     const-string v1, "is_live"
 
-    invoke-virtual {v0, v1, v6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+    const/4 v2, 0x0
 
-    .line 970
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+
+    .line 910
     const-string v1, "search_key"
 
     iget-object p1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->title:Ljava/lang/String;
 
     invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 971
+    .line 911
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 973
-    goto :goto_7
+    .line 913
+    goto :goto_1
 
-    .line 972
-    :catchall_1
+    .line 912
+    :catchall_0
     move-exception p0
 
-    .line 974
-    :goto_7
+    .line 914
+    :goto_1
     return-void
 .end method
 
 .method private static resolveTmdbLang(Landroid/content/Context;)Ljava/lang/String;
     .locals 1
 
-    .line 1007
+    .line 918
     :try_start_0
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -4257,7 +4082,7 @@
 
     move-result-object p0
 
-    .line 1008
+    .line 919
     const-string v0, "en"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
@@ -4270,7 +4095,7 @@
 
     return-object p0
 
-    .line 1009
+    .line 920
     :cond_0
     const-string v0, "es"
 
@@ -4284,7 +4109,7 @@
 
     return-object p0
 
-    .line 1010
+    .line 921
     :cond_1
     const-string v0, "fr"
 
@@ -4300,664 +4125,61 @@
 
     return-object p0
 
-    .line 1012
+    .line 923
     :cond_2
     goto :goto_0
 
-    .line 1011
+    .line 922
     :catchall_0
     move-exception p0
 
-    .line 1013
+    .line 924
     :goto_0
     const-string p0, "pt-BR"
 
     return-object p0
 .end method
 
-.method private static snapshotLocalRealm(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/util/List;)V
-    .locals 29
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Landroid/app/Activity;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;",
-            ">;",
-            "Ljava/util/List<",
-            "Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;",
-            ">;)V"
-        }
-    .end annotation
+.method private static shortenQuery(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
 
-    .line 841
-    move-object/from16 v1, p2
+    .line 792
+    if-nez p0, :cond_0
 
-    move-object/from16 v2, p4
+    const-string p0, ""
 
-    move-object/from16 v3, p5
+    return-object p0
 
-    const-string v4, ""
+    .line 793
+    :cond_0
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    .line 843
-    :try_start_0
-    new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
+    move-result-object p0
 
-    move-object/from16 v6, p0
+    .line 794
+    const/16 v0, 0x3a
 
-    invoke-direct {v0, v6}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
-
-    invoke-virtual {v0}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceISM3U()Z
+    invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(I)I
 
     move-result v0
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 845
-    goto :goto_0
+    .line 795
+    const/4 v1, 0x4
 
-    .line 844
-    :catchall_0
-    move-exception v0
+    if-lt v0, v1, :cond_1
 
-    const/4 v0, 0x0
+    .line 796
+    const/4 v1, 0x0
 
-    .line 846
-    :goto_0
-    :try_start_1
-    invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
+    invoke-virtual {p0, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object p0
 
-    .line 847
-    if-nez v6, :cond_0
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    return-void
+    move-result-object p0
 
-    .line 849
-    :cond_0
-    invoke-virtual {v6, v4, v0}, Lcom/flextv/livestore/helper/RealmController;->getMoviesByKey(Ljava/lang/String;Z)Lio/realm/RealmResults;
-
-    move-result-object v0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    .line 850
-    const-string v7, "0"
-
-    const-string v8, "http"
-
-    const/4 v9, 0x1
-
-    if-eqz v0, :cond_9
-
-    .line 851
-    :try_start_2
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v10
-
-    .line 852
-    const/4 v11, 0x0
-
-    :goto_1
-    if-ge v11, v10, :cond_6
-
-    .line 853
-    invoke-interface {v0, v11}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v12
-
-    check-cast v12, Lcom/flextv/livestore/models/MovieModel;
-
-    .line 854
-    if-nez v12, :cond_1
-
-    move-object/from16 v12, p1
-
-    goto :goto_3
-
-    .line 855
+    .line 798
     :cond_1
-    invoke-virtual {v12}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
-
-    move-result-object v13
-
-    .line 856
-    if-eqz v13, :cond_4
-
-    invoke-virtual {v13}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v14}, Ljava/lang/String;->length()I
-
-    move-result v14
-
-    if-nez v14, :cond_2
-
-    move-object/from16 v12, p1
-
-    goto :goto_3
-
-    .line 857
-    :cond_2
-    new-instance v14, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    invoke-virtual {v12}, Lcom/flextv/livestore/models/MovieModel;->getStream_id()Ljava/lang/String;
-
-    move-result-object v15
-
-    invoke-virtual {v12}, Lcom/flextv/livestore/models/MovieModel;->getCategory_name()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-direct {v14, v15, v13, v5}, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 858
-    invoke-virtual {v12}, Lcom/flextv/livestore/models/MovieModel;->getTmdb_id()Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 859
-    if-eqz v5, :cond_3
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v12}, Ljava/lang/String;->length()I
-
-    move-result v12
-
-    if-lez v12, :cond_3
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v7, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v12
-
-    if-nez v12, :cond_3
-
-    .line 860
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v5
-
-    move-object/from16 v12, p1
-
-    invoke-interface {v12, v5, v14}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_2
-
-    .line 859
-    :cond_3
-    move-object/from16 v12, p1
-
-    .line 862
-    :goto_2
-    invoke-static {v13}, Lcom/iboupdate/HomeCatalogBannerHelper;->normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 863
-    invoke-virtual {v5}, Ljava/lang/String;->length()I
-
-    move-result v13
-
-    if-le v13, v9, :cond_5
-
-    invoke-interface {v1, v5}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v13
-
-    if-nez v13, :cond_5
-
-    .line 864
-    invoke-interface {v1, v5, v14}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_3
-
-    .line 856
-    :cond_4
-    move-object/from16 v12, p1
-
-    .line 852
-    :cond_5
-    :goto_3
-    add-int/lit8 v11, v11, 0x1
-
-    goto :goto_1
-
-    .line 867
-    :cond_6
-    sub-int/2addr v10, v9
-
-    :goto_4
-    if-ltz v10, :cond_9
-
-    invoke-interface/range {p5 .. p5}, Ljava/util/List;->size()I
-
-    move-result v1
-
-    const/4 v5, 0x5
-
-    if-ge v1, v5, :cond_9
-
-    .line 868
-    invoke-interface {v0, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Lcom/flextv/livestore/models/MovieModel;
-
-    .line 869
-    if-eqz v1, :cond_8
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
-
-    move-result-object v5
-
-    if-nez v5, :cond_7
-
-    goto :goto_5
-
-    .line 870
-    :cond_7
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getStream_icon()Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 871
-    if-eqz v5, :cond_8
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v11
-
-    invoke-virtual {v11, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_8
-
-    .line 872
-    new-instance v11, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    invoke-interface/range {p5 .. p5}, Ljava/util/List;->size()I
-
-    move-result v12
-
-    add-int/lit8 v18, v12, 0x1
-
-    .line 873
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v12}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v20
-
-    const-string v21, ""
-
-    const-string v22, ""
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getRating()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-static {v12}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatRating(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v23
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v24
-
-    .line 874
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getStream_id()Ljava/lang/String;
-
-    move-result-object v26
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getName()Ljava/lang/String;
-
-    move-result-object v27
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/MovieModel;->getCategory_name()Ljava/lang/String;
-
-    move-result-object v28
-
-    const/16 v19, 0x0
-
-    const/16 v25, 0x1
-
-    move-object/from16 v17, v11
-
-    invoke-direct/range {v17 .. v28}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 872
-    invoke-interface {v3, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    .line 867
-    :cond_8
-    :goto_5
-    add-int/lit8 v10, v10, -0x1
-
-    goto :goto_4
-
-    .line 879
-    :cond_9
-    invoke-virtual {v6, v4}, Lcom/flextv/livestore/helper/RealmController;->getSeriesByKey(Ljava/lang/String;)Lio/realm/RealmResults;
-
-    move-result-object v0
-
-    .line 880
-    if-eqz v0, :cond_13
-
-    .line 881
-    invoke-interface {v0}, Ljava/util/List;->size()I
-
-    move-result v1
-
-    .line 882
-    const/4 v5, 0x0
-
-    :goto_6
-    if-ge v5, v1, :cond_f
-
-    .line 883
-    invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Lcom/flextv/livestore/models/SeriesModel;
-
-    .line 884
-    if-nez v6, :cond_a
-
-    move-object/from16 v12, p3
-
-    goto :goto_8
-
-    .line 885
-    :cond_a
-    invoke-virtual {v6}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
-
-    move-result-object v10
-
-    .line 886
-    if-eqz v10, :cond_d
-
-    invoke-virtual {v10}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v11
-
-    invoke-virtual {v11}, Ljava/lang/String;->length()I
-
-    move-result v11
-
-    if-nez v11, :cond_b
-
-    move-object/from16 v12, p3
-
-    goto :goto_8
-
-    .line 887
-    :cond_b
-    new-instance v11, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;
-
-    invoke-virtual {v6}, Lcom/flextv/livestore/models/SeriesModel;->getSeries_id()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v6}, Lcom/flextv/livestore/models/SeriesModel;->getCategory_id()Ljava/lang/String;
-
-    move-result-object v13
-
-    invoke-direct {v11, v12, v10, v13}, Lcom/iboupdate/HomeCatalogBannerHelper$LocalMatch;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 888
-    invoke-virtual {v6}, Lcom/flextv/livestore/models/SeriesModel;->getTmdb()Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 889
-    if-eqz v6, :cond_c
-
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v12}, Ljava/lang/String;->length()I
-
-    move-result v12
-
-    if-lez v12, :cond_c
-
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v7, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v12
-
-    if-nez v12, :cond_c
-
-    .line 890
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v6
-
-    move-object/from16 v12, p3
-
-    invoke-interface {v12, v6, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_7
-
-    .line 889
-    :cond_c
-    move-object/from16 v12, p3
-
-    .line 892
-    :goto_7
-    invoke-static {v10}, Lcom/iboupdate/HomeCatalogBannerHelper;->normalizeTitle(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 893
-    invoke-virtual {v6}, Ljava/lang/String;->length()I
-
-    move-result v10
-
-    if-le v10, v9, :cond_e
-
-    invoke-interface {v2, v6}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v10
-
-    if-nez v10, :cond_e
-
-    .line 894
-    invoke-interface {v2, v6, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_8
-
-    .line 886
-    :cond_d
-    move-object/from16 v12, p3
-
-    .line 882
-    :cond_e
-    :goto_8
-    add-int/lit8 v5, v5, 0x1
-
-    goto :goto_6
-
-    .line 897
-    :cond_f
-    sub-int/2addr v1, v9
-
-    :goto_9
-    if-ltz v1, :cond_13
-
-    invoke-interface/range {p5 .. p5}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    const/16 v5, 0xa
-
-    if-ge v2, v5, :cond_13
-
-    .line 898
-    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/flextv/livestore/models/SeriesModel;
-
-    .line 899
-    if-eqz v2, :cond_12
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
-
-    move-result-object v5
-
-    if-nez v5, :cond_10
-
-    goto :goto_b
-
-    .line 900
-    :cond_10
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getStream_icon()Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 901
-    if-eqz v5, :cond_12
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v6, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_12
-
-    .line 902
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getRating()F
-
-    move-result v6
-
-    const/4 v7, 0x0
-
-    cmpl-float v6, v6, v7
-
-    if-lez v6, :cond_11
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getRating()F
-
-    move-result v6
-
-    invoke-static {v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->formatFloatRating(F)Ljava/lang/String;
-
-    move-result-object v6
-
-    move-object/from16 v16, v6
-
-    goto :goto_a
-
-    :cond_11
-    move-object/from16 v16, v4
-
-    .line 903
-    :goto_a
-    new-instance v6, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
-
-    invoke-interface/range {p5 .. p5}, Ljava/util/List;->size()I
-
-    move-result v7
-
-    add-int/lit8 v11, v7, 0x1
-
-    .line 904
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v13
-
-    const-string v14, ""
-
-    const-string v15, ""
-
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v17
-
-    .line 905
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getSeries_id()Ljava/lang/String;
-
-    move-result-object v19
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getName()Ljava/lang/String;
-
-    move-result-object v20
-
-    invoke-virtual {v2}, Lcom/flextv/livestore/models/SeriesModel;->getCategory_id()Ljava/lang/String;
-
-    move-result-object v21
-
-    const/4 v12, 0x1
-
-    const/16 v18, 0x1
-
-    move-object v10, v6
-
-    invoke-direct/range {v10 .. v21}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;-><init>(IZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 903
-    invoke-interface {v3, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    .line 897
-    :cond_12
-    :goto_b
-    add-int/lit8 v1, v1, -0x1
-
-    goto :goto_9
-
-    .line 910
-    :cond_13
-    goto :goto_c
-
-    .line 909
-    :catchall_1
-    move-exception v0
-
-    .line 911
-    :goto_c
-    return-void
+    return-object p0
 .end method

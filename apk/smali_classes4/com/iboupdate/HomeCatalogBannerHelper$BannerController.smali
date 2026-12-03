@@ -27,8 +27,6 @@
 
 .field final handler:Landroid/os/Handler;
 
-.field heroTapTarget:Landroid/widget/FrameLayout;
-
 .field items:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -41,9 +39,7 @@
 
 .field ivBackdrop:Landroid/widget/ImageView;
 
-.field lastRealmSignature:I
-
-.field loadedOnce:Z
+.field loadingStarted:Z
 
 .field paused:Z
 
@@ -66,10 +62,10 @@
 .method constructor <init>(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
     .locals 2
 
-    .line 165
+    .line 148
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 134
+    .line 117
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -80,43 +76,38 @@
 
     iput-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->handler:Landroid/os/Handler;
 
-    .line 135
+    .line 118
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
 
-    .line 136
+    .line 119
     const/4 v0, 0x0
 
     iput v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
 
-    .line 137
+    .line 120
     iput-boolean v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->paused:Z
 
-    .line 138
-    iput-boolean v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->loadedOnce:Z
+    .line 121
+    iput-boolean v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->loadingStarted:Z
 
-    .line 139
-    const/4 v0, -0x1
-
-    iput v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->lastRealmSignature:I
-
-    .line 152
+    .line 133
     new-instance v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$1;
 
     invoke-direct {v0, p0}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$1;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
 
     iput-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->autoTicker:Ljava/lang/Runnable;
 
-    .line 166
+    .line 149
     iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
 
-    .line 167
+    .line 150
     iput-object p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->container:Landroid/widget/FrameLayout;
 
-    .line 168
+    .line 151
     return-void
 .end method
 
@@ -125,7 +116,7 @@
 .method showSlide(IZ)V
     .locals 7
 
-    .line 176
+    .line 159
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
 
     if-eqz v0, :cond_18
@@ -140,7 +131,7 @@
 
     goto/16 :goto_a
 
-    .line 179
+    .line 162
     :cond_0
     if-gez p1, :cond_1
 
@@ -152,7 +143,7 @@
 
     add-int/lit8 p1, p1, -0x1
 
-    .line 180
+    .line 163
     :cond_1
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
 
@@ -166,11 +157,11 @@
 
     const/4 p1, 0x0
 
-    .line 181
+    .line 164
     :cond_2
     iput p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
 
-    .line 183
+    .line 166
     iget-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
 
     iget v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
@@ -181,26 +172,26 @@
 
     check-cast p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;
 
-    .line 184
+    .line 167
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$000(Landroid/content/Context;)F
 
     move-result v0
 
-    .line 185
+    .line 168
     iget-object v2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
 
     invoke-static {v2}, Lcom/iboupdate/GlobalThemeManager;->getCurrentSpec(Landroid/content/Context;)Lcom/iboupdate/GlobalThemeManager$ThemeSpec;
 
     move-result-object v2
 
-    .line 187
+    .line 170
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->ivBackdrop:Landroid/widget/ImageView;
 
     if-eqz v3, :cond_4
 
-    .line 188
+    .line 171
     iget-object v3, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->imageUrl:Ljava/lang/String;
 
     const v4, 0x7f0800a9
@@ -217,7 +208,7 @@
 
     if-le v3, v5, :cond_3
 
-    .line 190
+    .line 173
     :try_start_0
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->activity:Landroid/app/Activity;
 
@@ -231,33 +222,33 @@
 
     goto :goto_0
 
-    .line 192
+    .line 175
     :catchall_0
     move-exception v3
 
-    .line 193
+    .line 176
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->ivBackdrop:Landroid/widget/ImageView;
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 194
+    .line 177
     :goto_0
     goto :goto_1
 
-    .line 196
+    .line 179
     :cond_3
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->ivBackdrop:Landroid/widget/ImageView;
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 200
+    .line 183
     :cond_4
     :goto_1
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvRank:Landroid/widget/TextView;
 
     if-eqz v3, :cond_5
 
-    .line 201
+    .line 184
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvRank:Landroid/widget/TextView;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -288,13 +279,13 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 203
+    .line 186
     :cond_5
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvType:Landroid/widget/TextView;
 
     if-eqz v3, :cond_8
 
-    .line 204
+    .line 187
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvType:Landroid/widget/TextView;
 
     iget-boolean v4, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->isSeries:Z
@@ -311,10 +302,10 @@
     :goto_2
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 205
+    .line 188
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvType:Landroid/widget/TextView;
 
-    .line 206
+    .line 189
     iget-boolean v4, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->isSeries:Z
 
     if-eqz v4, :cond_7
@@ -333,14 +324,14 @@
 
     move-result v5
 
-    .line 205
+    .line 188
     invoke-static {v4, v5, v1, v1}, Lcom/iboupdate/GlobalThemeManager;->roundRect(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 208
+    .line 191
     :cond_8
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvMeta:Landroid/widget/TextView;
 
@@ -348,12 +339,12 @@
 
     if-eqz v3, :cond_d
 
-    .line 209
+    .line 192
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 210
+    .line 193
     iget-object v5, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->rating:Ljava/lang/String;
 
     if-eqz v5, :cond_9
@@ -366,7 +357,7 @@
 
     if-lez v5, :cond_9
 
-    .line 211
+    .line 194
     const-string v5, "\u2605 "
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -377,7 +368,7 @@
 
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 213
+    .line 196
     :cond_9
     iget-object v5, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->year:Ljava/lang/String;
 
@@ -391,7 +382,7 @@
 
     if-lez v5, :cond_b
 
-    .line 214
+    .line 197
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
     move-result v5
@@ -402,13 +393,13 @@
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 215
+    .line 198
     :cond_a
     iget-object v5, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->year:Ljava/lang/String;
 
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 217
+    .line 200
     :cond_b
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
@@ -416,7 +407,7 @@
 
     if-lez v5, :cond_c
 
-    .line 218
+    .line 201
     iget-object v5, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvMeta:Landroid/widget/TextView;
 
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -425,27 +416,27 @@
 
     invoke-virtual {v5, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 219
+    .line 202
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvMeta:Landroid/widget/TextView;
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     goto :goto_4
 
-    .line 221
+    .line 204
     :cond_c
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvMeta:Landroid/widget/TextView;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 224
+    .line 207
     :cond_d
     :goto_4
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvInList:Landroid/widget/TextView;
 
     if-eqz v3, :cond_f
 
-    .line 225
+    .line 208
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvInList:Landroid/widget/TextView;
 
     iget-boolean v5, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->inPlaylist:Z
@@ -462,26 +453,26 @@
     :goto_5
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 227
+    .line 210
     :cond_f
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvTitle:Landroid/widget/TextView;
 
     if-eqz v3, :cond_10
 
-    .line 228
+    .line 211
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvTitle:Landroid/widget/TextView;
 
     iget-object v5, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->title:Ljava/lang/String;
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 230
+    .line 213
     :cond_10
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvOverview:Landroid/widget/TextView;
 
     if-eqz v3, :cond_12
 
-    .line 231
+    .line 214
     iget-object v3, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->overview:Ljava/lang/String;
 
     if-eqz v3, :cond_11
@@ -494,34 +485,34 @@
 
     if-lez v3, :cond_11
 
-    .line 232
+    .line 215
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvOverview:Landroid/widget/TextView;
 
     iget-object v4, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->overview:Ljava/lang/String;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 233
+    .line 216
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvOverview:Landroid/widget/TextView;
 
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
     goto :goto_6
 
-    .line 235
+    .line 218
     :cond_11
     iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvOverview:Landroid/widget/TextView;
 
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 238
+    .line 221
     :cond_12
     :goto_6
     iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvAction:Landroid/widget/TextView;
 
     if-eqz v1, :cond_16
 
-    .line 239
+    .line 222
     iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvAction:Landroid/widget/TextView;
 
     iget-boolean v3, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->inPlaylist:Z
@@ -538,10 +529,10 @@
     :goto_7
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 240
+    .line 223
     iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->tvAction:Landroid/widget/TextView;
 
-    .line 241
+    .line 224
     iget-boolean v3, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->inPlaylist:Z
 
     if-eqz v3, :cond_14
@@ -553,7 +544,7 @@
     :cond_14
     const v3, -0x33e1d6c5    # -4.1460972E7f
 
-    .line 242
+    .line 225
     :goto_8
     const/high16 v4, 0x41000000    # 8.0f
 
@@ -567,7 +558,7 @@
 
     move-result v5
 
-    .line 243
+    .line 226
     iget-boolean p1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerItem;->inPlaylist:Z
 
     if-eqz p1, :cond_15
@@ -579,7 +570,7 @@
     :cond_15
     iget p1, v2, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->border:I
 
-    .line 240
+    .line 223
     :goto_9
     invoke-static {v3, v4, v5, p1}, Lcom/iboupdate/GlobalThemeManager;->roundRect(IIII)Landroid/graphics/drawable/GradientDrawable;
 
@@ -587,21 +578,21 @@
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 245
+    .line 228
     :cond_16
     invoke-virtual {p0, v2, v0}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->updateDots(Lcom/iboupdate/GlobalThemeManager$ThemeSpec;F)V
 
-    .line 247
+    .line 230
     if-eqz p2, :cond_17
 
-    .line 248
+    .line 231
     invoke-virtual {p0}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->startAutoSlide()V
 
-    .line 250
+    .line 233
     :cond_17
     return-void
 
-    .line 177
+    .line 160
     :cond_18
     :goto_a
     return-void
@@ -610,14 +601,14 @@
 .method startAutoSlide()V
     .locals 4
 
-    .line 171
+    .line 154
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->autoTicker:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 172
+    .line 155
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->handler:Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->autoTicker:Ljava/lang/Runnable;
@@ -626,27 +617,27 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 173
+    .line 156
     return-void
 .end method
 
 .method updateDots(Lcom/iboupdate/GlobalThemeManager$ThemeSpec;F)V
     .locals 9
 
-    .line 253
+    .line 236
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->dotsRow:Landroid/widget/LinearLayout;
 
     if-nez v0, :cond_0
 
     return-void
 
-    .line 254
+    .line 237
     :cond_0
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->dotsRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 255
+    .line 238
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->items:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -659,7 +650,7 @@
 
     move-result v0
 
-    .line 256
+    .line 239
     const/4 v1, 0x0
 
     const/4 v2, 0x0
@@ -667,10 +658,10 @@
     :goto_0
     if-ge v2, v0, :cond_5
 
-    .line 257
+    .line 240
     nop
 
-    .line 258
+    .line 241
     iget v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->currentIndex:I
 
     const/4 v4, 0x1
@@ -684,7 +675,7 @@
     :cond_1
     const/4 v3, 0x0
 
-    .line 259
+    .line 242
     :goto_1
     new-instance v5, Landroid/view/View;
 
@@ -692,7 +683,7 @@
 
     invoke-direct {v5, v6}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 260
+    .line 243
     const/high16 v6, 0x40c00000    # 6.0f
 
     if-eqz v3, :cond_2
@@ -709,20 +700,20 @@
 
     move-result v7
 
-    .line 261
+    .line 244
     invoke-static {p2, v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
 
     move-result v6
 
-    .line 262
+    .line 245
     new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v8, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 263
+    .line 246
     if-lez v2, :cond_3
 
-    .line 264
+    .line 247
     const/high16 v6, 0x40800000    # 4.0f
 
     invoke-static {p2, v6}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$100(FF)I
@@ -731,14 +722,14 @@
 
     iput v6, v8, Landroid/view/ViewGroup$MarginLayoutParams;->leftMargin:I
 
-    .line 266
+    .line 249
     :cond_3
     invoke-virtual {v5, v8}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 267
+    .line 250
     nop
 
-    .line 268
+    .line 251
     if-eqz v3, :cond_4
 
     iget v3, p1, Lcom/iboupdate/GlobalThemeManager$ThemeSpec;->accentBright:I
@@ -755,34 +746,34 @@
 
     move-result v6
 
-    .line 267
+    .line 250
     invoke-static {v3, v6, v1, v1}, Lcom/iboupdate/GlobalThemeManager;->roundRect(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v3
 
     invoke-virtual {v5, v3}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 269
+    .line 252
     invoke-virtual {v5, v4}, Landroid/view/View;->setClickable(Z)V
 
-    .line 270
+    .line 253
     new-instance v3, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$2;
 
     invoke-direct {v3, p0, v2}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$2;-><init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;I)V
 
     invoke-virtual {v5, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 276
+    .line 259
     iget-object v3, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->dotsRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 256
+    .line 239
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 278
+    .line 261
     :cond_5
     return-void
 .end method

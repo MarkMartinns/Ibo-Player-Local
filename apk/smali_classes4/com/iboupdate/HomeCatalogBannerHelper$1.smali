@@ -3,7 +3,7 @@
 .source "HomeCatalogBannerHelper.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnAttachStateChangeListener;
 
 
 # annotations
@@ -18,13 +18,11 @@
 
 
 # instance fields
-.field final synthetic val$activity:Landroid/app/Activity;
-
 .field final synthetic val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+.method constructor <init>(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
     .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -32,10 +30,8 @@
         }
     .end annotation
 
-    .line 342
-    iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$activity:Landroid/app/Activity;
-
-    iput-object p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
+    .line 324
+    iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,40 +40,27 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 2
+.method public onViewAttachedToWindow(Landroid/view/View;)V
+    .locals 0
 
-    .line 345
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$activity:Landroid/app/Activity;
+    .line 327
+    return-void
+.end method
 
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+.method public onViewDetachedFromWindow(Landroid/view/View;)V
+    .locals 1
 
-    move-result v0
+    .line 331
+    iget-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    if-nez v0, :cond_0
+    iget-object p1, p1, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->handler:Landroid/os/Handler;
 
-    .line 346
     iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
-    invoke-static {v0}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$200(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
+    iget-object v0, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->autoTicker:Ljava/lang/Runnable;
 
-    .line 347
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    iget-object v1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$activity:Landroid/app/Activity;
-
-    invoke-static {v1}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$300(Landroid/app/Activity;)I
-
-    move-result v1
-
-    iput v1, v0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->lastRealmSignature:I
-
-    .line 348
-    iget-object v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$1;->val$ctrl:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
-
-    invoke-static {v0}, Lcom/iboupdate/HomeCatalogBannerHelper;->access$400(Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;)V
-
-    .line 350
-    :cond_0
+    .line 332
     return-void
 .end method

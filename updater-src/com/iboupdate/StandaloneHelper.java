@@ -66,7 +66,7 @@ public class StandaloneHelper {
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"5.1\","
+                    + "\"app_version\":\"5.2\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","
@@ -311,7 +311,7 @@ public class StandaloneHelper {
     }
 
     private static void scaleViewTree(View v, float sx, float sy, boolean includeSelf) {
-        if (v == null || v.getVisibility() == View.GONE) {
+        if (v == null || v.getVisibility() == View.GONE || "ibo_top10_hero_banner".equals(v.getTag())) {
             return;
         }
         if (includeSelf) {

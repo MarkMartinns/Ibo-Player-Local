@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 270
+    .line 253
     iput-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$2;->this$0:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
     iput p2, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$2;->val$targetIdx:I
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 273
+    .line 256
     iget-object p1, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$2;->this$0:Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;
 
     iget v0, p0, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController$2;->val$targetIdx:I
@@ -56,6 +56,6 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/iboupdate/HomeCatalogBannerHelper$BannerController;->showSlide(IZ)V
 
-    .line 274
+    .line 257
     return-void
 .end method
