@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156" role="img" aria-label="Pipeline de Auto-Update OTA com GitHub Actions">
+  <rect x="1" y="1" width="1198" height="154" rx="20" fill="#0A0F1D" stroke="#263452" stroke-width="1.5"/>
+
+  <!-- Node 1 -->
+  <rect x="24" y="28" width="256" height="100" rx="14" fill="#131B2E" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="42" y="54" fill="#C4B5FD" font-family="Segoe UI, Roboto, sans-serif" font-size="11" font-weight="800">1 · WORKFLOW DISPATCH</text>
+  <text x="42" y="80" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800">GitHub Actions</text>
+  <text x="42" y="104" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="12.5">Recebe versão + release notes</text>
+
+  <path d="M290,78 L314,78 M308,71 L316,78 L308,85" fill="none" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Node 2 -->
+  <rect x="324" y="28" width="256" height="100" rx="14" fill="#131B2E" stroke="#EC4899" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="342" y="54" fill="#F9A8D4" font-family="Segoe UI, Roboto, sans-serif" font-size="11" font-weight="800">2 · BUILD &amp; ASSINATURA</text>
+  <text x="342" y="80" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800">Apktool + Keystore</text>
+  <text x="342" y="104" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="12.5">Zipalign + chave nos Secrets</text>
+
+  <path d="M590,78 L614,78 M608,71 L616,78 L608,85" fill="none" stroke="#EC4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Node 3 -->
+  <rect x="624" y="28" width="256" height="100" rx="14" fill="#131B2E" stroke="#06B6D4" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="642" y="54" fill="#67E8F9" font-family="Segoe UI, Roboto, sans-serif" font-size="11" font-weight="800">3 · PUBLICAÇÃO OTA</text>
+  <text x="642" y="80" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800">GitHub Releases</text>
+  <text x="642" y="104" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="12.5">Publica APK + version.json</text>
+
+  <path d="M890,78 L914,78 M908,71 L916,78 L908,85" fill="none" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Node 4 -->
+  <rect x="924" y="28" width="252" height="100" rx="14" fill="#131B2E" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.4"/>
+  <text x="942" y="54" fill="#6EE7B7" font-family="Segoe UI, Roboto, sans-serif" font-size="11" font-weight="800">4 · NO APARELHO</text>
+  <text x="942" y="80" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800">Atualiza por Cima</text>
+  <text x="942" y="104" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="12.5">Listas, tema e progresso intactos</text>
+</svg>

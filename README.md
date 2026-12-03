@@ -1,251 +1,208 @@
 <div align="center">
-  <img src="docs/assets/banner-hero.jpg" alt="IBO Player Pro — Edição Local para Android, Tablet e Android TV" width="100%" />
-
-  <br /><br />
-
-  <h1>
-    <img src="https://img.shields.io/badge/IBO%20Player%20Pro-Local%20Edition-DC1424?style=for-the-badge&logo=youtube&logoColor=white" alt="IBO Player Pro Local Edition" height="36" />
-  </h1>
-
-  <p>
-    <b>O nosso <code>IBO Player Pro</code> (<code>Ibo-Player-Local</code>) para Android, Tablet e Android TV / Projetor — 100% independente (sem hospedar painel PHP), com listas M3U e Xtream Codes salvas direto no aparelho, 26 temas selecionáveis nas Configurações, 13 idiomas offline, identidade oficial IBO Player Pro e Atualizador Automático integrado ao GitHub Releases.</b>
-  </p>
-
-  <p>
-    <img src="https://img.shields.io/badge/Vers%C3%A3o-v4.8%20Oficial-10B981?style=for-the-badge&logo=rocket&logoColor=white" alt="Versão v4.8 Oficial" />
-    <img src="https://img.shields.io/badge/Android-5.0%2B-10B981?style=for-the-badge&logo=android&logoColor=white" alt="Android 5.0+" />
-    <img src="https://img.shields.io/badge/Listas-M3U%20%E2%80%A2%20Xtream%20Codes-DC1424?style=for-the-badge&logo=vlcmediaplayer&logoColor=white" alt="M3U e Xtream Codes" />
-    <img src="https://img.shields.io/badge/Temas-26%20Offline-8B5CF6?style=for-the-badge&logo=materialdesign&logoColor=white" alt="26 Temas Offline" />
-    <img src="https://img.shields.io/badge/Auto--Update-GitHub%20Releases-0EA5E9?style=for-the-badge&logo=githubactions&logoColor=white" alt="Auto-Update GitHub Releases" />
-    <img src="https://img.shields.io/badge/Multi--Tela-Celular%20%E2%80%A2%20Tab%20%E2%80%A2%20TV-EC4899?style=for-the-badge&logo=tvtime&logoColor=white" alt="Multi-Tela" />
-    <img src="https://img.shields.io/badge/Editor-%40MarkMartinns-F59E0B?style=for-the-badge&logo=github&logoColor=white" alt="Editor MarkMartinns" />
-  </p>
-
-  <br />
-
-  <p>
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.8/IBO-Player-Pro-v4.8.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Baixar%20APK-v4.8%20Oficial%20(Celular%20%26%20TV)-DC1424?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v4.8 Oficial" height="42" /></a>
-    &nbsp;
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20%C3%9Altima%20Release-GitHub%20Releases-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Última Release" height="42" /></a>
-    &nbsp;
-    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/actions/workflows/release-apk.yml"><img src="https://img.shields.io/badge/%E2%9A%99%EF%B8%8F%20Gerar%20Nova%20Vers%C3%A3o-GitHub%20Actions-8B5CF6?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" height="42" /></a>
-  </p>
-
-  <br />
-
-  <img src="docs/assets/hero-pills.svg" alt="Destaques: 100% Local M3U & Xtream, 26 Temas Offline, Auto-Update GitHub e Multi-Tela" width="100%" />
+  <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest">
+    <img src="docs/assets/ibo-hero.svg" alt="IBO Player Pro — Edição Local v4.8" width="100%" />
+  </a>
 
   <br /><br />
 
   <p>
-    <a href="#download"><img src="https://img.shields.io/badge/Download%20APK-DC1424?style=flat-square&logo=android&logoColor=white" alt="Download APK" /></a>
-    <a href="#visao-geral"><img src="https://img.shields.io/badge/Vis%C3%A3o%20Geral-18181B?style=flat-square&logo=googlechrome&logoColor=DC1424" alt="Visão Geral" /></a>
-    <a href="#identidade"><img src="https://img.shields.io/badge/Identidade%20Oficial-18181B?style=flat-square&logo=instagram&logoColor=EC4899" alt="Identidade Oficial" /></a>
-    <a href="#superpoderes"><img src="https://img.shields.io/badge/Recursos-18181B?style=flat-square&logo=sparkles&logoColor=F59E0B" alt="Recursos" /></a>
-    <a href="#temas"><img src="https://img.shields.io/badge/26%20Temas-18181B?style=flat-square&logo=materialdesign&logoColor=8B5CF6" alt="26 Temas" /></a>
-    <a href="#auto-update"><img src="https://img.shields.io/badge/Auto--Update-18181B?style=flat-square&logo=githubactions&logoColor=06B6D4" alt="Auto-Update" /></a>
-    <a href="#versoes"><img src="https://img.shields.io/badge/Vers%C3%B5es-18181B?style=flat-square&logo=git&logoColor=10B981" alt="Versões" /></a>
-    <a href="#creditos"><img src="https://img.shields.io/badge/Cr%C3%A9ditos-18181B?style=flat-square&logo=heart&logoColor=DC1424" alt="Créditos" /></a>
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.8/IBO-Player-Pro-v4.8.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20BAIXAR%20APK%20v4.8-Celular%20%E2%80%A2%20Tablet%20%E2%80%A2%20Android%20TV-FF2A55?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK v4.8 Oficial" height="44" /></a>
+    &nbsp;
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20RELEASES-v4.8%20Oficial-10B981?style=for-the-badge&logo=github&logoColor=white" alt="Última Release" height="44" /></a>
+    &nbsp;
+    <a href="https://github.com/MarkMartinns/Ibo-Player-Local/actions/workflows/release-apk.yml"><img src="https://img.shields.io/badge/%E2%9A%A1%20GERAR%20VERS%C3%83O-GitHub%20Actions-8B5CF6?style=for-the-badge&logo=githubactions&logoColor=white" alt="Gerar Nova Versão" height="44" /></a>
+  </p>
+
+  <p>
+    <sub>
+      <a href="#visual-v48"><b>✨ Tema 24 &amp; Galeria</b></a>
+      &nbsp;·&nbsp;
+      <a href="#recursos"><b>💎 Recursos</b></a>
+      &nbsp;·&nbsp;
+      <a href="#como-usar"><b>🚀 Como Usar</b></a>
+      &nbsp;·&nbsp;
+      <a href="#identidade"><b>🎨 Identidade</b></a>
+      &nbsp;·&nbsp;
+      <a href="#download"><b>⬇️ Download</b></a>
+      &nbsp;·&nbsp;
+      <a href="#ota"><b>🔄 Auto-Update OTA</b></a>
+    </sub>
   </p>
 </div>
 
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
+<br />
 
-<a id="visao-geral"></a>
-## 🚀 Visão Geral
+> [!NOTE]
+> **100% Player Puro e Independente:** o **IBO Player Pro — Local Edition** é um reprodutor local de mídia e **não inclui nem hospeda canais, filmes ou listas**. Você cadastra suas próprias listas **M3U** ou credenciais **Xtream Codes** diretamente no aparelho, sem depender de servidor PHP, ativação de MAC ou painel externo.
 
-O **IBO Player Pro — Edição Local (`Ibo-Player-Local`)** é a nossa edição independente do player IPTV, mantida por **Mark ([@MarkMartinns](https://github.com/MarkMartinns))** para eliminar qualquer dependência de servidor PHP, ativação de MAC ou painel externo — trazendo **gerenciamento local completo de listas M3U e Xtream Codes**, **26 temas offline** e **atualização automática OTA via GitHub Releases** para **celular, tablet e Android TV / Projetor**.
+---
 
-> [!IMPORTANT]
-> **Player puro e 100% independente:** este aplicativo é um reprodutor de mídia local e **não inclui nem hospeda nenhum canal, filme ou lista**. Você adiciona suas próprias listas **M3U** ou credenciais **Xtream Codes** diretamente no aparelho, sem depender de sites externos ou painéis de revenda.
+<a id="visual-v48"></a>
+## ✨ Destaque da `v4.8`: Tema 24 Neon Glow + Galeria Visual com Fotos
+
+O app agora traz uma tela inicial exclusiva no **Tema 24** — com degradês neon, relógio e data ao vivo, busca rápida e cartões luminosos — além de um seletor visual em grade com **fotos reais de prévia de todos os 26 temas** nas Configurações.
+
+<div align="center">
+  <img src="docs/assets/ibo-showcase-ui.jpg" alt="Tema 24 Neon Glow e Galeria Visual dos 26 Temas" width="100%" />
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌈 Tema 24 — Neon Glow</h3>
+      <ul>
+        <li><b>4 cartões luminosos em degradê:</b> <code>Canais</code>, <code>Filmes</code>, <code>Séries</code> e <code>Temas</code> com ícones vetoriais brancos e zoom neon ao focar.</li>
+        <li><b>Topo inteligente:</b> logotipo <code>IBO Player Pro</code> à esquerda + data e relógio ao vivo no canto superior direito.</li>
+        <li><b>Rodapé vidro fosco:</b> botões rápidos de <code>Recarregar</code>, <code>Sair</code>, <b>Busca global</b>, <b>Trocar Playlist</b> e <b>Configurações</b>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🖼️ Seletor Visual com 26 Fotos</h3>
+      <ul>
+        <li>Acesse <b>Configurações → Mudar tema</b> (ou toque no cartão <b>Temas</b>) para abrir a galeria em grade com prévia 16:9 de cada tema.</li>
+        <li>Selo verde <code>✓ ATUAL</code> no tema em uso e destaque <code>★ NEON</code> no <b>Tema 24</b>.</li>
+        <li>Navegação suave tanto por <b>toque no celular/tablet</b> quanto por <b>controle remoto (D-Pad) na TV</b>.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+<a id="recursos"></a>
+## 💎 Tudo o que o App Entrega
+
+<div align="center">
+  <img src="docs/assets/ibo-bento-grid.svg" alt="Painel Bento de recursos do IBO Player Pro Local Edition" width="100%" />
+</div>
+
+<br />
+
+| O que muda na prática | Versão Original (com Painel PHP) | **IBO Player Pro — Local Edition** |
+| :--- | :---: | :---: |
+| Hospedar servidor PHP ou ativar MAC/Chave | ❌ Obrigatório | ✅ **Zero servidor — tudo salvo no aparelho** |
+| Adicionar / editar listas **Xtream Codes** e **Link M3U** | ⚠️ Pelo site externo | ✅ **Abas nativas no app + conexão automática** |
+| **Continuar assistindo** + marcação **`✓ Assistido`** | ❌ Limitado / perdia posição | ✅ **Categoria no topo de Filmes & Séries + salva a partir de 5s** |
+| Troca de **26 temas** com prévia visual | ❌ Apenas pelo painel | ✅ **Galeria com fotos reais + Tema 24 Neon Glow** |
+| Telas iniciais confortáveis no **Celular** + **Android TV** | ⚠️ Pequeno no celular | ✅ **Ampliado no celular + banner 16:9 HD na TV** |
+| **Atualização automática (OTA)** | ❌ Reinstalação manual | ✅ **Notifica, baixa e atualiza por cima via GitHub Releases** |
+
+---
+
+<a id="como-usar"></a>
+## 🚀 Comece em Menos de 1 Minuto
+
+<div align="center">
+  <img src="docs/assets/ibo-quickstart.svg" alt="Guia rápido em 3 passos: Instalar, Adicionar Lista e Escolher Tema" width="100%" />
+</div>
+
+<br />
+
+> [!TIP]
+> **Já tem uma versão antiga nossa instalada (`v4.2` → `v4.7`)?**
+> Basta abrir o app! O atualizador OTA verifica automaticamente a última release aqui no GitHub e atualiza por cima **sem apagar suas listas M3U/Xtream, tema selecionado, favoritos nem progresso assistido**.
+
+---
+
+<a id="identidade"></a>
+## 🎨 Identidade Visual Oficial & Multi-Tela
+
+<div align="center">
+  <img src="docs/assets/showcase-devices.jpg" alt="IBO Player Pro rodando em Android TV, Tablet e Celular" width="100%" />
+</div>
 
 <br />
 
 <div align="center">
-  <img src="docs/assets/showcase-devices.jpg" alt="Android TV, Tablet e Smartphone rodando IBO Player Pro Edição Local" width="100%" />
-  <br />
-  <sub><b>Um único APK universal para todas as telas:</b> toque responsivo no celular e tablet + navegação D-Pad nativa com banner 16:9 HD na Android TV e projetores.</sub>
-</div>
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
-
-<a id="identidade"></a>
-## 🎨 Identidade Visual Oficial IBO Player Pro
-
-<div align="center">
   <table>
     <tr>
-      <td align="center" width="28%">
-        <img src="docs/assets/app-icon.png" alt="Ícone Oficial IBO Player Pro" width="140" />
+      <td align="center" width="30%">
+        <img src="docs/assets/app-icon.png" alt="Ícone Oficial IBO Player Pro" width="110" />
         <br />
-        <sub><b>Ícone Oficial</b><br />Multi-densidade (mdpi → xxxhdpi)</sub>
+        <b>Ícone Oficial</b><br />
+        <sub>Multi-densidade (mdpi → xxxhdpi)</sub>
       </td>
-      <td align="center" width="44%">
-        <img src="docs/assets/tv-banner.png" alt="Banner Android TV 16:9 IBO Player Pro" width="290" />
+      <td align="center" width="40%">
+        <img src="docs/assets/tv-banner.png" alt="Banner Android TV 16:9 HD" width="240" />
         <br />
-        <sub><b>Banner Android TV (16:9 HD)</b><br />1280×720 nativo para Leanback Launcher</sub>
+        <b>Banner Android TV 16:9</b><br />
+        <sub>1280×720 para Leanback &amp; Projetores</sub>
       </td>
-      <td align="center" width="28%">
-        <img src="docs/assets/app-logo.png" alt="Logotipo Transparente IBO Player Pro" width="160" />
+      <td align="center" width="30%">
+        <img src="docs/assets/app-logo.png" alt="Logotipo Transparente IBO Player Pro" width="130" />
         <br />
-        <sub><b>Logotipo Interno</b><br />PNG transparente na splash e cabeçalhos</sub>
+        <b>Logotipo Interno</b><br />
+        <sub>PNG transparente na splash e menus</sub>
       </td>
     </tr>
   </table>
 </div>
 
-<br />
-
-| Elemento | O que foi padronizado (`v4.3`) |
-| :--- | :--- |
-| ![Marca](https://img.shields.io/badge/Nome%20Oficial-DC1424?style=flat-square) | **IBO Player Pro** unificado no launcher (`strings.xml`), layouts internos e em todos os **13 idiomas offline** (`assets/language.json`) |
-| ![Ícone](https://img.shields.io/badge/%C3%8Dcone%20%26%20Logo-EC4899?style=flat-square) | Ícone original oficial **IBO Player Pro** sem marca d'água `"3.9"`, `ic_launcher_round` circular e `home_logo` com recorte transparente |
-| ![TV](https://img.shields.io/badge/Banner%20Android%20TV-8B5CF6?style=flat-square) | Banner widescreen **16:9 (`1280×720`)** próprio para Android TV, Fire TV Stick e Projetores |
-| ![Temas](https://img.shields.io/badge/26%20Temas%20em%20Ajustes-06B6D4?style=flat-square) | Opção oficial **Mudar tema** posicionada no topo das **Configurações** com lista rolável do **Tema 1** ao **Tema 26** |
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
-
-<a id="superpoderes"></a>
-## ✨ Painel de Recursos
-
-<div align="center">
-  <img src="docs/assets/showcase-features-grid.svg" alt="Painel colorido de recursos do IBO Player Pro Local" width="100%" />
-</div>
-
-<br />
-
-### ⚡ Comparativo Rápido
-
-| Recurso | Versão Original / Painel PHP | Nossa Edição (`Ibo-Player-Local`) |
-| :--- | :---: | :---: |
-| Precisa hospedar painel PHP ou ativar MAC | ❌ Sim | ✅ **Zero servidor — 100% local** |
-| Adicionar / editar / excluir listas **M3U** e **Xtream Codes** no app | ❌ Via site externo | ✅ **Direto dentro do app** |
-| **26 Temas visuais** completos embutidos offline | ⚠️ Só via painel | ✅ **Ajustes → Mudar tema (1 a 26)** |
-| **13 Idiomas** (Português, Inglês, Espanhol, etc.) offline | ⚠️ Baixava da API | ✅ **Embutidos no APK (`language.json`)** |
-| **Identidade Oficial `IBO Player Pro`** (ícone, logo, banner TV 16:9) | ❌ Customizado/antigo | ✅ **Oficial limpo em todas as telas (`v4.3`)** |
-| **Atualização Automática (OTA)** via GitHub Releases | ❌ Manual | ✅ **Verifica, baixa e instala no app** |
-| Build + assinatura automática na nuvem | ❌ Manual | ✅ **GitHub Actions com Keystore privada** |
-| Suporte a Celular, Tablet, TV Box, Android TV e Projetor | ✅ | ✅ **Touch + D-Pad + Banner 16:9** |
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
-
-<a id="temas"></a>
-## 🎭 26 Temas Offline & Listas Locais (M3U + Xtream Codes)
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>🎨 Troca Rápida dos 26 Temas</h4>
-      <ul>
-        <li>Abra <b>Configurações (Ajustes) → Mudar tema</b> (ou o atalho <b>TEMAS</b> na tela inicial).</li>
-        <li>Escolha qualquer layout entre <b>Tema 1 (Padrão)</b> e <b>Tema 26</b> na lista rolável com marcação <code>✓</code> do tema atual.</li>
-        <li>O tema escolhido é salvo localmente e preservado mesmo após futuras atualizações OTA.</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h4>📺 Listas M3U &amp; Xtream Codes</h4>
-      <ul>
-        <li>Na tela de <b>Listas</b> (ou em <b>Configurações → Adicionar Playlist</b>), toque em <b>+ Adicionar Playlist</b>.</li>
-        <li>Escolha a aba <b>M3U</b> (cole seu link completo) ou <b>Xtream Codes</b> (Host, Usuário e Senha).</li>
-        <li>Toque em qualquer lista salva para <b>Conectar</b>, <b>Editar</b> ou <b>Excluir</b> sem depender de internet externa além do seu provedor.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
-
-<a id="auto-update"></a>
-## 🔄 Arquitetura de Auto-Update OTA (GitHub Releases + Actions)
-
-<div align="center">
-  <img src="docs/assets/showcase-architecture.svg" alt="Fluxo de build automático no GitHub Actions até a atualização OTA no APK" width="100%" />
-</div>
-
-<br />
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>📡 Verificação Inteligente no App</h4>
-      <ul>
-        <li>Consulta automaticamente <code>/repos/MarkMartinns/Ibo-Player-Local/releases/latest</code> ao abrir (e manualmente em <b>Configurações → Atualizar</b>).</li>
-        <li>Compara o <code>versionCode</code> inteiro com o <code>version.json</code> da Release e só notifica quando há versão mais nova.</li>
-        <li>Baixa com barra de progresso, valida o cabeçalho ZIP/APK e abre o instalador nativo via <code>FileProvider</code> (Android 5 ao 15+).</li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h4>🔐 Assinatura Segura &amp; Sem Perda de Dados</h4>
-      <ul>
-        <li>A keystore de assinatura (<code>ibo-release.jks</code>) nunca entra no repositório público — fica protegida nos <b>GitHub Actions Secrets</b>.</li>
-        <li>Todo APK publicado pelo workflow usa a mesma assinatura criptográfica, permitindo <b>atualizar por cima</b> sem desinstalar.</li>
-        <li>Suas listas M3U/Xtream, favoritos, PIN parental e tema selecionado permanecem intactos.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-> [!TIP]
-> **Como lançar uma nova atualização para todos os aparelhos em 1 minuto:**
-> Acesse **Actions → [Build & Release Signed APK](https://github.com/MarkMartinns/Ibo-Player-Local/actions/workflows/release-apk.yml) → Run workflow**, informe o `version_name` (ex.: `4.4`), um `version_code` inteiro **maior que o anterior** (ex.: `44`) e as `release_notes`. O GitHub recompila, assina e publica a nova Release automaticamente!
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
-
-<a id="versoes"></a>
-## 📋 Histórico de Versões
-
-| Versão | Status | `code` | Principais Entregas |
-| :--- | :---: | :---: | :--- |
-| **`v4.8`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `48` | **Novo Tema 24 (Neon Glow) + Galeria Visual com Fotos dos 26 Temas**: tela inicial do **Tema 24** redesenhada com fundo escuro neon (aura vermelha + ciano), logo `IBO Player Pro` + relógio/data ao vivo no topo, **4 cartões luminosos em degradê** (`Canais`, `Filmes`, `Séries`, `Temas`) com foco animado, pílulas foscas no rodapé e botões rápidos de **Busca**, **Playlists** e **Configurações**; novo seletor de temas em grade visual com **fotos de prévia de todos os 26 temas** (touch e D-Pad na TV) |
-| **`v4.7`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `47` | **Hotfix de estabilidade em Filmes e Séries**: corrigido o fechamento inesperado (`VerifyError` em `FragmentActivity.onResume()`) ao abrir as categorias de **Filmes**, **Séries**, detalhes e episódios; adicionada atualização em tempo real também na grade de categorias (`CategoryActivity`) e blindagem extra nas chamadas do `WatchProgressManager` |
-| **`v4.6`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `46` | **Continuar Assistindo + Marcação de Assistido (`✓ Assistido`) em Filmes, Séries e Episódios**: nova categoria **Continuar assistindo** fixa no topo de **Filmes** e **Séries** (ordenada pelos mais recentes, com atualização instantânea ao sair do player); salvamento automático a partir de **5 segundos** (substituindo o limite antigo de 2 minutos); diálogo de retomada com o **horário exato** (`Continuar` / `Do início`) e seek confiável no ExoPlayer; badges visuais **`✓ Assistido`** (verde) e **`▶ XX%`** / **`▶ T1·E3`** nos cartões, episódios e telas de detalhes com botão dinâmico **Continuar** |
-| **`v4.5`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `45` | **Interface limpa sem MAC/Chave + Telas Iniciais maiores no Celular + Fontes ampliadas**: removidos todos os textos de **Endereço MAC** e **Chave do dispositivo** em Ajustes, Conta, Login e Descrições; ampliação automática proporcional de todos os **26 temas iniciais no modo Celular** (cartões, botões de topo e logo sem alterar Android TV); aumento suave e equilibrado nas fontes de categorias, canais, EPG, botões e menus em todos os tamanhos de tela |
-| **`v4.4`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `44` | **Correção completa da Tela de Login / Adicionar Playlist (Xtream Codes & Link M3U)**: restauradas as abas **Xtream Codes** e **Link M3U**, liberado o campo de **URL do Servidor / Link M3U** e o **Nome da Lista** (antes ocultos/bloqueados pelo mod antigo), adicionados botões diretos **`+ Xtream Codes`** e **`+ Link M3U`** na tela inicial, conexão automática ao servidor após salvar, normalização de parâmetros M3U (`username`/`password`) e tradução completa em Português |
-| **`v4.3`** | ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) | `43` | **Identidade Oficial `IBO Player Pro` + Seletor de 26 Temas nas Configurações**: ícone oficial multi-densidade, banner Android TV 16:9 HD (`1280×720`), logo interno transparente, padronização do nome oficial **IBO Player Pro** nos **13 idiomas** e layouts, opção oficial **Mudar tema** no topo das Configurações com lista rolável corrigida para celular/TV e endpoint OTA atualizado para `MarkMartinns/Ibo-Player-Local` |
-| **`v4.2`** | ![Inicial](https://img.shields.io/badge/INICIAL-0EA5E9?style=flat-square) | `42` | **Edição 100% Independente**: remoção total do painel PHP, gerenciador local de playlists **M3U + Xtream Codes**, 13 idiomas offline, 26 temas offline e motor de Auto-Update integrado ao GitHub Releases + CI/CD com assinatura persistente |
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
+---
 
 <a id="download"></a>
-## ⬇️ Download & Instalação
+## ⬇️ Download do APK Universal
 
-| Versão | APK Universal — Celular, Tablet, TV Box & Android TV | Release |
-| :--- | :---: | :---: |
-| **`v4.8`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Novo Tema 24 Neon Glow + Galeria Visual com Fotos dos 26 Temas)* | [![Baixar APK v4.8](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.8-DC1424?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.8/IBO-Player-Pro-v4.8.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.8) |
-| **`v4.7`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Correção de crash ao abrir Filmes/Séries + Continuar assistindo & Assistido ✓)* | [![Baixar APK v4.7](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.7-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.7/IBO-Player-Pro-v4.7.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.7) |
-| **`v4.6`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Continuar assistindo + Filmes e Episódios marcados como Assistido ✓)* | [![Baixar APK v4.6](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.6-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.6/IBO-Player-Pro-v4.6.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.6) |
-| **`v4.5`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Sem MAC/Chave + Temas maiores no Celular + Fontes ampliadas)* | [![Baixar APK v4.5](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.5-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.5/IBO-Player-Pro-v4.5.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.5) |
-| **`v4.4`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Login Xtream Codes + Link M3U completo + Conexão automática)* | [![Baixar APK v4.4](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.4-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.4/IBO-Player-Pro-v4.4.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.4) |
-| **`v4.3`** ![Oficial](https://img.shields.io/badge/OFICIAL-10B981?style=flat-square) *(Visual Oficial IBO Player Pro + 26 Temas nas Configurações)* | [![Baixar APK v4.3](https://img.shields.io/badge/Baixar%20APK-IBO%20Player%20Pro%20v4.3-10B981?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.3/IBO-Player-Pro-v4.3.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.3) |
-| **`v4.2`** ![Inicial](https://img.shields.io/badge/INICIAL-0EA5E9?style=flat-square) *(Versão Inicial Independente)* | [![Baixar APK v4.2](https://img.shields.io/badge/Baixar%20APK-v4.2%20Inicial-0EA5E9?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.2/IBO-26-Temas-v4.2.apk) | [Ver Release](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.2) |
+Um único arquivo `.apk` assinado funciona em **Celulares Android**, **Tablets**, **TV Box**, **Fire TV Stick**, **Android TV** e **Projetores** (Android 5.0 ao 15+).
 
-1. Baixe o APK acima no seu celular, tablet ou Android TV / Projetor *(ou apenas abra o app já instalado para receber a atualização automática!)*.
-2. Toque no arquivo `.apk` e confirme a instalação *(ative "Permitir desta fonte" se o Android pedir)*.
-3. Ao atualizar para uma versão nova, **todas as suas listas M3U/Xtream, favoritos e tema escolhido são preservados automaticamente**.
+| Versão | Destaques | Download Direto | Release |
+| :--- | :--- | :---: | :---: |
+| **`v4.8`** ![Mais Recente](https://img.shields.io/badge/ATUAL-FF2A55?style=flat-square) | **Tema 24 Neon Glow** + **Galeria Visual com Fotos dos 26 Temas** | [![Baixar v4.8](https://img.shields.io/badge/Baixar-v4.8%20APK-FF2A55?style=for-the-badge&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.8/IBO-Player-Pro-v4.8.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.8) |
+| **`v4.7`** | Correção de estabilidade (`onResume`) ao abrir Filmes e Séries | [![Baixar v4.7](https://img.shields.io/badge/Baixar-v4.7%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.7/IBO-Player-Pro-v4.7.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.7) |
+| **`v4.6`** | Categoria **Continuar assistindo** + retomada 5s + selos **`✓ Assistido`** | [![Baixar v4.6](https://img.shields.io/badge/Baixar-v4.6%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.6/IBO-Player-Pro-v4.6.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.6) |
+| **`v4.5`** | Remoção de textos MAC/Chave + telas maiores no celular + fontes ampliadas | [![Baixar v4.5](https://img.shields.io/badge/Baixar-v4.5%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.5/IBO-Player-Pro-v4.5.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.5) |
+| **`v4.4`** | Login completo **Xtream Codes** e **Link M3U** + conexão automática | [![Baixar v4.4](https://img.shields.io/badge/Baixar-v4.4%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.4/IBO-Player-Pro-v4.4.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.4) |
+| **`v4.3`** | Identidade oficial **IBO Player Pro** + seletor dos 26 temas em Ajustes | [![Baixar v4.3](https://img.shields.io/badge/Baixar-v4.3%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.3/IBO-Player-Pro-v4.3.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.3) |
+| **`v4.2`** | Primeira edição 100% independente (sem PHP) + motor OTA | [![Baixar v4.2](https://img.shields.io/badge/Baixar-v4.2%20APK-1E293B?style=flat-square&logo=android&logoColor=white)](https://github.com/MarkMartinns/Ibo-Player-Local/releases/download/v4.2/IBO-26-Temas-v4.2.apk) | [Notas](https://github.com/MarkMartinns/Ibo-Player-Local/releases/tag/v4.2) |
 
 ---
 
-### 💻 Scripts Locais (PowerShell / Windows)
+<a id="ota"></a>
+<details open>
+  <summary><b>🔄 Auto-Update OTA &amp; Como Publicar uma Nova Versão</b></summary>
+  <br />
+  <div align="center">
+    <img src="docs/assets/ibo-ota-pipeline.svg" alt="Fluxo automático de build no GitHub Actions e atualização OTA no APK" width="100%" />
+  </div>
+  <br />
+  <ul>
+    <li>O app consulta automaticamente <code>/repos/MarkMartinns/Ibo-Player-Local/releases/latest</code> ao iniciar (e manualmente em <b>Configurações → Atualizar</b>).</li>
+    <li>A keystore de assinatura fica protegida exclusivamente nos <b>GitHub Actions Secrets</b> — garantindo assinatura idêntica em toda release para atualizar por cima sem perda de dados.</li>
+    <li>Para lançar uma atualização: abra <b>Actions → <a href="https://github.com/MarkMartinns/Ibo-Player-Local/actions/workflows/release-apk.yml">Build &amp; Release Signed APK</a> → Run workflow</b>, informe um <code>version_code</code> maior que o atual (ex.: <code>49</code>), o <code>version_name</code> (ex.: <code>4.9</code>) e as <code>release_notes</code>.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><b>📋 Histórico Detalhado de Mudanças (v4.2 → v4.8)</b></summary>
+  <br />
+  <ul>
+    <li><b>v4.8 (code 48):</b> Novo <b>Tema 24 — Neon Glow</b> (fundo escuro neon, 4 cartões em degradê luminoso, relógio/data ao vivo, busca global, rodapé vidro fosco e foco animado) + nova <b>Galeria Visual com fotos de prévia dos 26 temas</b> nas Configurações e no cartão Temas.</li>
+    <li><b>v4.7 (code 47):</b> Correção do fechamento inesperado (<code>VerifyError</code> em <code>FragmentActivity.onResume()</code>) ao abrir Filmes, Séries, detalhes e episódios + atualização instantânea na grade de categorias (<code>CategoryActivity</code>).</li>
+    <li><b>v4.6 (code 46):</b> Nova categoria <b>Continuar assistindo</b> fixa no topo de Filmes e Séries, salvamento a partir de 5 segundos, diálogo de retomada com horário exato, botões dinâmicos <code>Continuar (MM:SS)</code> / <code>Continuar (T1 · E3)</code>, barras de progresso e marcação verde <code>✓ Assistido</code>.</li>
+    <li><b>v4.5 (code 45):</b> Remoção de todos os textos de Endereço MAC e Chave do dispositivo, ampliação automática dos 26 temas no modo celular e aumento equilibrado de fontes em todo o app.</li>
+    <li><b>v4.4 (code 44):</b> Restauração completa das abas <b>Xtream Codes</b> e <b>Link M3U</b> no login/cadastro, botões diretos na tela inicial, conexão automática após salvar e normalização de URLs.</li>
+    <li><b>v4.3 (code 43):</b> Identidade visual oficial <b>IBO Player Pro</b> (ícone, logo transparente, banner TV 16:9), nome padronizado nos 13 idiomas e seletor de 26 temas nas Configurações.</li>
+    <li><b>v4.2 (code 42):</b> Independência total do painel PHP, gerenciador local de playlists, 13 idiomas offline, 26 temas offline e motor de Auto-Update OTA.</li>
+  </ul>
+</details>
+
+<details>
+  <summary><b>💻 Compilação Local (Windows / PowerShell)</b></summary>
+  <br />
 
 ```powershell
-# Recompilar classes Java do atualizador e modo local -> smali
-.\scripts\compile-updater.ps1
+# Recompilar classes Java (atualizador, modo local, progresso, Tema 24 e galeria visual) -> smali
+powershell -ExecutionPolicy Bypass -File .\scripts\compile-updater.ps1
 
-# Recompilar APK, aplicar zipalign, assinar com sua keystore e validar assinatura
-.\scripts\build-apk.ps1
+# Recompilar APK, aplicar zipalign, assinar com keystore local e validar assinatura
+powershell -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1
 ```
-
-<p align="center"><img src="docs/assets/divider-neon.svg" width="100%" alt="" /></p>
-
-<a id="creditos"></a>
-## 👤 Editor & Manutenção
-
-- **Ibo-Player-Local — Personalização, modo independente, temas e auto-update:** **Mark ([@MarkMartinns](https://github.com/MarkMartinns))**
+</details>
 
 <br />
 
 <div align="center">
-  <img src="docs/assets/footer-banner.svg" alt="IBO Player Pro — Edição Local por Mark (@MarkMartinns)" width="100%" />
-  <br /><br />
-  <sub>Reprodutor de mídia independente sem conteúdo embutido. Construído com Apktool, D8, Uber APK Signer e GitHub Actions.</sub>
+  <img src="docs/assets/ibo-footer.svg" alt="IBO Player Pro — Local Edition por Mark (@MarkMartinns)" width="100%" />
 </div>

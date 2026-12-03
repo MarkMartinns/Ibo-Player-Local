@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-label="IBO Player Pro — Edição Local v4.8">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070A14"/>
+      <stop offset="50%" stop-color="#0B1122"/>
+      <stop offset="100%" stop-color="#070C18"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="12%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#FF2454" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#9B1858" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070A14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="88%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#00D4DA" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#2858C8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#070A14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF2A55" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00D4DA" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="pillVer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2A55"/>
+      <stop offset="100%" stop-color="#E11D84"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C81648"/>
+      <stop offset="55%" stop-color="#5B2492"/>
+      <stop offset="100%" stop-color="#00DEC8"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F76A24"/>
+      <stop offset="52%" stop-color="#EC207A"/>
+      <stop offset="100%" stop-color="#2E44BE"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A828F0"/>
+      <stop offset="55%" stop-color="#5826BC"/>
+      <stop offset="100%" stop-color="#38BCFF"/>
+    </linearGradient>
+    <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F24874"/>
+      <stop offset="48%" stop-color="#00CED8"/>
+      <stop offset="100%" stop-color="#193A7A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Rounded Studio Frame -->
+  <rect x="2" y="2" width="1196" height="366" rx="26" fill="url(#bg)"/>
+  <rect x="2" y="2" width="1196" height="366" rx="26" fill="url(#glowL)"/>
+  <rect x="2" y="2" width="1196" height="366" rx="26" fill="url(#glowR)"/>
+  <rect x="2" y="2" width="1196" height="366" rx="26" fill="none" stroke="url(#borderGrad)" stroke-width="2"/>
+
+  <!-- Subtle Grid Dots Accent -->
+  <g fill="#FFFFFF" opacity="0.06">
+    <circle cx="52" cy="48" r="2"/><circle cx="72" cy="48" r="2"/><circle cx="92" cy="48" r="2"/>
+    <circle cx="52" cy="68" r="2"/><circle cx="72" cy="68" r="2"/><circle cx="92" cy="68" r="2"/>
+    <circle cx="1110" cy="310" r="2"/><circle cx="1130" cy="310" r="2"/><circle cx="1150" cy="310" r="2"/>
+    <circle cx="1110" cy="330" r="2"/><circle cx="1130" cy="330" r="2"/><circle cx="1150" cy="330" r="2"/>
+  </g>
+
+  <!-- LEFT COLUMN: Branding & Tagline -->
+  <!-- Glowing Play Triangle -->
+  <g transform="translate(52, 54)">
+    <path d="M8,4 C8,1 11.5,-1 14,0.6 L40,16.6 C42.5,18.2 42.5,21.8 40,23.4 L14,39.4 C11.5,41 8,39 8,36 Z"
+          fill="#FF2454" fill-opacity="0.18" stroke="#FF2454" stroke-width="6" stroke-opacity="0.35" stroke-linejoin="round"/>
+    <path d="M8,4 C8,1 11.5,-1 14,0.6 L40,16.6 C42.5,18.2 42.5,21.8 40,23.4 L14,39.4 C11.5,41 8,39 8,36 Z"
+          fill="none" stroke="#FF2A55" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M16,12 L31,20 L16,28 Z" fill="none" stroke="#FF829E" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <text x="114" y="88" fill="#FFFFFF" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.5">IBO Player Pro</text>
+
+  <!-- Version Pill -->
+  <rect x="394" y="60" width="154" height="30" rx="15" fill="url(#pillVer)"/>
+  <text x="471" y="80" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="800" letter-spacing="0.6">LOCAL · v4.8</text>
+
+  <!-- Subtitle -->
+  <text x="54" y="138" fill="#E2E8F0" font-family="Segoe UI, Roboto, sans-serif" font-size="20" font-weight="600">Seu player IPTV 100% independente para Celular, Tablet e Android TV.</text>
+  <text x="54" y="168" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="15.5" font-weight="400">Listas M3U &amp; Xtream Codes salvas no aparelho, sem painel PHP e sem MAC/Chave.</text>
+  <text x="54" y="192" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="15.5" font-weight="400">Novo Tema 24 Neon Glow, galeria visual com fotos dos 26 temas e Continuar Assistindo.</text>
+
+  <!-- 4 Vibrant Inline Feature Chips -->
+  <g transform="translate(54, 224)">
+    <!-- Chip 1 -->
+    <rect x="0" y="0" width="142" height="38" rx="11" fill="#131B2E" stroke="#FF2A55" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="18" cy="19" r="5" fill="#FF2A55"/>
+    <text x="31" y="24" fill="#F8FAFC" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">M3U &amp; Xtream</text>
+
+    <!-- Chip 2 -->
+    <rect x="154" y="0" width="152" height="38" rx="11" fill="#131B2E" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="172" cy="19" r="5" fill="#10B981"/>
+    <text x="185" y="24" fill="#F8FAFC" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Continuar + ✓</text>
+
+    <!-- Chip 3 -->
+    <rect x="318" y="0" width="166" height="38" rx="11" fill="#131B2E" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="336" cy="19" r="5" fill="#A855F7"/>
+    <text x="349" y="24" fill="#F8FAFC" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">26 Temas c/ Foto</text>
+
+    <!-- Chip 4 -->
+    <rect x="0" y="50" width="174" height="38" rx="11" fill="#131B2E" stroke="#00D4DA" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="18" cy="69" r="5" fill="#00D4DA"/>
+    <text x="31" y="74" fill="#F8FAFC" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Auto-Update OTA</text>
+
+    <!-- Chip 5 -->
+    <rect x="186" y="50" width="144" height="38" rx="11" fill="#131B2E" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="204" cy="69" r="5" fill="#F59E0B"/>
+    <text x="217" y="74" fill="#F8FAFC" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">13 Idiomas</text>
+
+    <!-- Chip 6 -->
+    <rect x="342" y="50" width="142" height="38" rx="11" fill="#131B2E" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="360" cy="69" r="5" fill="#38BDF8"/>
+    <text x="373" y="74" fill="#F8FAFC" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Android 5–15+</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Floating Live Mockup of Theme 24 Neon Glow -->
+  <g transform="translate(620, 42)">
+    <!-- TV Bezel Shadow & Frame -->
+    <rect x="0" y="0" width="532" height="286" rx="18" fill="#060912" stroke="#334155" stroke-width="2.5"/>
+    <rect x="8" y="8" width="516" height="270" rx="12" fill="#070B16"/>
+    <!-- Ambient inside TV -->
+    <ellipse cx="90" cy="140" rx="160" ry="120" fill="#FF2454" fill-opacity="0.18"/>
+    <ellipse cx="450" cy="145" rx="160" ry="120" fill="#00D4DA" fill-opacity="0.16"/>
+
+    <!-- Mini Top Bar -->
+    <polygon points="30,28 30,42 43,35" fill="none" stroke="#FF2A55" stroke-width="2" stroke-linejoin="round"/>
+    <text x="50" y="40" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="14" font-weight="800">IBO Player Pro</text>
+    <text x="418" y="39" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700">DEZ 03</text>
+    <text x="462" y="40" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="14" font-weight="800">19:45</text>
+
+    <!-- 4 Mini Neon Cards -->
+    <!-- Card 1 (Focused) -->
+    <rect x="26" y="74" width="110" height="114" rx="14" fill="url(#c1)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="64" y="108" width="34" height="24" rx="5" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M74,100 L81,108 L88,100" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="81" y="164" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Canais</text>
+
+    <!-- Card 2 -->
+    <rect x="148" y="76" width="108" height="110" rx="14" fill="url(#c2)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="202" cy="119" r="15" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <polygon points="198,112 198,126 210,119" fill="#FFFFFF"/>
+    <text x="202" y="164" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Filmes</text>
+
+    <!-- Card 3 -->
+    <rect x="268" y="76" width="108" height="110" rx="14" fill="url(#c3)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2"/>
+    <rect x="307" y="108" width="30" height="22" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <line x1="307" y1="115" x2="337" y2="115" stroke="#FFFFFF" stroke-width="2.2"/>
+    <text x="322" y="164" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Séries</text>
+
+    <!-- Card 4 -->
+    <rect x="388" y="76" width="108" height="110" rx="14" fill="url(#c4)" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="442" cy="119" r="14" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <circle cx="437" cy="115" r="2.2" fill="#FFFFFF"/>
+    <circle cx="443" cy="113" r="2.2" fill="#FFFFFF"/>
+    <circle cx="448" cy="119" r="2.2" fill="#FFFFFF"/>
+    <text x="442" y="164" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700">Temas</text>
+
+    <!-- Mini Bottom Bar -->
+    <rect x="26" y="226" width="84" height="28" rx="8" fill="#182034" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <text x="68" y="244" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700">Recarregar</text>
+    <rect x="118" y="226" width="54" height="28" rx="8" fill="#182034" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <text x="145" y="244" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700">Sair</text>
+
+    <!-- 3 Mini Square Icon Buttons -->
+    <rect x="404" y="226" width="28" height="28" rx="8" fill="#182034" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <circle cx="417" cy="239" r="5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+    <line x1="421" y1="243" x2="425" y2="247" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+
+    <rect x="438" y="226" width="28" height="28" rx="8" fill="#182034" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <rect x="445" y="234" width="14" height="10" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+    <line x1="449" y1="247" x2="455" y2="247" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+
+    <rect x="472" y="226" width="28" height="28" rx="8" fill="#182034" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <circle cx="486" cy="240" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="486" cy="240" r="2" fill="#FFFFFF"/>
+
+    <!-- Badge Floating on TV Frame -->
+    <rect x="352" y="-12" width="158" height="24" rx="12" fill="#10B981"/>
+    <text x="431" y="4" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="11" font-weight="800">★ TEMA 24 — NEON GLOW</text>
+  </g>
+</svg>

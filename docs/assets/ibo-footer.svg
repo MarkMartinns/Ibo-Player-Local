@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 104" width="1200" height="104" role="img" aria-label="IBO Player Pro — Edição Local por MarkMartinns">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A0B18"/>
+      <stop offset="50%" stop-color="#0C1326"/>
+      <stop offset="100%" stop-color="#071C24"/>
+    </linearGradient>
+    <linearGradient id="fstroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2A55"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#00D4DA"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="1196" height="100" rx="20" fill="url(#fbg)" stroke="url(#fstroke)" stroke-width="1.8"/>
+  <text x="600" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Roboto, sans-serif" font-size="20" font-weight="800">IBO Player Pro — Local Edition</text>
+  <text x="600" y="74" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Roboto, sans-serif" font-size="13.5">Personalizado e mantido por Mark (@MarkMartinns) · 100% Local · Sem conteúdo embutido · Open OTA via GitHub Releases</text>
+</svg>
