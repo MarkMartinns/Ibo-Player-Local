@@ -1,0 +1,51 @@
+.class Lcom/flextv/livestore/activities/MoviePlayerActivity$5;
+.super Ljava/lang/Object;
+.source "MoviePlayerActivity.java"
+
+# interfaces
+.implements Lcom/flextv/livestore/dlgfragment/PlayErrorDlgFragment$OkButtonClickListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/flextv/livestore/activities/MoviePlayerActivity;->showPlayErrorDlgFragment()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# instance fields
+.field public final synthetic this$0:Lcom/flextv/livestore/activities/MoviePlayerActivity;
+
+
+# direct methods
+.method public constructor <init>(Lcom/flextv/livestore/activities/MoviePlayerActivity;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity$5;->this$0:Lcom/flextv/livestore/activities/MoviePlayerActivity;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onCancelClick()V
+    .locals 0
+
+    return-void
+.end method
+
+.method public onOkClick()V
+    .locals 1
+
+    iget-object v0, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity$5;->this$0:Lcom/flextv/livestore/activities/MoviePlayerActivity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->finish()V
+
+    return-void
+.end method

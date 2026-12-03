@@ -1,0 +1,12 @@
+# Never commit signing keys, passwords, tokens, or build outputs
+signing/
+*.jks
+*.keystore
+*.p12
+dist/
+.build-updater/
+apk/build/
+panel-proxy/api/.github_config.php
+panel-proxy/api/cache/
+*.apk
+*.idsig

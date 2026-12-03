@@ -1,0 +1,23 @@
+version: 3.0.3
+apkFileName: IBO 26 Temas.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 21
+  targetSdkVersion: 33
+versionInfo:
+  versionCode: 42
+  versionName: 4.2
+resourcesInfo:
+  packageId: 127
+  packageName: com.wctv.ibouser
+  keepRawValues: true
+doNotCompress:
+- arsc
+- gif
+- jpg
+- ogg
+- png
+- androidsupportmultidexversion.txt
+- assets/dexopt/baseline.profm
