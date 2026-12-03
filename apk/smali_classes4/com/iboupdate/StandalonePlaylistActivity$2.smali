@@ -3,12 +3,12 @@
 .source "StandalonePlaylistActivity.java"
 
 # interfaces
-.implements Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment$SuccessAddedListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/iboupdate/StandalonePlaylistActivity;->openAddPlaylistDialog(I)V
+    value = Lcom/iboupdate/StandalonePlaylistActivity;->initViews()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/iboupdate/StandalonePlaylistActivity;)V
     .locals 0
 
-    .line 207
+    .line 133
     iput-object p1, p0, Lcom/iboupdate/StandalonePlaylistActivity$2;->this$0:Lcom/iboupdate/StandalonePlaylistActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,50 +35,18 @@
 
 
 # virtual methods
-.method public onReload(I)V
-    .locals 0
+.method public onClick(Landroid/view/View;)V
+    .locals 2
 
-    .line 210
+    .line 136
     iget-object p1, p0, Lcom/iboupdate/StandalonePlaylistActivity$2;->this$0:Lcom/iboupdate/StandalonePlaylistActivity;
 
-    invoke-static {p1}, Lcom/iboupdate/StandalonePlaylistActivity;->access$200(Lcom/iboupdate/StandalonePlaylistActivity;)V
+    const/4 v0, -0x1
 
-    .line 211
-    iget-object p1, p0, Lcom/iboupdate/StandalonePlaylistActivity$2;->this$0:Lcom/iboupdate/StandalonePlaylistActivity;
+    const/4 v1, 0x0
 
-    invoke-static {p1}, Lcom/iboupdate/StandalonePlaylistActivity;->access$300(Lcom/iboupdate/StandalonePlaylistActivity;)V
+    invoke-static {p1, v0, v1}, Lcom/iboupdate/StandalonePlaylistActivity;->access$000(Lcom/iboupdate/StandalonePlaylistActivity;IZ)V
 
-    .line 212
-    return-void
-.end method
-
-.method public onSkip()V
-    .locals 3
-
-    .line 216
-    iget-object v0, p0, Lcom/iboupdate/StandalonePlaylistActivity$2;->this$0:Lcom/iboupdate/StandalonePlaylistActivity;
-
-    invoke-static {v0}, Lcom/iboupdate/StandalonePlaylistActivity;->access$200(Lcom/iboupdate/StandalonePlaylistActivity;)V
-
-    .line 217
-    iget-object v0, p0, Lcom/iboupdate/StandalonePlaylistActivity$2;->this$0:Lcom/iboupdate/StandalonePlaylistActivity;
-
-    invoke-static {v0}, Lcom/iboupdate/StandalonePlaylistActivity;->access$300(Lcom/iboupdate/StandalonePlaylistActivity;)V
-
-    .line 218
-    iget-object v0, p0, Lcom/iboupdate/StandalonePlaylistActivity$2;->this$0:Lcom/iboupdate/StandalonePlaylistActivity;
-
-    const-string v1, "Lista salva! Selecione-a para conectar."
-
-    const/4 v2, 0x0
-
-    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    .line 222
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 223
+    .line 137
     return-void
 .end method

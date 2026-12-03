@@ -61,7 +61,7 @@
         <activity android:exported="false" android:name="com.flextv.livestore.activities.MovieActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.flextv.livestore.activities.LiveActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.flextv.livestore.activities.ChangePlaylistActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
-        <activity android:exported="false" android:name="com.iboupdate.StandalonePlaylistActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:exported="false" android:name="com.iboupdate.StandalonePlaylistActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="false" android:name="com.flextv.livestore.activities.HomeActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.andyhax.MainActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.andyhax.veeepeeen.ui.login.LoginActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>

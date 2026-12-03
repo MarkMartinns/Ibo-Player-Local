@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 255
+    .line 352
     iput-object p1, p0, Lcom/iboupdate/StandaloneHelper$1;->val$appInfo:Lcom/flextv/livestore/models/AppInfoModel;
 
     iput-object p2, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroidx/fragment/app/FragmentActivity;
@@ -47,31 +47,31 @@
 .method public onItemPosition(I)V
     .locals 3
 
-    .line 258
+    .line 355
     add-int/lit8 p1, p1, 0x1
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 259
+    .line 356
     iget-object v0, p0, Lcom/iboupdate/StandaloneHelper$1;->val$appInfo:Lcom/flextv/livestore/models/AppInfoModel;
 
     invoke-virtual {v0, p1}, Lcom/flextv/livestore/models/AppInfoModel;->setTheme(Ljava/lang/String;)V
 
-    .line 260
+    .line 357
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
 
     iget-object v1, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroidx/fragment/app/FragmentActivity;
 
     invoke-direct {v0, v1}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
 
-    .line 261
+    .line 358
     iget-object v1, p0, Lcom/iboupdate/StandaloneHelper$1;->val$appInfo:Lcom/flextv/livestore/models/AppInfoModel;
 
     invoke-virtual {v0, v1}, Lcom/flextv/livestore/helper/PreferenceHelper;->setSharedPreferenceAppInfo(Lcom/flextv/livestore/models/AppInfoModel;)V
 
-    .line 263
+    .line 360
     :try_start_0
     iget-object v0, p0, Lcom/iboupdate/StandaloneHelper$1;->val$appInfo:Lcom/flextv/livestore/models/AppInfoModel;
 
@@ -79,14 +79,14 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 265
+    .line 362
     goto :goto_0
 
-    .line 264
+    .line 361
     :catch_0
     move-exception v0
 
-    .line 266
+    .line 363
     :goto_0
     iget-object v0, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroidx/fragment/app/FragmentActivity;
 
@@ -122,7 +122,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 267
+    .line 364
     new-instance p1, Landroid/content/Intent;
 
     iget-object v0, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroidx/fragment/app/FragmentActivity;
@@ -131,21 +131,21 @@
 
     invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    .line 268
+    .line 365
     const/high16 v0, 0x14000000
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
 
-    .line 269
+    .line 366
     iget-object v0, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroidx/fragment/app/FragmentActivity;
 
     invoke-virtual {v0, p1}, Landroidx/fragment/app/FragmentActivity;->startActivity(Landroid/content/Intent;)V
 
-    .line 270
+    .line 367
     iget-object p1, p0, Lcom/iboupdate/StandaloneHelper$1;->val$activity:Landroidx/fragment/app/FragmentActivity;
 
     invoke-virtual {p1}, Landroidx/fragment/app/FragmentActivity;->finish()V
 
-    .line 271
+    .line 368
     return-void
 .end method

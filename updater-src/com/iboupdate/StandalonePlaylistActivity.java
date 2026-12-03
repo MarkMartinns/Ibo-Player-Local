@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.Process;
 import android.view.KeyEvent;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,8 +44,8 @@ public class StandalonePlaylistActivity extends BaseActivity {
     private static final int ID_IMAGE_VIEW        = 0x7f0b0435;
 
     private static final int ID_WEBVIEW           = 0x7f0b0501;
-    private static final int ID_BTN_PAY           = 0x7f0b0097;
-    private static final int ID_BTN_WEB_SITE      = 0x7f0b00a6;
+    private static final int ID_BTN_PAY           = 0x7f0b0097; // Reaproveitado: "+ Link M3U"
+    private static final int ID_BTN_WEB_SITE      = 0x7f0b00a6; // Reaproveitado: "+ Xtream Codes"
     private static final int ID_STR_MAC           = 0x7f0b0368;
     private static final int ID_TXT_MAC           = 0x7f0b03df;
     private static final int ID_STR_DEVICE_KEY    = 0x7f0b035e;
@@ -98,10 +99,8 @@ public class StandalonePlaylistActivity extends BaseActivity {
         recyclerPlaylist = (LiveVerticalGridView) findViewById(ID_RECYCLER_PLAYLIST);
         progressBar = findViewById(ID_PROGRESS_BAR);
 
-        // Oculta elementos do painel PHP antigo (QR code, site externo, pagamento, MAC/Key)
+        // Oculta elementos do painel PHP antigo (QR code, MAC/Key)
         hideView(ID_WEBVIEW);
-        hideView(ID_BTN_PAY);
-        hideView(ID_BTN_WEB_SITE);
         hideView(ID_STR_MAC);
         hideView(ID_TXT_MAC);
         hideView(ID_STR_DEVICE_KEY);
@@ -114,6 +113,31 @@ public class StandalonePlaylistActivity extends BaseActivity {
             logoView.setVisibility(View.VISIBLE);
         }
 
+        // Botões diretos de login/adição no painel direito
+        View btnXtream = findViewById(ID_BTN_WEB_SITE);
+        if (btnXtream instanceof Button) {
+            btnXtream.setVisibility(View.VISIBLE);
+            ((Button) btnXtream).setText("+ Xtream Codes");
+            btnXtream.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    openAddPlaylistDialog(-1, true);
+                }
+            });
+        }
+
+        View btnM3u = findViewById(ID_BTN_PAY);
+        if (btnM3u instanceof Button) {
+            btnM3u.setVisibility(View.VISIBLE);
+            ((Button) btnM3u).setText("+ Link M3U");
+            btnM3u.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    openAddPlaylistDialog(-1, false);
+                }
+            });
+        }
+
         View titleView = findViewById(ID_TXT_ADD);
         if (titleView instanceof TextView) {
             ((TextView) titleView).setText("Minhas Listas");
@@ -121,12 +145,12 @@ public class StandalonePlaylistActivity extends BaseActivity {
 
         View notiTitle = findViewById(ID_NOTI_TITLE);
         if (notiTitle instanceof TextView) {
-            ((TextView) notiTitle).setText("Modo Independente");
+            ((TextView) notiTitle).setText("IBO Player Pro \u2014 Modo Local");
         }
 
         View notiContent = findViewById(ID_NOTI_CONTENT);
         if (notiContent instanceof TextView) {
-            ((TextView) notiContent).setText("Adicione ou gerencie suas listas via M3U ou Xtream Codes diretamente no app.");
+            ((TextView) notiContent).setText("Toque em + Xtream Codes ou + Link M3U para adicionar e conectar ao seu servidor.");
         }
 
         if (LTVApp.instance != null) {
@@ -134,7 +158,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
         }
         View versionView = findViewById(ID_TXT_VERSION);
         if (versionView instanceof TextView) {
-            String ver = (LTVApp.version_name != null) ? LTVApp.version_name : "4.2";
+            String ver = (LTVApp.version_name != null) ? LTVApp.version_name : "4.4";
             ((TextView) versionView).setText("v" + ver);
         }
     }
@@ -170,8 +194,8 @@ public class StandalonePlaylistActivity extends BaseActivity {
                         if (Boolean.TRUE.equals(isClicked)) {
                             int index = (pos != null) ? pos.intValue() : -1;
                             if (model == null) {
-                                // Cartão "+ Add Playlist"
-                                openAddPlaylistDialog(-1);
+                                // Cartão "+ Add Playlist" abre por padrão em Xtream Codes (com aba M3U ao lado)
+                                openAddPlaylistDialog(-1, true);
                             } else {
                                 selectedModel = model;
                                 openConnectMenuDialog(model, index);
@@ -196,7 +220,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
         }
     }
 
-    private void openAddPlaylistDialog(int editPosition) {
+    private void openAddPlaylistDialog(final int editPosition, boolean defaultXtream) {
         FragmentManager fm = getSupportFragmentManager();
         if (fm.findFragmentByTag("fragment_add") != null) {
             return;
@@ -207,23 +231,30 @@ public class StandalonePlaylistActivity extends BaseActivity {
                 new AddPlaylistDlgFragment.SuccessAddedListener() {
                     @Override
                     public void onReload(int pos) {
-                        dismissAddDialog();
-                        refreshPlaylists();
+                        onPlaylistSaved(editPosition);
                     }
 
                     @Override
                     public void onSkip() {
-                        dismissAddDialog();
-                        refreshPlaylists();
-                        Toast.makeText(
-                                StandalonePlaylistActivity.this,
-                                "Lista salva! Selecione-a para conectar.",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        onPlaylistSaved(editPosition);
                     }
                 }
         );
+        addPlaylistDlgFragment.is_xc = defaultXtream;
         addPlaylistDlgFragment.show(fm, "fragment_add");
+    }
+
+    private void onPlaylistSaved(int editPosition) {
+        dismissAddDialog();
+        refreshPlaylists();
+        if (urlModelList.size() > 0) {
+            int targetIdx = (editPosition >= 0 && editPosition < urlModelList.size())
+                    ? editPosition
+                    : (urlModelList.size() - 1);
+            AppInfoModel.UrlModel target = urlModelList.get(targetIdx);
+            Toast.makeText(this, "Conectando a \"" + target.getName() + "\"...", Toast.LENGTH_SHORT).show();
+            connectToPlaylist(target, targetIdx);
+        }
     }
 
     private void dismissAddDialog() {
@@ -249,7 +280,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
                     connectToPlaylist(model, pos);
                 } else if (option == 1) {
                     // Editar
-                    openAddPlaylistDialog(pos);
+                    openAddPlaylistDialog(pos, true);
                 } else if (option == 2) {
                     // Excluir
                     confirmDeletePlaylist(model, pos);
@@ -263,9 +294,9 @@ public class StandalonePlaylistActivity extends BaseActivity {
         if (model == null) {
             return;
         }
-        String url = model.getUrl();
+        String url = StandaloneHelper.normalizePlaylistUrl(model.getUrl());
         if (url == null || url.trim().length() == 0) {
-            Toast.makeText(this, "URL da lista inválida.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "URL da lista inv\u00e1lida.", Toast.LENGTH_SHORT).show();
             return;
         }
         selectedModel = model;
@@ -278,7 +309,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
             progressBar.setVisibility(View.VISIBLE);
         }
 
-        if (url.contains("username")) {
+        if (url.contains("username=") && url.contains("password=")) {
             preferenceHelper.setSharedPreferenceISM3U(false);
             goToLogin(url, wordModels);
         } else if (GetSharedInfo.checkXUILink(url)) {
@@ -301,7 +332,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
         String yes = wordModels.getStr_yes();
         if (yes == null || yes.length() == 0) yes = "Sim";
         String no = wordModels.getNo();
-        if (no == null || no.length() == 0) no = "Não";
+        if (no == null || no.length() == 0) no = "N\u00e3o";
 
         final ExitDlgFragment dlg = ExitDlgFragment.newInstance(title, desc, yes, no);
         dlg.setOkButtonClickListener(new ExitDlgFragment.OkButtonClickListener() {
@@ -359,7 +390,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
     private void showConnectionError() {
         String msg = wordModels.getPlaylist_is_not_working();
         if (msg == null || msg.length() == 0) {
-            msg = "Não foi possível carregar a lista. Verifique a URL, usuário ou senha.";
+            msg = "N\u00e3o foi poss\u00edvel carregar a lista. Verifique a URL, usu\u00e1rio ou senha.";
         }
         Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
         try {
@@ -415,7 +446,7 @@ public class StandalonePlaylistActivity extends BaseActivity {
             String yes = wordModels.getStr_yes();
             if (yes == null || yes.length() == 0) yes = "Sim";
             String no = wordModels.getNo();
-            if (no == null || no.length() == 0) no = "Não";
+            if (no == null || no.length() == 0) no = "N\u00e3o";
 
             exitDlgFragment = ExitDlgFragment.newInstance(title, desc, yes, no);
             exitDlgFragment.setOkButtonClickListener(new ExitDlgFragment.OkButtonClickListener() {

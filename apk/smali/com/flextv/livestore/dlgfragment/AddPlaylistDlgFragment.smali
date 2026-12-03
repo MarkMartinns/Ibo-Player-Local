@@ -150,7 +150,7 @@
 
     iput-object v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->playlistUrl:Ljava/lang/String;
 
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
     .line 6
     iput-boolean v0, p0, Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;->is_xc:Z
@@ -569,6 +569,8 @@
     invoke-virtual {v0}, Landroid/view/View;->requestFocus()Z
 
     :goto_0
+    invoke-static {p0}, Lcom/iboupdate/StandaloneHelper;->syncAddPlaylistTabUi(Lcom/flextv/livestore/dlgfragment/AddPlaylistDlgFragment;)V
+
     return-void
 .end method
 

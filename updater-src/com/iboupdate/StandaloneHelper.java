@@ -2,6 +2,7 @@ package com.iboupdate;
 
 import android.content.Context;
 import android.content.Intent;
+import android.view.View;
 import android.widget.Toast;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
@@ -45,7 +46,7 @@ public class StandaloneHelper {
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"4.3\","
+                    + "\"app_version\":\"4.4\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","
@@ -148,7 +149,7 @@ public class StandaloneHelper {
         if (rawUrl == null) {
             return "";
         }
-        String url = rawUrl.trim();
+        String url = rawUrl.trim().replace(" ", "");
         if (url.length() == 0) {
             return "";
         }
@@ -156,9 +157,105 @@ public class StandaloneHelper {
         if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
             url = "http://" + url;
         }
-        // Corrige barra dupla caso o usuário digite http://host:port/ no campo Xtream Codes
-        url = url.replace("//get.php?", "/get.php?");
+        // Remove barras duplicadas antes de get.php (caso o usuário digite http://host:8080/)
+        while (url.contains("//get.php?")) {
+            url = url.replace("//get.php?", "/get.php?");
+        }
+        // Garante que username= e password= fiquem nas posições 0 e 1 da query
+        // (BaseActivity.goToLogin lê query.split("&")[0] como user e [1] como password)
+        int qIdx = url.indexOf('?');
+        if (qIdx > 0 && url.contains("username=") && url.contains("password=")) {
+            String base = url.substring(0, qIdx);
+            String query = url.substring(qIdx + 1);
+            String[] parts = query.split("&");
+            String userParam = null;
+            String passParam = null;
+            List<String> others = new ArrayList<String>();
+            for (int i = 0; i < parts.length; i++) {
+                String p = parts[i];
+                if (p == null || p.length() == 0) continue;
+                String pl = p.toLowerCase();
+                if (userParam == null && pl.startsWith("username=")) {
+                    userParam = p;
+                } else if (passParam == null && pl.startsWith("password=")) {
+                    passParam = p;
+                } else {
+                    others.add(p);
+                }
+            }
+            if (userParam != null && passParam != null) {
+                StringBuilder rebuilt = new StringBuilder();
+                rebuilt.append(base).append('?').append(userParam).append('&').append(passParam);
+                for (int i = 0; i < others.size(); i++) {
+                    rebuilt.append('&').append(others.get(i));
+                }
+                url = rebuilt.toString();
+            }
+        }
         return url;
+    }
+
+    public static void syncAddPlaylistTabUi(AddPlaylistDlgFragment dlg) {
+        if (dlg == null) {
+            return;
+        }
+        try {
+            if (dlg.str_mac_address != null) dlg.str_mac_address.setVisibility(View.GONE);
+            if (dlg.txt_mac_address != null) dlg.txt_mac_address.setVisibility(View.GONE);
+
+            if (dlg.btn_add_xc != null) {
+                dlg.btn_add_xc.setVisibility(View.VISIBLE);
+                CharSequence t = dlg.btn_add_xc.getText();
+                if (t == null || t.toString().trim().length() == 0) {
+                    dlg.btn_add_xc.setText("Xtream Codes");
+                }
+                dlg.btn_add_xc.setSelected(dlg.is_xc);
+            }
+            if (dlg.btn_add_m3u != null) {
+                dlg.btn_add_m3u.setVisibility(View.VISIBLE);
+                CharSequence t = dlg.btn_add_m3u.getText();
+                if (t == null || t.toString().trim().length() == 0) {
+                    dlg.btn_add_m3u.setText("Link M3U");
+                }
+                dlg.btn_add_m3u.setSelected(!dlg.is_xc);
+            }
+            if (dlg.et_name != null) {
+                dlg.et_name.setVisibility(View.VISIBLE);
+                dlg.et_name.setEnabled(true);
+                dlg.et_name.setFocusable(true);
+                dlg.et_name.setFocusableInTouchMode(true);
+                dlg.et_name.setHint("Minha Lista");
+            }
+            if (dlg.str_url != null) {
+                dlg.str_url.setVisibility(View.VISIBLE);
+                CharSequence t = dlg.str_url.getText();
+                if (t == null || t.toString().trim().length() == 0) {
+                    dlg.str_url.setText(dlg.is_xc ? "URL do Servidor (ex: http://host:8080)" : "Link M3U completo");
+                }
+            }
+            if (dlg.et_url != null) {
+                dlg.et_url.setVisibility(View.VISIBLE);
+                dlg.et_url.setEnabled(true);
+                dlg.et_url.setFocusable(true);
+                dlg.et_url.setFocusableInTouchMode(true);
+                dlg.et_url.setHint(dlg.is_xc
+                        ? "http://servidor:8080"
+                        : "http://servidor:8080/get.php?username=...&password=...");
+            }
+            if (dlg.et_username != null) {
+                dlg.et_username.setHint("Usu\u00e1rio");
+            }
+            if (dlg.et_password != null) {
+                dlg.et_password.setHint("Senha");
+            }
+            if (dlg.btn_add != null) {
+                CharSequence t = dlg.btn_add.getText();
+                if (t == null || t.toString().trim().length() == 0) {
+                    dlg.btn_add.setText("Adicionar Playlist");
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     public static void saveLocalPlaylist(
