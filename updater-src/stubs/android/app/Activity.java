@@ -14,6 +14,7 @@ public class Activity extends Context {
     public java.io.File getCacheDir() { return null; }
     public AssetManager getAssets() { return null; }
     public Resources getResources() { return null; }
+    public android.content.SharedPreferences getSharedPreferences(String name, int mode) { return null; }
     public void startActivity(Intent intent) {}
     public boolean isFinishing() { return false; }
     public boolean isDestroyed() { return false; }

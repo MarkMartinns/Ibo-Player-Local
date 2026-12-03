@@ -2247,7 +2247,7 @@
 
     iget-object v3, p0, Lcom/flextv/livestore/apps/BaseActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
 
-    invoke-virtual {v3}, Lcom/flextv/livestore/models/WordModels;->getRecently_viewed()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/flextv/livestore/models/WordModels;->getResume_to_watch()Ljava/lang/String;
 
     move-result-object v3
 

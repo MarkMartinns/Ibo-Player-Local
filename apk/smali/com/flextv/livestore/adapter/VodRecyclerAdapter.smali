@@ -312,33 +312,13 @@
 
     .line 7
     :goto_0
-    invoke-virtual {v0}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
+    iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
-    move-result v1
+    iget-object v2, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->seekBar:Landroid/widget/ProgressBar;
 
-    if-nez v1, :cond_1
+    iget-object v4, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->txt_name:Landroid/widget/TextView;
 
-    .line 8
-    iget-object v1, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->seekBar:Landroid/widget/ProgressBar;
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
-
-    goto :goto_1
-
-    .line 9
-    :cond_1
-    iget-object v1, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->seekBar:Landroid/widget/ProgressBar;
-
-    invoke-virtual {v0}, Lcom/flextv/livestore/models/MovieModel;->getPro()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/ProgressBar;->setProgress(I)V
-
-    .line 10
-    iget-object v1, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->seekBar:Landroid/widget/ProgressBar;
-
-    invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
+    invoke-static {v1, v0, v2, v4}, Lcom/iboupdate/WatchProgressManager;->decorateMovieCard(Landroid/view/View;Lcom/flextv/livestore/models/MovieModel;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
 
     .line 11
     :goto_1

@@ -4,6 +4,7 @@ import android.content.res.AssetManager;
 import android.content.res.Resources;
 import java.io.File;
 public abstract class Context {
+    public static final int MODE_PRIVATE = 0;
     public abstract Context getApplicationContext();
     public abstract PackageManager getPackageManager();
     public abstract String getPackageName();
@@ -11,5 +12,6 @@ public abstract class Context {
     public abstract File getCacheDir();
     public abstract AssetManager getAssets();
     public abstract Resources getResources();
+    public abstract SharedPreferences getSharedPreferences(String name, int mode);
     public abstract void startActivity(Intent intent);
 }

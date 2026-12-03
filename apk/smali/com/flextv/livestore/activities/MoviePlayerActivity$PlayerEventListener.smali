@@ -195,11 +195,7 @@
     .line 2
     iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity$PlayerEventListener;->this$0:Lcom/flextv/livestore/activities/MoviePlayerActivity;
 
-    iget-object v0, p1, Lcom/flextv/livestore/activities/MoviePlayerActivity;->cont_url:Ljava/lang/String;
-
-    const-wide/16 v1, 0x0
-
-    invoke-static {p1, v0, v1, v2}, Lcom/flextv/livestore/activities/MoviePlayerActivity;->access$300(Lcom/flextv/livestore/activities/MoviePlayerActivity;Ljava/lang/String;J)V
+    invoke-virtual {p1}, Landroid/app/Activity;->finish()V
 
     goto :goto_0
 

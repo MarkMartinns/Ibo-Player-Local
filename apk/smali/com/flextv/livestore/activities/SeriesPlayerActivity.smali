@@ -1827,7 +1827,7 @@
 .end method
 
 .method private playEpisode(I)V
-    .locals 6
+    .locals 8
 
     .line 1
     iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->seekBar:Landroid/widget/SeekBar;
@@ -1959,9 +1959,23 @@
 
     .line 8
     :goto_0
-    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->resume_key:Ljava/lang/String;
+    move-object v2, p0
 
-    invoke-direct {p0, p1}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->getLastPosition(Ljava/lang/String;)J
+    iget-object v3, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->series_name:Ljava/lang/String;
+
+    iget-object v4, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->season_name:Ljava/lang/String;
+
+    iget-object v5, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->name:Ljava/lang/String;
+
+    iget v6, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->season_pos:I
+
+    iget v7, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
+
+    invoke-static/range {v2 .. v7}, Lcom/iboupdate/WatchProgressManager;->onEpisodeStarted(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;II)V
+
+    iget-object v6, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->resume_key:Ljava/lang/String;
+
+    invoke-static/range {v2 .. v6}, Lcom/iboupdate/WatchProgressManager;->getEpisodeResumePosition(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)J
 
     move-result-wide v2
 
@@ -2040,18 +2054,15 @@
     if-ge v0, v1, :cond_0
 
     .line 2
+    invoke-virtual {p0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->releasePlayer()V
+
     iget v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
 
-    .line 3
-    invoke-virtual {p0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->releasePlayer()V
-
     .line 4
-    iget v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
-
     invoke-direct {p0, v0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->playEpisode(I)V
 
     :cond_0
@@ -2066,17 +2077,16 @@
 
     if-lez v0, :cond_0
 
+    invoke-virtual {p0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->releasePlayer()V
+
+    iget v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
+
     add-int/lit8 v0, v0, -0x1
 
     .line 2
     iput v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
 
-    .line 3
-    invoke-virtual {p0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->releasePlayer()V
-
     .line 4
-    iget v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
-
     invoke-direct {p0, v0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->playEpisode(I)V
 
     :cond_0
@@ -2248,6 +2258,19 @@
 
     invoke-interface {v0, p1}, Lcom/google/android/exoplayer2/Player;->setMediaItem(Lcom/google/android/exoplayer2/MediaItem;)V
 
+    const-wide/16 v0, 0x0
+
+    cmp-long p1, p2, v0
+
+    if-lez p1, :cond_1
+
+    .line 25
+    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+
+    invoke-interface {p1, p2, p3}, Lcom/google/android/exoplayer2/Player;->seekTo(J)V
+
+    .line 26
+    :cond_1
     .line 23
     iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
@@ -2257,20 +2280,6 @@
     iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
     invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->play()V
-
-    const-wide/16 v0, 0x0
-
-    cmp-long p1, p2, v0
-
-    if-eqz p1, :cond_1
-
-    .line 25
-    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {p1, p2, p3}, Lcom/google/android/exoplayer2/Player;->seekTo(J)V
-
-    .line 26
-    :cond_1
     iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->handler:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->mUpdateTimeTask:Ljava/lang/Runnable;
@@ -3150,27 +3159,21 @@
 
     .line 5
     :cond_0
-    iget-object v1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/WordModels;->getResume()Ljava/lang/String;
+    invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getResumeTitle(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
-    iget-object v3, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
+    iget-wide v4, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->last_position:J
 
-    invoke-virtual {v3}, Lcom/flextv/livestore/models/WordModels;->getResume_plyaback_from_ast_position()Ljava/lang/String;
+    invoke-static {p0, v4, v5}, Lcom/iboupdate/WatchProgressManager;->getResumeMessage(Landroid/content/Context;J)Ljava/lang/String;
 
     move-result-object v3
 
-    iget-object v4, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v4}, Lcom/flextv/livestore/models/WordModels;->getStr_yes()Ljava/lang/String;
+    invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getResumeYesText(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v4
 
-    iget-object v5, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v5}, Lcom/flextv/livestore/models/WordModels;->getNo()Ljava/lang/String;
+    invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getResumeNoText(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -4616,124 +4619,54 @@
 .end method
 
 .method public releasePlayer()V
-    .locals 5
+    .locals 10
 
-    .line 1
-    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    if-eqz v0, :cond_1
-
-    .line 2
-    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->resume_key:Ljava/lang/String;
-
-    invoke-direct {p0, v0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->checkAddedRecent(Ljava/lang/String;)V
-
-    .line 3
-    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v0}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
-
-    move-result-wide v0
-
-    const-wide/32 v2, 0x1d4c0
-
-    cmp-long v4, v0, v2
-
-    if-lez v4, :cond_0
-
-    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v0}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
-
-    move-result-wide v0
-
-    const-wide/16 v2, 0x2710
-
-    add-long/2addr v0, v2
-
-    iget-object v2, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v2}, Lcom/google/android/exoplayer2/Player;->getDuration()J
-
-    move-result-wide v2
-
-    cmp-long v4, v0, v2
-
-    if-gez v4, :cond_0
-
-    .line 4
-    new-instance v0, Lcom/flextv/livestore/models/ResumeModel;
-
-    invoke-direct {v0}, Lcom/flextv/livestore/models/ResumeModel;-><init>()V
-
-    .line 5
-    iget-object v1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->resume_key:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Lcom/flextv/livestore/models/ResumeModel;->setName(Ljava/lang/String;)V
-
-    .line 6
     iget-object v1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
-    invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
+    if-eqz v1, :cond_1
 
-    move-result-wide v1
+    move-object v0, p0
 
-    invoke-virtual {v0, v1, v2}, Lcom/flextv/livestore/models/ResumeModel;->setLast_position(J)V
+    iget-object v2, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->series_name:Ljava/lang/String;
 
-    .line 7
-    iget-object v1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+    iget-object v3, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->season_name:Ljava/lang/String;
 
-    invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
+    iget-object v4, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->name:Ljava/lang/String;
 
-    move-result-wide v1
+    iget-object v5, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->resume_key:Ljava/lang/String;
 
-    const-wide/16 v3, 0x64
+    iget v6, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->season_pos:I
 
-    mul-long v1, v1, v3
+    iget v7, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episode_position:I
 
-    iget-object v3, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+    iget-object v8, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->episodeModels:Ljava/util/List;
 
-    invoke-interface {v3}, Lcom/google/android/exoplayer2/Player;->getDuration()J
+    if-eqz v8, :cond_0
 
-    move-result-wide v3
+    invoke-interface {v8}, Ljava/util/List;->size()I
 
-    div-long/2addr v1, v3
+    move-result v8
 
-    long-to-int v2, v1
+    goto :goto_0
 
-    invoke-virtual {v0, v2}, Lcom/flextv/livestore/models/ResumeModel;->setPro(I)V
-
-    .line 8
-    iget-object v1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->preferenceHelper:Lcom/flextv/livestore/helper/PreferenceHelper;
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/helper/PreferenceHelper;->getSharedPreferenceSeriesResumeModel()Ljava/util/List;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    .line 9
-    invoke-interface {v1, v2, v0}, Ljava/util/List;->add(ILjava/lang/Object;)V
-
-    .line 10
-    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->preferenceHelper:Lcom/flextv/livestore/helper/PreferenceHelper;
-
-    invoke-virtual {v0, v1}, Lcom/flextv/livestore/helper/PreferenceHelper;->setSharedPreferenceSeriesResumeModel(Ljava/util/List;)V
-
-    .line 11
     :cond_0
+    const/4 v8, 0x0
+
+    :goto_0
+    const/4 v9, 0x0
+
+    invoke-static/range {v0 .. v9}, Lcom/iboupdate/WatchProgressManager;->onSeriesPlayerRelease(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZ)V
+
     iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
     invoke-interface {v0}, Lcom/google/android/exoplayer2/Player;->stop()V
 
-    .line 12
     iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
     invoke-interface {v0}, Lcom/google/android/exoplayer2/Player;->release()V
 
     const/4 v0, 0x0
 
-    .line 13
     iput-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
     :cond_1

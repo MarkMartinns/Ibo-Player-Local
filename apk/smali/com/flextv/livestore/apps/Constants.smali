@@ -1134,7 +1134,7 @@
 .end method
 
 .method public static getSeriesGroupModels(Ljava/util/List;Landroid/content/Context;)V
-    .locals 5
+    .locals 6
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1145,6 +1145,8 @@
             ")V"
         }
     .end annotation
+
+    move-object v5, p1
 
     .line 1
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
@@ -1237,11 +1239,17 @@
     goto :goto_0
 
     :cond_2
+    sget-object v0, Lcom/flextv/livestore/apps/LTVApp;->series_categories_filter:Ljava/util/List;
+
+    const/4 v1, 0x0
+
+    invoke-static {v5, v0, v1}, Lcom/iboupdate/WatchProgressManager;->ensureContinueWatchingCategory(Landroid/content/Context;Ljava/util/List;Z)V
+
     return-void
 .end method
 
 .method public static getVodGroupModels(Ljava/util/List;Landroid/content/Context;)V
-    .locals 5
+    .locals 6
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1252,6 +1260,8 @@
             ")V"
         }
     .end annotation
+
+    move-object v5, p1
 
     .line 1
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
@@ -1344,6 +1354,12 @@
     goto :goto_0
 
     :cond_2
+    sget-object v0, Lcom/flextv/livestore/apps/LTVApp;->vod_categories_filter:Ljava/util/List;
+
+    const/4 v1, 0x1
+
+    invoke-static {v5, v0, v1}, Lcom/iboupdate/WatchProgressManager;->ensureContinueWatchingCategory(Landroid/content/Context;Ljava/util/List;Z)V
+
     return-void
 .end method
 

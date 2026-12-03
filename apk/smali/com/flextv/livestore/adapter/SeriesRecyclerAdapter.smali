@@ -310,6 +310,12 @@
 
     .line 7
     :goto_0
+    iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
+
+    iget-object v3, p1, Lcom/flextv/livestore/adapter/SeriesRecyclerAdapter$VodViewHolder;->txt_name:Landroid/widget/TextView;
+
+    invoke-static {v1, v0, v3}, Lcom/iboupdate/WatchProgressManager;->decorateSeriesCard(Landroid/view/View;Lcom/flextv/livestore/models/SeriesModel;Landroid/widget/TextView;)V
+
     iget-object v1, p0, Lcom/flextv/livestore/adapter/SeriesRecyclerAdapter;->context:Landroid/content/Context;
 
     iget-object v3, p1, Lcom/flextv/livestore/adapter/SeriesRecyclerAdapter$VodViewHolder;->image_vod:Lcom/makeramen/roundedimageview/RoundedImageView;

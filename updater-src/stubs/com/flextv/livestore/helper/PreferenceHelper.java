@@ -1,6 +1,9 @@
 package com.flextv.livestore.helper;
 import android.content.Context;
 import com.flextv.livestore.models.AppInfoModel;
+import com.flextv.livestore.models.ResumeModel;
+import com.flextv.livestore.models.ResumeSeriesModel;
+import java.util.List;
 public class PreferenceHelper {
     public PreferenceHelper(Context ctx) {}
     public AppInfoModel getSharedPreferenceAppInfo() { return null; }
@@ -16,4 +19,10 @@ public class PreferenceHelper {
     public void setSharedPreferencePlaylistPosition(int pos) {}
     public void setSharedPreferenceLastPlaylistDate(long ts) {}
     public void setSharedPreferenceISM3U(boolean b) {}
+    public List<ResumeModel> getSharedPreferenceResumeModel() { return null; }
+    public void setSharedPreferenceResumeModel(List<ResumeModel> list) {}
+    public List<ResumeModel> getSharedPreferenceSeriesResumeModel() { return null; }
+    public void setSharedPreferenceSeriesResumeModel(List<ResumeModel> list) {}
+    public List<ResumeSeriesModel> getSharedPreferenceRecentSeriesNames() { return null; }
+    public void setSharedPreferenceRecentSeriesNames(List<ResumeSeriesModel> list) {}
 }

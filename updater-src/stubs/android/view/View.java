@@ -1,4 +1,6 @@
 package android.view;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 public class View {
     public interface OnClickListener {
         void onClick(View v);
@@ -6,7 +8,14 @@ public class View {
     public static final int VISIBLE = 0;
     public static final int INVISIBLE = 4;
     public static final int GONE = 8;
+    public View() {}
+    public View(Context context) {}
+    public Context getContext() { return null; }
     public int getId() { return -1; }
+    public void setId(int id) {}
+    public Object getTag() { return null; }
+    public void setTag(Object tag) {}
+    public <T extends View> T findViewWithTag(Object tag) { return null; }
     public int getWidth() { return 0; }
     public int getHeight() { return 0; }
     public int getTop() { return 0; }
@@ -18,6 +27,11 @@ public class View {
     public void setPadding(int left, int top, int right, int bottom) {}
     public ViewGroup.LayoutParams getLayoutParams() { return null; }
     public void setLayoutParams(ViewGroup.LayoutParams params) {}
+    public void setBackground(Drawable background) {}
+    public void setBackgroundColor(int color) {}
+    public void setElevation(float elevation) {}
+    public void setAlpha(float alpha) {}
+    public void bringToFront() {}
     public void requestLayout() {}
     public boolean post(Runnable action) { return false; }
     public <T extends View> T findViewById(int id) { return null; }
@@ -29,4 +43,5 @@ public class View {
     public void setEnabled(boolean enabled) {}
     public void setFocusable(boolean focusable) {}
     public void setFocusableInTouchMode(boolean focusableInTouchMode) {}
+    public void setClickable(boolean clickable) {}
 }

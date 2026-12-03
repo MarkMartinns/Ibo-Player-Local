@@ -1660,3 +1660,17 @@
 
     return-void
 .end method
+
+.method protected onResume()V
+    .locals 2
+
+    invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
+
+    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesInfoActivity;->currentSeries:Lcom/flextv/livestore/models/SeriesModel;
+
+    iget-object v1, p0, Lcom/flextv/livestore/activities/SeriesInfoActivity;->txt_play:Landroid/widget/TextView;
+
+    invoke-static {p0, v0, v1}, Lcom/iboupdate/WatchProgressManager;->decorateSeriesInfo(Landroid/app/Activity;Lcom/flextv/livestore/models/SeriesModel;Landroid/widget/TextView;)V
+
+    return-void
+.end method

@@ -1701,16 +1701,6 @@
 
     invoke-interface {p1, v0}, Lcom/google/android/exoplayer2/Player;->setMediaItem(Lcom/google/android/exoplayer2/MediaItem;)V
 
-    .line 23
-    iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->prepare()V
-
-    .line 24
-    iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->play()V
-
     const-wide/16 v0, 0x0
 
     cmp-long p1, p2, v0
@@ -1724,6 +1714,15 @@
 
     .line 26
     :cond_1
+    .line 23
+    iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+
+    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->prepare()V
+
+    .line 24
+    iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+
+    invoke-interface {p1}, Lcom/google/android/exoplayer2/Player;->play()V
     iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->handler:Landroid/os/Handler;
 
     iget-object p2, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->mUpdateTimeTask:Ljava/lang/Runnable;
@@ -1737,141 +1736,36 @@
 .end method
 
 .method private releaseMediaPlayer()V
-    .locals 19
+    .locals 5
 
-    move-object/from16 v0, p0
+    iget-object v0, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
-    .line 1
-    iget-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    if-nez v1, :cond_0
+    if-nez v0, :cond_0
 
     return-void
 
-    .line 2
     :cond_0
-    invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
+    iget-object v1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->movie_name:Ljava/lang/String;
 
-    move-result-wide v1
+    iget-object v2, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->tmdb_id:Ljava/lang/String;
 
-    const-wide/32 v3, 0x1d4c0
+    const/4 v3, 0x0
 
-    cmp-long v5, v1, v3
+    invoke-static {p0, v0, v1, v2, v3}, Lcom/iboupdate/WatchProgressManager;->onMoviePlayerRelease(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    if-lez v5, :cond_1
-
-    iget-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
-
-    move-result-wide v1
-
-    const-wide/32 v3, 0xea60
-
-    add-long/2addr v1, v3
-
-    iget-object v3, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v3}, Lcom/google/android/exoplayer2/Player;->getDuration()J
-
-    move-result-wide v3
-
-    cmp-long v5, v1, v3
-
-    if-gez v5, :cond_1
-
-    .line 3
-    iget-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
-
-    move-result-wide v1
-
-    const-wide/16 v3, 0x64
-
-    mul-long v1, v1, v3
-
-    iget-object v3, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v3}, Lcom/google/android/exoplayer2/Player;->getDuration()J
-
-    move-result-wide v3
-
-    div-long/2addr v1, v3
-
-    long-to-int v9, v1
-
-    .line 4
-    invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
-
-    move-result-object v3
-
-    iget-object v4, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->movie_name:Ljava/lang/String;
-
-    iget-object v5, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->tmdb_id:Ljava/lang/String;
-
-    const/4 v6, 0x1
-
-    iget-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
-
-    invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->getCurrentPosition()J
-
-    move-result-wide v7
-
-    new-instance v10, Lcom/flextv/livestore/activities/MoviePlayerActivity$$ExternalSyntheticLambda2;
-
-    const/4 v1, 0x0
-
-    invoke-direct {v10, v0, v1}, Lcom/flextv/livestore/activities/MoviePlayerActivity$$ExternalSyntheticLambda2;-><init>(Lcom/flextv/livestore/activities/MoviePlayerActivity;I)V
-
-    invoke-virtual/range {v3 .. v10}, Lcom/flextv/livestore/helper/RealmController;->addPositionToMovies(Ljava/lang/String;Ljava/lang/String;ZJILcom/flextv/livestore/helper/RealmChangeItemListener;)V
-
-    goto :goto_0
-
-    .line 5
-    :cond_1
-    invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
-
-    move-result-object v11
-
-    iget-object v12, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->movie_name:Ljava/lang/String;
-
-    iget-object v13, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->tmdb_id:Ljava/lang/String;
-
-    const/4 v14, 0x0
-
-    const-wide/16 v15, 0x0
-
-    const/16 v17, 0x0
-
-    new-instance v1, Lcom/flextv/livestore/activities/MoviePlayerActivity$$ExternalSyntheticLambda2;
-
-    const/4 v2, 0x1
-
-    invoke-direct {v1, v0, v2}, Lcom/flextv/livestore/activities/MoviePlayerActivity$$ExternalSyntheticLambda2;-><init>(Lcom/flextv/livestore/activities/MoviePlayerActivity;I)V
-
-    move-object/from16 v18, v1
-
-    invoke-virtual/range {v11 .. v18}, Lcom/flextv/livestore/helper/RealmController;->addPositionToMovies(Ljava/lang/String;Ljava/lang/String;ZJILcom/flextv/livestore/helper/RealmChangeItemListener;)V
-
-    .line 6
-    :goto_0
-    iget-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+    iget-object v1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
     invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->stop()V
 
-    .line 7
-    iget-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+    iget-object v1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
     invoke-interface {v1}, Lcom/google/android/exoplayer2/Player;->release()V
 
     const/4 v1, 0x0
 
-    .line 8
-    iput-object v1, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
+    iput-object v1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->player:Lcom/google/android/exoplayer2/ExoPlayer;
 
-    .line 9
-    iget-object v2, v0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->playerView:Lcom/google/android/exoplayer2/ui/StyledPlayerView;
+    iget-object v2, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->playerView:Lcom/google/android/exoplayer2/ui/StyledPlayerView;
 
     invoke-virtual {v2, v1}, Lcom/google/android/exoplayer2/ui/StyledPlayerView;->setPlayer(Lcom/google/android/exoplayer2/Player;)V
 
@@ -2685,27 +2579,21 @@
 
     .line 5
     :cond_0
-    iget-object v1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v1}, Lcom/flextv/livestore/models/WordModels;->getResume()Ljava/lang/String;
+    invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getResumeTitle(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
-    iget-object v3, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
+    iget-wide v4, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->last_position:J
 
-    invoke-virtual {v3}, Lcom/flextv/livestore/models/WordModels;->getResume_plyaback_from_ast_position()Ljava/lang/String;
+    invoke-static {p0, v4, v5}, Lcom/iboupdate/WatchProgressManager;->getResumeMessage(Landroid/content/Context;J)Ljava/lang/String;
 
     move-result-object v3
 
-    iget-object v4, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v4}, Lcom/flextv/livestore/models/WordModels;->getStr_yes()Ljava/lang/String;
+    invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getResumeYesText(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v4
 
-    iget-object v5, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->wordModels:Lcom/flextv/livestore/models/WordModels;
-
-    invoke-virtual {v5}, Lcom/flextv/livestore/models/WordModels;->getNo()Ljava/lang/String;
+    invoke-static {p0}, Lcom/iboupdate/WatchProgressManager;->getResumeNoText(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -3869,7 +3757,7 @@
     :goto_1
     iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->currentMovie:Lcom/flextv/livestore/models/MovieModel;
 
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/MovieModel;->getTime()J
+    invoke-static {p0, p1}, Lcom/iboupdate/WatchProgressManager;->getMovieResumePosition(Landroid/content/Context;Lcom/flextv/livestore/models/MovieModel;)J
 
     move-result-wide v0
 

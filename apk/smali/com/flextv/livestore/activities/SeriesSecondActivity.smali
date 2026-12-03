@@ -1027,3 +1027,18 @@
     :cond_0
     return-void
 .end method
+
+.method protected onResume()V
+    .locals 1
+
+    invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
+
+    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesSecondActivity;->seriesAdapter:Lcom/flextv/livestore/adapter/SeriesRecyclerAdapter;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
+
+    :cond_0
+    return-void
+.end method

@@ -2464,3 +2464,94 @@
 
     return-void
 .end method
+
+.method protected onResume()V
+    .locals 4
+
+    invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onResume()V
+
+    iget-object v0, p0, Lcom/flextv/livestore/activities/MovieActivity;->vodAdapter:Lcom/flextv/livestore/adapter/VodRecyclerAdapter;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
+
+    :cond_0
+    iget-object v0, p0, Lcom/flextv/livestore/activities/MovieActivity;->recycler_category:Lcom/flextv/livestore/view/LiveVerticalGridView;
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()Landroidx/recyclerview/widget/RecyclerView$Adapter;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
+
+    :cond_1
+    iget-object v0, p0, Lcom/flextv/livestore/activities/MovieActivity;->txt_category:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_2
+
+    iget-object v1, p0, Lcom/flextv/livestore/activities/MovieActivity;->categoryModels:Ljava/util/List;
+
+    if-eqz v1, :cond_2
+
+    iget-object v2, p0, Lcom/flextv/livestore/activities/MovieActivity;->movieModels:Lio/realm/RealmResults;
+
+    if-eqz v2, :cond_2
+
+    iget v3, p0, Lcom/flextv/livestore/activities/MovieActivity;->category_pos:I
+
+    if-ltz v3, :cond_2
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge v3, v1, :cond_2
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v2, p0, Lcom/flextv/livestore/activities/MovieActivity;->categoryModels:Ljava/util/List;
+
+    invoke-interface {v2, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/flextv/livestore/models/CategoryModel;
+
+    invoke-virtual {v2}, Lcom/flextv/livestore/models/CategoryModel;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v2, "("
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/flextv/livestore/activities/MovieActivity;->movieModels:Lio/realm/RealmResults;
+
+    invoke-virtual {v2}, Lio/realm/RealmResults;->size()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v2, ")"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    :cond_2
+    return-void
+.end method

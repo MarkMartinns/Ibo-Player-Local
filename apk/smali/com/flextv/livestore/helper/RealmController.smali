@@ -331,6 +331,12 @@
     .line 7
     invoke-virtual {p0, p5}, Lcom/flextv/livestore/models/MovieModel;->setTmdb_id(Ljava/lang/String;)V
 
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0, v0, v1}, Lcom/flextv/livestore/models/MovieModel;->setRecent_mil(J)V
+
     :cond_0
     return-void
 .end method
@@ -2109,7 +2115,11 @@
 
     move-result-object p1
 
-    invoke-virtual {p1, v3}, Lio/realm/RealmQuery;->sort(Ljava/lang/String;)Lio/realm/RealmQuery;
+    const-string p2, "recent_mil"
+
+    sget-object p3, Lio/realm/Sort;->DESCENDING:Lio/realm/Sort;
+
+    invoke-virtual {p1, p2, p3}, Lio/realm/RealmQuery;->sort(Ljava/lang/String;Lio/realm/Sort;)Lio/realm/RealmQuery;
 
     move-result-object p1
 

@@ -170,13 +170,10 @@
 .end method
 
 .method private synthetic lambda$onBindViewHolder$0(Lcom/flextv/livestore/models/EpisodeModel;ILcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;Landroid/view/View;Z)V
-    .locals 1
-
-    const/4 p4, 0x0
+    .locals 6
 
     if-eqz p5, :cond_0
 
-    .line 1
     iget-object p5, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->clickFunctionListener:Lkotlin/jvm/functions/Function3;
 
     invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -187,50 +184,14 @@
 
     invoke-interface {p5, p1, p2, v0}, Lkotlin/jvm/functions/Function3;->invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2
     iget-object p2, p3, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     const p5, 0x7f080193
 
     invoke-virtual {p2, p5}, Landroid/view/View;->setBackgroundResource(I)V
 
-    .line 3
-    new-instance p2, Ljava/lang/StringBuilder;
-
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object p5, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->series_name:Ljava/lang/String;
-
-    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object p5, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->season_name:Ljava/lang/String;
-
-    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Lcom/flextv/livestore/models/EpisodeModel;->getTitle()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-direct {p0, p1}, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->getCurrentProgress(Ljava/lang/String;)I
-
-    move-result p1
-
-    if-lez p1, :cond_2
-
-    .line 4
-    iget-object p1, p3, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
-
-    invoke-virtual {p1, p4}, Landroid/view/View;->setVisibility(I)V
-
     goto :goto_0
 
-    .line 5
     :cond_0
     iget-object p2, p3, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
@@ -238,52 +199,23 @@
 
     invoke-virtual {p2, p5}, Landroid/view/View;->setBackgroundResource(I)V
 
-    .line 6
-    new-instance p2, Ljava/lang/StringBuilder;
+    :goto_0
+    iget-object v0, p3, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v1, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->series_name:Ljava/lang/String;
 
-    iget-object p5, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->series_name:Ljava/lang/String;
-
-    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object p5, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->season_name:Ljava/lang/String;
-
-    invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v2, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->season_name:Ljava/lang/String;
 
     invoke-virtual {p1}, Lcom/flextv/livestore/models/EpisodeModel;->getTitle()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v3
 
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v4, p3, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
 
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    iget-object v5, p3, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->txt_name:Landroid/widget/TextView;
 
-    move-result-object p1
+    invoke-static/range {v0 .. v5}, Lcom/iboupdate/WatchProgressManager;->decorateEpisodeRow(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
 
-    invoke-direct {p0, p1}, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->getCurrentProgress(Ljava/lang/String;)I
-
-    move-result p1
-
-    if-lez p1, :cond_1
-
-    .line 7
-    iget-object p1, p3, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
-
-    invoke-virtual {p1, p4}, Landroid/view/View;->setVisibility(I)V
-
-    goto :goto_0
-
-    .line 8
-    :cond_1
-    iget-object p1, p3, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
-
-    const/16 p2, 0x8
-
-    invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
-
-    :cond_2
-    :goto_0
     return-void
 .end method
 
@@ -500,81 +432,21 @@
 
     .line 17
     :goto_0
-    iget-object v1, p1, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v3, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->series_name:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v3, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->season_name:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Lcom/flextv/livestore/models/EpisodeModel;->getTitle()Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {p0, v2}, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->getCurrentProgress(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/ProgressBar;->setProgress(I)V
-
-    .line 18
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     iget-object v2, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->series_name:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-object v2, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->season_name:Ljava/lang/String;
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v3, p0, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->season_name:Ljava/lang/String;
 
     invoke-virtual {v0}, Lcom/flextv/livestore/models/EpisodeModel;->getTitle()Ljava/lang/String;
 
-    move-result-object v2
+    move-result-object v4
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v5, p1, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    iget-object v6, p1, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->txt_name:Landroid/widget/TextView;
 
-    move-result-object v1
-
-    invoke-direct {p0, v1}, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter;->getCurrentProgress(Ljava/lang/String;)I
-
-    move-result v1
-
-    if-lez v1, :cond_2
-
-    .line 19
-    iget-object v1, p1, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
-
-    goto :goto_1
-
-    .line 20
-    :cond_2
-    iget-object v1, p1, Lcom/flextv/livestore/adapter/EpisodeRecyclerAdapter$XCEpisodeViewHolder;->seekbar:Landroid/widget/ProgressBar;
-
-    const/16 v2, 0x8
-
-    invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
+    invoke-static/range {v1 .. v6}, Lcom/iboupdate/WatchProgressManager;->decorateEpisodeRow(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/widget/ProgressBar;Landroid/widget/TextView;)V
 
     .line 21
     :goto_1
