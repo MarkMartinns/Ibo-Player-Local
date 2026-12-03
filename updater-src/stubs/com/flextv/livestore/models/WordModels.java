@@ -10,4 +10,5 @@ public class WordModels implements Serializable {
     public String getPlaylist_is_not_working() { return ""; }
     public String getAdd_playlist() { return ""; }
     public String getChange_theme() { return ""; }
+    public String getSelect_theme() { return ""; }
 }

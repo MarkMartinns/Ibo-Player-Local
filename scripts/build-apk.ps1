@@ -49,7 +49,7 @@ if ($LASTEXITCODE -ne 0) { throw "uber-apk-signer failed (exit $LASTEXITCODE)" }
 $builtSigned = Get-ChildItem $signedDir -Filter "*-aligned-signed.apk" | Select-Object -First 1
 if (-not $builtSigned) { throw "Signed APK not found in $signedDir" }
 
-$finalApk = Join-Path $distDir "IBO-26-Temas-v$vName.apk"
+$finalApk = Join-Path $distDir "IBO-Player-Pro-v$vName.apk"
 Move-Item -Force $builtSigned.FullName $finalApk
 
 Write-Host "=== 3/3 Verifying APK signature ==="

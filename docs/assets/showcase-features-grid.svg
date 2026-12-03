@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" fill="none">
+  <defs>
+    <linearGradient id="bgMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0E18"/>
+      <stop offset="100%" stop-color="#140B14"/>
+    </linearGradient>
+    <linearGradient id="cRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DC1424"/><stop offset="100%" stop-color="#FF5E3A"/></linearGradient>
+    <linearGradient id="cPurp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+    <linearGradient id="cCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient>
+    <linearGradient id="cGrn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient>
+    <linearGradient id="cAmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EF4444"/></linearGradient>
+    <linearGradient id="cPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F43F5E"/></linearGradient>
+  </defs>
+
+  <rect width="1280" height="420" rx="28" fill="url(#bgMain)" stroke="#27273A" stroke-width="1.5"/>
+
+  <g font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif">
+    <!-- Row 1, Col 1 -->
+    <rect x="24" y="24" width="396" height="176" rx="20" fill="#18121B" stroke="url(#cRed)" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="46" y="44" width="44" height="44" rx="13" fill="url(#cRed)"/>
+    <polygon points="62,56 78,66 62,76" fill="#FFFFFF"/>
+    <text x="104" y="62" fill="#FF6B81" font-size="11.5" font-weight="800" letter-spacing="1.1">PLAYLISTS NO APARELHO</text>
+    <text x="104" y="83" fill="#FFFFFF" font-size="18" font-weight="800">M3U &amp; Xtream Codes</text>
+    <text x="46" y="120" fill="#D4D4D8" font-size="13.5">Cadastre quantas listas quiser direto no app,</text>
+    <text x="46" y="141" fill="#D4D4D8" font-size="13.5">edite, troque de servidor ou exclua sem nunca</text>
+    <text x="46" y="162" fill="#D4D4D8" font-size="13.5">precisar ativar MAC ou hospedar painel PHP.</text>
+
+    <!-- Row 1, Col 2 -->
+    <rect x="442" y="24" width="396" height="176" rx="20" fill="#171222" stroke="url(#cPurp)" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="464" y="44" width="44" height="44" rx="13" fill="url(#cPurp)"/>
+    <rect x="475" y="55" width="9" height="9" rx="2" fill="#FFFFFF"/>
+    <rect x="488" y="55" width="9" height="9" rx="2" fill="#FFFFFF" fill-opacity="0.8"/>
+    <rect x="475" y="68" width="9" height="9" rx="2" fill="#FFFFFF" fill-opacity="0.8"/>
+    <rect x="488" y="68" width="9" height="9" rx="2" fill="#FFFFFF" fill-opacity="0.6"/>
+    <text x="522" y="62" fill="#E879F9" font-size="11.5" font-weight="800" letter-spacing="1.1">VISUAL SOB MEDIDA</text>
+    <text x="522" y="83" fill="#FFFFFF" font-size="18" font-weight="800">26 Temas nas Configurações</text>
+    <text x="464" y="120" fill="#D4D4D8" font-size="13.5">Seletor completo de Tema 1 ao Tema 26 direto</text>
+    <text x="464" y="141" fill="#D4D4D8" font-size="13.5">em Ajustes → Mudar tema (e no atalho TEMAS),</text>
+    <text x="464" y="162" fill="#D4D4D8" font-size="13.5">com destaque do tema ativo e troca instantânea.</text>
+
+    <!-- Row 1, Col 3 -->
+    <rect x="860" y="24" width="396" height="176" rx="20" fill="#101A26" stroke="url(#cCyan)" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="882" y="44" width="44" height="44" rx="13" fill="url(#cCyan)"/>
+    <path d="M904 54 L904 71 M897 65 L904 72 L911 65 M894 77 L914 77" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="940" y="62" fill="#38BDF8" font-size="11.5" font-weight="800" letter-spacing="1.1">ATUALIZAÇÃO CONTÍNUA</text>
+    <text x="940" y="83" fill="#FFFFFF" font-size="18" font-weight="800">Auto-Update GitHub OTA</text>
+    <text x="882" y="120" fill="#D4D4D8" font-size="13.5">Ao publicar uma nova Release no GitHub,</text>
+    <text x="882" y="141" fill="#D4D4D8" font-size="13.5">todos os aparelhos detectam a atualização,</text>
+    <text x="882" y="162" fill="#D4D4D8" font-size="13.5">baixam com progresso e instalam por cima.</text>
+
+    <!-- Row 2, Col 1 -->
+    <rect x="24" y="220" width="396" height="176" rx="20" fill="#101D1A" stroke="url(#cGrn)" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="46" y="240" width="44" height="44" rx="13" fill="url(#cGrn)"/>
+    <circle cx="68" cy="262" r="11" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M57 262 L79 262 M68 251 C72 256 72 268 68 273 M68 251 C64 256 64 268 68 273" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="104" y="258" fill="#34D399" font-size="11.5" font-weight="800" letter-spacing="1.1">MULTILÍNGUE EMBUTIDO</text>
+    <text x="104" y="279" fill="#FFFFFF" font-size="18" font-weight="800">13 Idiomas Offline</text>
+    <text x="46" y="316" fill="#D4D4D8" font-size="13.5">Português, Inglês, Espanhol, Francês, Alemão,</text>
+    <text x="46" y="337" fill="#D4D4D8" font-size="13.5">Árabe e mais — 100% embutidos no APK com</text>
+    <text x="46" y="358" fill="#D4D4D8" font-size="13.5">nomenclatura oficial IBO Player Pro unificada.</text>
+
+    <!-- Row 2, Col 2 -->
+    <rect x="442" y="220" width="396" height="176" rx="20" fill="#1F1611" stroke="url(#cAmb)" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="464" y="240" width="44" height="44" rx="13" fill="url(#cAmb)"/>
+    <path d="M476 262 L483 269 L497 254" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="522" y="258" fill="#FBBF24" font-size="11.5" font-weight="800" letter-spacing="1.1">MARCA AUTÊNTICA</text>
+    <text x="522" y="279" fill="#FFFFFF" font-size="18" font-weight="800">Visual Oficial IBO Pro</text>
+    <text x="464" y="316" fill="#D4D4D8" font-size="13.5">Ícone original IBO Player Pro multi-densidade,</text>
+    <text x="464" y="337" fill="#D4D4D8" font-size="13.5">logotipo transparente nas telas internas e</text>
+    <text x="464" y="358" fill="#D4D4D8" font-size="13.5">banner 16:9 HD próprio para Android TV.</text>
+
+    <!-- Row 2, Col 3 -->
+    <rect x="860" y="220" width="396" height="176" rx="20" fill="#20111A" stroke="url(#cPink)" stroke-opacity="0.7" stroke-width="1.6"/>
+    <rect x="882" y="240" width="44" height="44" rx="13" fill="url(#cPink)"/>
+    <rect x="895" y="261" width="18" height="14" rx="3" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M899 261 L899 256 C899 253 909 253 909 256 L909 261" stroke="#FFFFFF" stroke-width="2.4"/>
+    <text x="940" y="258" fill="#F472B6" font-size="11.5" font-weight="800" letter-spacing="1.1">CONTROLE TOTAL</text>
+    <text x="940" y="279" fill="#FFFFFF" font-size="18" font-weight="800">PIN, EPG &amp; VLC / MX</text>
+    <text x="882" y="316" fill="#D4D4D8" font-size="13.5">Controle parental salvo localmente, suporte a</text>
+    <text x="882" y="337" fill="#D4D4D8" font-size="13.5">ExoPlayer/VLC/MX Player, formato TS/HLS,</text>
+    <text x="882" y="358" fill="#D4D4D8" font-size="13.5">ocultar categorias e personalização de legendas.</text>
+  </g>
+</svg>

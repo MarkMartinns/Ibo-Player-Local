@@ -31,7 +31,7 @@ public class GithubUpdater {
     //   "https://api.github.com/repos/USUARIO/REPO-RELEASES/releases/latest"
     // quanto um JSON customizado com {versionCode, versionName, apk_url, notes}).
     // Quando vazio, o app opera 100% offline sem consultar servidor de atualização.
-    public static String UPDATE_ENDPOINT = "https://api.github.com/repos/MarkMartinns/ibo-26-temas/releases/latest";
+    public static String UPDATE_ENDPOINT = "https://api.github.com/repos/MarkMartinns/Ibo-Player-Local/releases/latest";
 
     private static volatile boolean sCheckedThisSession = false;
     private static volatile boolean sIsChecking = false;

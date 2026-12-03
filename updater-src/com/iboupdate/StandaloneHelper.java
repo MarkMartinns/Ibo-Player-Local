@@ -9,9 +9,11 @@ import com.flextv.livestore.activities.HomeActivity;
 import com.flextv.livestore.dlgfragment.AddPlaylistDlgFragment;
 import com.flextv.livestore.dlgfragment.ExternalPlayerDlgFragment;
 import com.flextv.livestore.dlgfragment.ParentControlDlgFragment;
+import com.flextv.livestore.helper.GetSharedInfo;
 import com.flextv.livestore.helper.PreferenceHelper;
 import com.flextv.livestore.models.AppInfoModel;
 import com.flextv.livestore.models.LanguageModel;
+import com.flextv.livestore.models.WordModels;
 import com.flextv.livestore.utils.Utils;
 import com.google.gson.Gson;
 import java.io.BufferedReader;
@@ -43,7 +45,7 @@ public class StandaloneHelper {
                     + "\"parent_control\":\"0000\","
                     + "\"parent_synced\":1,"
                     + "\"price\":\"0\","
-                    + "\"app_version\":\"4.2\","
+                    + "\"app_version\":\"4.3\","
                     + "\"apk_link\":\"\","
                     + "\"home_url1\":\"\","
                     + "\"home_url2\":\"\","
@@ -73,7 +75,8 @@ public class StandaloneHelper {
         }
 
         List<LanguageModel> langs = model.getLanguageModels();
-        if (langs == null || langs.size() == 0) {
+        boolean needsLangRefresh = (sCachedLanguages == null) || langs == null || langs.size() == 0;
+        if (needsLangRefresh) {
             List<LanguageModel> bundled = loadBundledLanguages(context);
             if (bundled.size() > 0) {
                 model.setLanguageModels(bundled);
@@ -224,7 +227,20 @@ public class StandaloneHelper {
 
             List<String> themes = new ArrayList<String>();
             for (int i = 1; i <= 26; i++) {
-                themes.add("Tema " + i);
+                String label = (i == 1) ? "Tema 1 (Padr\u00e3o)" : ("Tema " + i);
+                if (i - 1 == currentIdx) {
+                    label = label + " \u2713";
+                }
+                themes.add(label);
+            }
+
+            String headerTitle = "Selecione o tema (1 - 26)";
+            try {
+                WordModels wm = GetSharedInfo.getWordModel(activity);
+                if (wm != null && wm.getSelect_theme() != null && wm.getSelect_theme().trim().length() > 0) {
+                    headerTitle = wm.getSelect_theme().trim() + " (1 - 26)";
+                }
+            } catch (Exception ignored) {
             }
 
             FragmentManager fm = activity.getSupportFragmentManager();
@@ -234,7 +250,7 @@ public class StandaloneHelper {
             ExternalPlayerDlgFragment dlg = ExternalPlayerDlgFragment.newInstance(
                     activity,
                     themes,
-                    "Escolher Tema (1 a 26)",
+                    headerTitle,
                     currentIdx,
                     new ExternalPlayerDlgFragment.ItemPositionListener() {
                         @Override

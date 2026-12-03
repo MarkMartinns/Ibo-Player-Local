@@ -3462,7 +3462,7 @@
 
     :cond_1
     :goto_0
-    const-string v0, "Ibo Player Pro doesn\'t sell playlist or subscriptions."
+    const-string v0, "IBO Player Pro doesn\'t sell playlist or subscriptions."
 
     return-object v0
 .end method
@@ -3491,7 +3491,7 @@
 
     :cond_1
     :goto_0
-    const-string v0, "Ibo Player Pro is General Media Player and it doesn\'t include any content or playlists."
+    const-string v0, "IBO Player Pro is General Media Player and it doesn\'t include any content or playlists."
 
     return-object v0
 .end method

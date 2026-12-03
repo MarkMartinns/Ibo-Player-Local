@@ -482,6 +482,20 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
+    new-instance v1, Lcom/flextv/livestore/apps/SideMenu;
+
+    invoke-virtual {p1}, Lcom/flextv/livestore/models/WordModels;->getChange_theme()Ljava/lang/String;
+
+    move-result-object v2
+
+    const/16 v3, 0x13
+
+    const v4, 0x7f080146
+
+    invoke-direct {v1, v2, v3, v4}, Lcom/flextv/livestore/apps/SideMenu;-><init>(Ljava/lang/String;II)V
+
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
     .line 9
     new-instance v1, Lcom/flextv/livestore/apps/SideMenu;
 
@@ -679,18 +693,6 @@
     const/16 v3, 0x12
 
     const v4, 0x7f080143
-
-    invoke-direct {v1, v2, v3, v4}, Lcom/flextv/livestore/apps/SideMenu;-><init>(Ljava/lang/String;II)V
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    new-instance v1, Lcom/flextv/livestore/apps/SideMenu;
-
-    const-string v2, "Temas (1-26)"
-
-    const/16 v3, 0x13
-
-    const v4, 0x7f080146
 
     invoke-direct {v1, v2, v3, v4}, Lcom/flextv/livestore/apps/SideMenu;-><init>(Ljava/lang/String;II)V
 

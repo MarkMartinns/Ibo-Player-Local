@@ -96,7 +96,7 @@ jobs:
             --ksKeyPass "$KEY_PASSWORD" \
             --out dist/signed
           APK_SIGNED=$(ls dist/signed/*-aligned-signed.apk | head -n 1)
-          FINAL_NAME="IBO-26-Temas-v${{ steps.ver.outputs.version_name }}.apk"
+          FINAL_NAME="IBO-Player-Pro-v${{ steps.ver.outputs.version_name }}.apk"
           mv "$APK_SIGNED" "dist/${FINAL_NAME}"
           rm -f .tools/release.jks
           SHA256=$(sha256sum "dist/${FINAL_NAME}" | awk '{print $1}')
@@ -141,6 +141,6 @@ jobs:
           else
             gh release create "$TAG" "$apk_file" dist/version.json \
               --target "${{ github.sha }}" \
-              --title "IBO 26 Temas ${TAG}" \
+              --title "IBO Player Pro ${TAG}" \
               --notes "${NOTES}"
           fi

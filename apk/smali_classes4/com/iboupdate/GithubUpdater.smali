@@ -16,7 +16,7 @@
     .locals 1
 
     .line 34
-    const-string v0, "https://api.github.com/repos/MarkMartinns/ibo-26-temas/releases/latest"
+    const-string v0, "https://api.github.com/repos/MarkMartinns/Ibo-Player-Local/releases/latest"
 
     sput-object v0, Lcom/iboupdate/GithubUpdater;->UPDATE_ENDPOINT:Ljava/lang/String;
 
