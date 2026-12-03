@@ -518,18 +518,7 @@
 .method public static m(Landroid/content/Context;ILandroid/widget/TextView;)V
     .locals 0
 
-    .line 97
-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object p0
-
-    .line 98
-    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getColor(I)I
-
-    move-result p0
-
-    .line 99
-    invoke-virtual {p2, p0}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-static {p0, p1, p2}, Lcom/iboupdate/GlobalThemeManager;->applyThemedTextColor(Landroid/content/Context;ILandroid/widget/TextView;)V
 
     return-void
 .end method

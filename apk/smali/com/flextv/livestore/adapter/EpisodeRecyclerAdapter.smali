@@ -188,7 +188,7 @@
 
     const p5, 0x7f080193
 
-    invoke-virtual {p2, p5}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p2, p5}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     goto :goto_0
 
@@ -197,7 +197,7 @@
 
     const p5, 0x7f060085
 
-    invoke-virtual {p2, p5}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p2, p5}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     :goto_0
     iget-object v0, p3, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;

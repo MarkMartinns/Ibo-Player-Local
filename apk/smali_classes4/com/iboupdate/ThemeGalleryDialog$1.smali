@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 181
+    .line 188
     iput p1, p0, Lcom/iboupdate/ThemeGalleryDialog$1;->val$d:F
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,10 +43,10 @@
 .method public onFocusChange(Landroid/view/View;Z)V
     .locals 4
 
-    .line 184
+    .line 191
     nop
 
-    .line 185
+    .line 192
     if-eqz p2, :cond_0
 
     const v0, -0x23ebdc
@@ -59,7 +59,7 @@
     :goto_0
     iget v1, p0, Lcom/iboupdate/ThemeGalleryDialog$1;->val$d:F
 
-    .line 186
+    .line 193
     const/high16 v2, 0x41000000    # 8.0f
 
     invoke-static {v1, v2}, Lcom/iboupdate/ThemeGalleryDialog;->access$000(FF)I
@@ -68,7 +68,7 @@
 
     iget v2, p0, Lcom/iboupdate/ThemeGalleryDialog$1;->val$d:F
 
-    .line 187
+    .line 194
     if-eqz p2, :cond_1
 
     const/high16 v3, 0x40000000    # 2.0f
@@ -83,7 +83,7 @@
 
     move-result v2
 
-    .line 188
+    .line 195
     if-eqz p2, :cond_2
 
     const/4 p2, -0x1
@@ -93,7 +93,7 @@
     :cond_2
     const p2, -0xc4b290
 
-    .line 184
+    .line 191
     :goto_2
     invoke-static {v0, v1, v2, p2}, Lcom/iboupdate/ThemeGalleryDialog;->access$100(IIII)Landroid/graphics/drawable/GradientDrawable;
 
@@ -101,6 +101,6 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 189
+    .line 196
     return-void
 .end method

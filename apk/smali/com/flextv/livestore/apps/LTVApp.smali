@@ -341,6 +341,8 @@
     .line 2
     sput-object p0, Lcom/flextv/livestore/apps/LTVApp;->instance:Lcom/flextv/livestore/apps/LTVApp;
 
+    invoke-static {p0}, Lcom/iboupdate/GlobalThemeManager;->install(Landroid/app/Application;)V
+
     return-void
 .end method
 

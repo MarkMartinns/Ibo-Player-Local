@@ -9,6 +9,7 @@ public class TextView extends View {
     public CharSequence getText() { return ""; }
     public void setHint(CharSequence hint) {}
     public void setTextColor(int color) {}
+    public int getCurrentTextColor() { return 0; }
     public void setTypeface(Typeface tf, int style) {}
     public void setGravity(int gravity) {}
     public void setSingleLine(boolean singleLine) {}

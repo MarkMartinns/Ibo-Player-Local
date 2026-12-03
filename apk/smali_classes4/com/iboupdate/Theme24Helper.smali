@@ -188,18 +188,18 @@
 .method private static attachFocusZoom(Landroid/view/View;FFF)V
     .locals 3
 
-    .line 146
+    .line 147
     if-nez p0, :cond_0
 
     return-void
 
-    .line 147
+    .line 148
     :cond_0
     invoke-virtual {p0}, Landroid/view/View;->isFocused()Z
 
     move-result v0
 
-    .line 148
+    .line 149
     const/high16 v1, 0x3f800000    # 1.0f
 
     if-eqz v0, :cond_1
@@ -214,7 +214,7 @@
     :goto_0
     invoke-virtual {p0, v2}, Landroid/view/View;->setScaleX(F)V
 
-    .line 149
+    .line 150
     if-eqz v0, :cond_2
 
     move v1, p1
@@ -222,10 +222,10 @@
     :cond_2
     invoke-virtual {p0, v1}, Landroid/view/View;->setScaleY(F)V
 
-    .line 150
+    .line 151
     nop
 
-    .line 151
+    .line 152
     if-eqz v0, :cond_3
 
     move v0, p2
@@ -238,14 +238,14 @@
     :goto_1
     invoke-virtual {p0, v0}, Landroid/view/View;->setElevation(F)V
 
-    .line 153
+    .line 154
     new-instance v0, Lcom/iboupdate/Theme24Helper$3;
 
     invoke-direct {v0, p1, p2, p3}, Lcom/iboupdate/Theme24Helper$3;-><init>(FFF)V
 
     invoke-virtual {p0, v0}, Landroid/view/View;->setOnFocusChangeListener(Landroid/view/View$OnFocusChangeListener;)V
 
-    .line 166
+    .line 167
     return-void
 .end method
 
@@ -295,29 +295,45 @@
     move-result-object v1
 
     .line 48
-    if-eqz v1, :cond_b
-
-    const-string v2, "t24_root"
+    if-eqz v1, :cond_2
 
     invoke-virtual {v1}, Landroid/view/View;->getTag()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v2
 
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    goto :goto_0
+
+    :cond_2
+    const/4 v2, 0x0
+
+    .line 49
+    :goto_0
+    const-string v3, "t24_root"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_3
+
+    const-string v3, "custom_home_root"
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    if-nez v2, :cond_2
+    if-nez v2, :cond_3
 
-    goto/16 :goto_5
+    .line 50
+    return v0
 
-    .line 52
-    :cond_2
+    .line 53
+    :cond_3
     nop
 
-    .line 54
+    .line 55
     const/high16 v2, 0x40000000    # 2.0f
 
     :try_start_1
@@ -329,8 +345,8 @@
 
     move-result-object v3
 
-    .line 55
-    if-eqz v3, :cond_3
+    .line 56
+    if-eqz v3, :cond_4
 
     iget v4, v3, Landroid/util/DisplayMetrics;->density:F
 
@@ -338,29 +354,29 @@
 
     cmpl-float v4, v4, v5
 
-    if-lez v4, :cond_3
+    if-lez v4, :cond_4
 
-    .line 56
+    .line 57
     iget v2, v3, Landroid/util/DisplayMetrics;->density:F
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 59
-    :cond_3
-    goto :goto_0
+    .line 60
+    :cond_4
+    goto :goto_1
 
-    .line 58
+    .line 59
     :catchall_0
     move-exception v3
 
-    .line 62
-    :goto_0
+    .line 63
+    :goto_1
     :try_start_2
     const-string v3, ""
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 64
+    .line 65
     :try_start_3
     new-instance v4, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -372,15 +388,15 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    .line 66
-    goto :goto_1
+    .line 67
+    goto :goto_2
 
-    .line 65
+    .line 66
     :catchall_1
     move-exception v4
 
-    .line 67
-    :goto_1
+    .line 68
+    :goto_2
     :try_start_4
     const-string v4, "en"
 
@@ -388,64 +404,64 @@
 
     move-result v7
 
-    .line 69
+    .line 70
     const v3, 0x7f0b03b6
 
     invoke-virtual {v1, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v3
 
-    .line 70
+    .line 71
     instance-of v4, v3, Landroid/widget/TextView;
 
-    if-eqz v4, :cond_5
+    if-eqz v4, :cond_6
 
-    .line 71
+    .line 72
     check-cast v3, Landroid/widget/TextView;
 
-    if-eqz v7, :cond_4
+    if-eqz v7, :cond_5
 
     const-string v4, "Themes"
 
-    goto :goto_2
+    goto :goto_3
 
-    :cond_4
+    :cond_5
     const-string v4, "Temas"
 
-    :goto_2
+    :goto_3
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 75
-    :cond_5
+    .line 76
+    :cond_6
     const v3, 0x7f0b024e
 
     invoke-virtual {v1, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v4
 
-    .line 76
-    if-nez v4, :cond_6
-
     .line 77
+    if-nez v4, :cond_7
+
+    .line 78
     const-string v4, "t24_btn_search"
 
     invoke-virtual {v1, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v4
 
-    .line 79
-    :cond_6
-    if-eqz v4, :cond_7
-
     .line 80
+    :cond_7
+    if-eqz v4, :cond_8
+
+    .line 81
     new-instance v5, Lcom/iboupdate/Theme24Helper$1;
 
     invoke-direct {v5, p0}, Lcom/iboupdate/Theme24Helper$1;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 95
-    :cond_7
+    .line 96
+    :cond_8
     const v4, 0x7f0b022f
 
     const v5, 0x7f0b0245
@@ -458,22 +474,22 @@
 
     move-result-object v4
 
-    .line 96
+    .line 97
     const/4 v5, 0x0
 
-    :goto_3
+    :goto_4
     const/4 v6, 0x4
 
-    if-ge v5, v6, :cond_8
+    if-ge v5, v6, :cond_9
 
-    .line 97
+    .line 98
     aget v6, v4, v5
 
     invoke-virtual {v1, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v6
 
-    .line 98
+    .line 99
     const/high16 v8, 0x41600000    # 14.0f
 
     mul-float v8, v8, v2
@@ -486,13 +502,13 @@
 
     invoke-static {v6, v10, v8, v9}, Lcom/iboupdate/Theme24Helper;->attachFocusZoom(Landroid/view/View;FFF)V
 
-    .line 96
+    .line 97
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_3
+    goto :goto_4
 
-    .line 101
-    :cond_8
+    .line 102
+    :cond_9
     const v4, 0x7f0b0251
 
     const v5, 0x7f0b024c
@@ -505,22 +521,22 @@
 
     move-result-object v3
 
-    .line 102
+    .line 103
     const/4 v4, 0x0
 
-    :goto_4
+    :goto_5
     const/4 v5, 0x5
 
-    if-ge v4, v5, :cond_9
+    if-ge v4, v5, :cond_a
 
-    .line 103
+    .line 104
     aget v5, v3, v4
 
     invoke-virtual {v1, v5}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object v5
 
-    .line 104
+    .line 105
     const/high16 v6, 0x41000000    # 8.0f
 
     mul-float v6, v6, v2
@@ -533,46 +549,46 @@
 
     invoke-static {v5, v9, v6, v8}, Lcom/iboupdate/Theme24Helper;->attachFocusZoom(Landroid/view/View;FFF)V
 
-    .line 102
+    .line 103
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_4
+    goto :goto_5
 
-    .line 108
-    :cond_9
+    .line 109
+    :cond_a
     const-string v2, "t24_date"
 
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v2
 
-    .line 109
+    .line 110
     const-string v3, "t24_clock"
 
     invoke-virtual {v1, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 110
+    .line 111
     instance-of v3, v2, Landroid/widget/TextView;
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_b
 
     instance-of v3, v1, Landroid/widget/TextView;
 
-    if-eqz v3, :cond_a
+    if-eqz v3, :cond_b
 
-    .line 111
+    .line 112
     move-object v8, v2
 
     check-cast v8, Landroid/widget/TextView;
 
-    .line 112
+    .line 113
     move-object v9, v1
 
     check-cast v9, Landroid/widget/TextView;
 
-    .line 113
+    .line 114
     new-instance v10, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -581,7 +597,7 @@
 
     invoke-direct {v10, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 114
+    .line 115
     new-instance v1, Lcom/iboupdate/Theme24Helper$2;
 
     move-object v5, v1
@@ -590,31 +606,26 @@
 
     invoke-direct/range {v5 .. v10}, Lcom/iboupdate/Theme24Helper$2;-><init>(Landroid/app/Activity;ZLandroid/widget/TextView;Landroid/widget/TextView;Landroid/os/Handler;)V
 
-    .line 136
+    .line 137
     invoke-interface {v1}, Ljava/lang/Runnable;->run()V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
 
-    .line 139
-    :cond_a
+    .line 140
+    :cond_b
     const/4 p0, 0x1
 
     return p0
-
-    .line 49
-    :cond_b
-    :goto_5
-    return v0
 
     .line 45
     :cond_c
     :goto_6
     return v0
 
-    .line 140
+    .line 141
     :catchall_2
     move-exception p0
 
-    .line 141
+    .line 142
     return v0
 .end method

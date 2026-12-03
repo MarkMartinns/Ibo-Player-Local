@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 153
+    .line 154
     iput p1, p0, Lcom/iboupdate/Theme24Helper$3;->val$focusedScale:F
 
     iput p2, p0, Lcom/iboupdate/Theme24Helper$3;->val$focusedElev:F
@@ -51,7 +51,7 @@
 .method public onFocusChange(Landroid/view/View;Z)V
     .locals 2
 
-    .line 156
+    .line 157
     const/high16 v0, 0x3f800000    # 1.0f
 
     if-eqz p2, :cond_0
@@ -66,7 +66,7 @@
     :goto_0
     invoke-virtual {p1, v1}, Landroid/view/View;->setScaleX(F)V
 
-    .line 157
+    .line 158
     if-eqz p2, :cond_1
 
     iget v0, p0, Lcom/iboupdate/Theme24Helper$3;->val$focusedScale:F
@@ -74,10 +74,10 @@
     :cond_1
     invoke-virtual {p1, v0}, Landroid/view/View;->setScaleY(F)V
 
-    .line 158
+    .line 159
     nop
 
-    .line 159
+    .line 160
     if-eqz p2, :cond_2
 
     iget v0, p0, Lcom/iboupdate/Theme24Helper$3;->val$focusedElev:F
@@ -90,13 +90,13 @@
     :goto_1
     invoke-virtual {p1, v0}, Landroid/view/View;->setElevation(F)V
 
-    .line 161
+    .line 162
     if-eqz p2, :cond_3
 
-    .line 162
+    .line 163
     invoke-virtual {p1}, Landroid/view/View;->bringToFront()V
 
-    .line 164
+    .line 165
     :cond_3
     return-void
 .end method

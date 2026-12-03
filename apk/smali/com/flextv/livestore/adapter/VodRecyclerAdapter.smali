@@ -128,7 +128,7 @@
 
     const p4, 0x7f08015d
 
-    invoke-virtual {p3, p4}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p3, p4}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     .line 2
     iget-object p3, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->txt_name:Landroid/widget/TextView;
@@ -172,7 +172,7 @@
 
     const p3, 0x7f08015b
 
-    invoke-virtual {p2, p3}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p2, p3}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     .line 9
     iget-object p2, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->txt_name:Landroid/widget/TextView;
@@ -373,7 +373,7 @@
 
     const v1, 0x7f08015d
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {v0, v1}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     .line 17
     iget-object v0, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->txt_name:Landroid/widget/TextView;
@@ -417,7 +417,7 @@
 
     const v0, 0x7f08015b
 
-    invoke-virtual {p2, v0}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p2, v0}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     .line 24
     iget-object p2, p1, Lcom/flextv/livestore/adapter/VodRecyclerAdapter$VodViewHolder;->txt_name:Landroid/widget/TextView;

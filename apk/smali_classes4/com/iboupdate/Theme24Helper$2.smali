@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 114
+    .line 115
     iput-object p1, p0, Lcom/iboupdate/Theme24Helper$2;->val$activity:Landroid/app/Activity;
 
     iput-boolean p2, p0, Lcom/iboupdate/Theme24Helper$2;->val$isEn:Z
@@ -59,7 +59,7 @@
 .method public run()V
     .locals 9
 
-    .line 117
+    .line 118
     iget-object v0, p0, Lcom/iboupdate/Theme24Helper$2;->val$activity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -78,35 +78,35 @@
 
     goto/16 :goto_4
 
-    .line 121
+    .line 122
     :cond_0
     :try_start_0
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
 
     move-result-object v0
 
-    .line 122
+    .line 123
     const/4 v1, 0x2
 
     invoke-virtual {v0, v1}, Ljava/util/Calendar;->get(I)I
 
     move-result v1
 
-    .line 123
+    .line 124
     const/4 v2, 0x5
 
     invoke-virtual {v0, v2}, Ljava/util/Calendar;->get(I)I
 
     move-result v2
 
-    .line 124
+    .line 125
     const/16 v3, 0xb
 
     invoke-virtual {v0, v3}, Ljava/util/Calendar;->get(I)I
 
     move-result v3
 
-    .line 125
+    .line 126
     const/16 v4, 0xc
 
     invoke-virtual {v0, v4}, Ljava/util/Calendar;->get(I)I
@@ -115,14 +115,14 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 126
+    .line 127
     const-string v5, ""
 
     if-ltz v1, :cond_2
 
     if-ge v1, v4, :cond_2
 
-    .line 127
+    .line 128
     :try_start_1
     iget-boolean v4, p0, Lcom/iboupdate/Theme24Helper$2;->val$isEn:Z
 
@@ -145,11 +145,11 @@
 
     goto :goto_0
 
-    .line 128
+    .line 129
     :cond_2
     move-object v1, v5
 
-    .line 129
+    .line 130
     :goto_0
     iget-object v4, p0, Lcom/iboupdate/Theme24Helper$2;->val$tvDate:Landroid/widget/TextView;
 
@@ -198,7 +198,7 @@
 
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 130
+    .line 131
     iget-object v1, p0, Lcom/iboupdate/Theme24Helper$2;->val$tvClock:Landroid/widget/TextView;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -250,14 +250,14 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 132
+    .line 133
     goto :goto_3
 
-    .line 131
+    .line 132
     :catchall_0
     move-exception v0
 
-    .line 133
+    .line 134
     :goto_3
     iget-object v0, p0, Lcom/iboupdate/Theme24Helper$2;->val$handler:Landroid/os/Handler;
 
@@ -265,10 +265,10 @@
 
     invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 134
+    .line 135
     return-void
 
-    .line 118
+    .line 119
     :cond_6
     :goto_4
     return-void

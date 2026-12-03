@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 420
+    .line 430
     iput-object p1, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$dismissed:[Z
 
     iput-object p2, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$appCtx:Landroid/content/Context;
@@ -59,17 +59,17 @@
 .method public run()V
     .locals 8
 
-    .line 423
+    .line 433
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 424
+    .line 434
     sget-object v1, Landroid/graphics/Bitmap$Config;->RGB_565:Landroid/graphics/Bitmap$Config;
 
     iput-object v1, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 425
+    .line 435
     const/4 v1, 0x1
 
     :goto_0
@@ -77,7 +77,7 @@
 
     if-gt v1, v2, :cond_4
 
-    .line 426
+    .line 436
     iget-object v2, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$dismissed:[Z
 
     const/4 v3, 0x0
@@ -86,20 +86,20 @@
 
     if-eqz v2, :cond_0
 
-    .line 427
+    .line 437
     goto/16 :goto_5
 
-    .line 429
+    .line 439
     :cond_0
     add-int/lit8 v2, v1, -0x1
 
-    .line 430
+    .line 440
     nop
 
-    .line 431
+    .line 441
     nop
 
-    .line 433
+    .line 443
     const/4 v4, 0x0
 
     :try_start_0
@@ -139,7 +139,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 434
+    .line 444
     :try_start_1
     invoke-static {v5, v4, v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
@@ -147,7 +147,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 438
+    .line 448
     if-eqz v5, :cond_1
 
     :try_start_2
@@ -155,19 +155,19 @@
 
     goto :goto_1
 
-    .line 439
+    .line 449
     :catchall_0
     move-exception v5
 
-    .line 441
+    .line 451
     goto :goto_3
 
-    .line 440
+    .line 450
     :cond_1
     :goto_1
     goto :goto_3
 
-    .line 435
+    .line 445
     :catchall_1
     move-exception v6
 
@@ -178,7 +178,7 @@
 
     move-object v5, v4
 
-    .line 438
+    .line 448
     :goto_2
     if-eqz v5, :cond_1
 
@@ -188,19 +188,19 @@
 
     goto :goto_1
 
-    .line 442
+    .line 452
     :goto_3
     if-eqz v4, :cond_3
 
-    .line 443
+    .line 453
     nop
 
-    .line 444
+    .line 454
     iget-object v5, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$loadedBitmaps:Ljava/util/List;
 
     monitor-enter v5
 
-    .line 445
+    .line 455
     :try_start_3
     iget-object v6, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$dismissed:[Z
 
@@ -208,26 +208,26 @@
 
     if-eqz v3, :cond_2
 
-    .line 446
+    .line 456
     invoke-virtual {v4}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 447
+    .line 457
     monitor-exit v5
 
     goto :goto_5
 
-    .line 449
+    .line 459
     :cond_2
     iget-object v3, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$loadedBitmaps:Ljava/util/List;
 
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 450
+    .line 460
     monitor-exit v5
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_3
 
-    .line 451
+    .line 461
     iget-object v3, p0, Lcom/iboupdate/ThemeGalleryDialog$7;->val$mainHandler:Landroid/os/Handler;
 
     new-instance v5, Lcom/iboupdate/ThemeGalleryDialog$7$1;
@@ -238,7 +238,7 @@
 
     goto :goto_4
 
-    .line 450
+    .line 460
     :catchall_3
     move-exception v0
 
@@ -249,14 +249,14 @@
 
     throw v0
 
-    .line 425
+    .line 435
     :cond_3
     :goto_4
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 461
+    .line 471
     :cond_4
     :goto_5
     return-void

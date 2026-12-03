@@ -142,7 +142,7 @@
 
     const p2, 0x7f080157
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p1, p2}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     goto :goto_0
 
@@ -152,7 +152,7 @@
 
     const p2, 0x7f080193
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p1, p2}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     goto :goto_0
 
@@ -167,7 +167,7 @@
 
     const p2, 0x7f080156
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p1, p2}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     goto :goto_0
 
@@ -177,7 +177,7 @@
 
     const p2, 0x7f060085
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setBackgroundResource(I)V
+    invoke-static {p1, p2}, Lcom/iboupdate/GlobalThemeManager;->applyItemBg(Landroid/view/View;I)V
 
     :goto_0
     return-void

@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 399
+    .line 409
     iput p1, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$focusRowIdx:I
 
     iput-object p2, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$rowViews:[Landroid/widget/LinearLayout;
@@ -63,7 +63,7 @@
 .method public run()V
     .locals 3
 
-    .line 403
+    .line 413
     :try_start_0
     iget v0, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$focusRowIdx:I
 
@@ -85,7 +85,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 404
+    .line 414
     iget-object v0, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$rowViews:[Landroid/widget/LinearLayout;
 
     iget v1, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$focusRowIdx:I
@@ -106,17 +106,17 @@
 
     sub-int/2addr v0, v1
 
-    .line 405
+    .line 415
     if-lez v0, :cond_0
 
-    .line 406
+    .line 416
     iget-object v1, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$scroll:Landroid/widget/ScrollView;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2, v0}, Landroid/widget/ScrollView;->smoothScrollTo(II)V
 
-    .line 409
+    .line 419
     :cond_0
     iget v0, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$focusIdx:I
 
@@ -138,7 +138,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 410
+    .line 420
     iget-object v0, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$cardViews:[Landroid/view/View;
 
     iget v1, p0, Lcom/iboupdate/ThemeGalleryDialog$6;->val$focusIdx:I
@@ -149,15 +149,15 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 413
+    .line 423
     :cond_1
     goto :goto_0
 
-    .line 412
+    .line 422
     :catchall_0
     move-exception v0
 
-    .line 414
+    .line 424
     :goto_0
     return-void
 .end method

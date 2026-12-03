@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 348
+    .line 358
     iput-object p1, p0, Lcom/iboupdate/ThemeGalleryDialog$4;->val$activity:Landroidx/fragment/app/FragmentActivity;
 
     iput-object p2, p0, Lcom/iboupdate/ThemeGalleryDialog$4;->val$dialog:Landroid/app/Dialog;
@@ -55,7 +55,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 3
 
-    .line 351
+    .line 361
     iget-object p1, p0, Lcom/iboupdate/ThemeGalleryDialog$4;->val$activity:Landroidx/fragment/app/FragmentActivity;
 
     iget-object v0, p0, Lcom/iboupdate/ThemeGalleryDialog$4;->val$dialog:Landroid/app/Dialog;
@@ -66,6 +66,6 @@
 
     invoke-static {p1, v0, v1, v2}, Lcom/iboupdate/ThemeGalleryDialog;->access$300(Landroidx/fragment/app/FragmentActivity;Landroid/app/Dialog;Lcom/flextv/livestore/models/AppInfoModel;I)V
 
-    .line 352
+    .line 362
     return-void
 .end method

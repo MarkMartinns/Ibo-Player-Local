@@ -32,6 +32,7 @@ public class View {
     public void setLayoutParams(ViewGroup.LayoutParams params) {}
     public void setBackground(Drawable background) {}
     public void setBackgroundColor(int color) {}
+    public void setBackgroundResource(int resid) {}
     public void setElevation(float elevation) {}
     public void setAlpha(float alpha) {}
     public void bringToFront() {}

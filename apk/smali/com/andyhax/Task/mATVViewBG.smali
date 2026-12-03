@@ -89,6 +89,15 @@
 .method public loadImage()V
     .locals 6
 
+    invoke-static {p0}, Lcom/iboupdate/GlobalThemeManager;->applyBackgroundTo(Landroid/widget/ImageView;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_theme_fallback
+
+    return-void
+
+    :cond_theme_fallback
     .line 45
     const v0, 0x7f08007a
 

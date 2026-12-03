@@ -48,26 +48,30 @@ public class ThemeGalleryDialog {
         "4 Colunas",                 // 5
         "P\u00f4ster Cinema",        // 6
         "Pilares Verticais",         // 7
-        "Pilares + Menu",            // 8
-        "Cart\u00f5es Destaque",     // 9
+        "Esmeralda Matrix",          // 8  (Custom)
+        "Cinema Crimson",            // 9  (Custom)
         "Barra Inferior",            // 10
-        "Lista Esquerda",            // 11
+        "Ouro Imperial",             // 11 (Custom)
         "Barra Superior",            // 12
         "Cart\u00f5es Largos",       // 13
         "Faixas Horizontais",        // 14
         "Painel Assim\u00e9trico",   // 15
         "Banners Grandes",           // 16
         "Gaveta Lateral",            // 17
-        "Dock Compacto",             // 18
+        "Aurora Cyber",              // 18 (Custom)
         "4 \u00cdcones HD",          // 19
-        "Grade Cl\u00e1ssica",       // 20
-        "4 Cart\u00f5es Esporte",    // 21
+        "Oceano Glass",              // 20 (Custom)
+        "P\u00f4r do Sol AMOLED",    // 21 (Custom)
         "Sidebar Moderna",           // 22
         "Cantos 2x2",                // 23
-        "Neon Glow \u2728",          // 24
-        "Painel Topo",               // 25
-        "Painel Roxo"                // 26
+        "Neon Glow \u2728",          // 24 (Flagship Custom)
+        "Apple TV Minimal",          // 25 (Custom)
+        "Roxo Synthwave"             // 26 (Custom)
     };
+
+    private static boolean isCustomNewTheme(int t) {
+        return t == 8 || t == 9 || t == 11 || t == 18 || t == 20 || t == 21 || t == 25 || t == 26;
+    }
 
     public static void show(final FragmentActivity activity) {
         if (activity == null || activity.isFinishing()) {
@@ -99,12 +103,15 @@ public class ThemeGalleryDialog {
             dialog.setCancelable(true);
             dialog.setCanceledOnTouchOutside(true);
 
-            // Root container (dark glass modal inspired by the tablet UI in the showcase)
+            // Root container (dynamically matches the active global theme!)
+            final GlobalThemeManager.ThemeSpec activeSpec = GlobalThemeManager.getSpecForTheme(activeTheme);
             LinearLayout root = new LinearLayout(activity);
             root.setOrientation(LinearLayout.VERTICAL);
             int rootPad = dp(d, 14);
             root.setPadding(rootPad, dp(d, 12), rootPad, dp(d, 12));
-            root.setBackground(roundRect(0xF70B101D, dp(d, 16), dp(d, 1.5f), 0xFF283654));
+            root.setBackground(roundRect(
+                    (activeSpec.bgMid & 0x00FFFFFF) | 0xF5000000,
+                    dp(d, 16), dp(d, 1.5f), activeSpec.border));
 
             // Header bar
             LinearLayout header = new LinearLayout(activity);
@@ -120,7 +127,7 @@ public class ThemeGalleryDialog {
             LinearLayout.LayoutParams accentLp = new LinearLayout.LayoutParams(dp(d, 4), dp(d, 26));
             ((ViewGroup.MarginLayoutParams) accentLp).rightMargin = dp(d, 10);
             accent.setLayoutParams(accentLp);
-            accent.setBackground(roundRect(0xFFFF2D55, dp(d, 2), 0, 0));
+            accent.setBackground(roundRect(activeSpec.accent, dp(d, 2), 0, 0));
             header.addView(accent);
 
             // Title + subtitle column
@@ -249,6 +256,7 @@ public class ThemeGalleryDialog {
 
                     final boolean isCurrent = (themeNum == activeTheme);
                     final boolean isNeon24 = (themeNum == 24);
+                    final boolean isCustomNew = isCustomNewTheme(themeNum);
 
                     final LinearLayout card = new LinearLayout(activity);
                     card.setOrientation(LinearLayout.VERTICAL);
@@ -256,7 +264,7 @@ public class ThemeGalleryDialog {
                     card.setPadding(dp(d, 5), dp(d, 5), dp(d, 5), dp(d, 7));
                     card.setFocusable(true);
                     card.setClickable(true);
-                    card.setBackground(makeCardBg(d, false, isCurrent, isNeon24));
+                    card.setBackground(makeCardBg(d, false, isCurrent, isNeon24 || isCustomNew, activeSpec.accent));
                     if (Build.VERSION.SDK_INT >= 21) {
                         card.setElevation(dp(d, isCurrent ? 6 : 2));
                     }
@@ -278,14 +286,16 @@ public class ThemeGalleryDialog {
                     frame.addView(iv);
                     thumbViews[themeNum - 1] = iv;
 
-                    if (isNeon24) {
+                    if (isNeon24 || isCustomNew) {
                         TextView bNew = new TextView(activity);
-                        bNew.setText("\u2605 NEON");
+                        bNew.setText(isNeon24 ? "\u2605 NEON" : "\u2605 NOVO");
                         bNew.setTextColor(Color.WHITE);
                         bNew.setTypeface(Typeface.DEFAULT_BOLD, Typeface.BOLD);
                         bNew.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
                         bNew.setPadding(dp(d, 6), dp(d, 2), dp(d, 6), dp(d, 2));
-                        bNew.setBackground(roundRect(0xE6FF2D55, dp(d, 5), dp(d, 1), 0x80FFFFFF));
+                        bNew.setBackground(roundRect(
+                                isNeon24 ? 0xE6FF2D55 : 0xE60EA5E9,
+                                dp(d, 5), dp(d, 1), 0x80FFFFFF));
                         FrameLayout.LayoutParams bLp = new FrameLayout.LayoutParams(
                                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                                 Gravity.TOP | Gravity.LEFT);
@@ -333,7 +343,7 @@ public class ThemeGalleryDialog {
                     card.setOnFocusChangeListener(new View.OnFocusChangeListener() {
                         @Override
                         public void onFocusChange(View v, boolean hasFocus) {
-                            v.setBackground(makeCardBg(d, hasFocus, isCurrent, isNeon24));
+                            v.setBackground(makeCardBg(d, hasFocus, isCurrent, isNeon24 || isCustomNew, activeSpec.accent));
                             v.setScaleX(hasFocus ? 1.035f : 1.0f);
                             v.setScaleY(hasFocus ? 1.035f : 1.0f);
                             if (Build.VERSION.SDK_INT >= 21) {
@@ -470,6 +480,7 @@ public class ThemeGalleryDialog {
         try {
             String selectedTheme = String.valueOf(themeNum);
             appInfo.setTheme(selectedTheme);
+            GlobalThemeManager.notifyThemeChanged(themeNum);
             PreferenceHelper pref = new PreferenceHelper(activity);
             pref.setSharedPreferenceAppInfo(appInfo);
             try {
@@ -489,21 +500,21 @@ public class ThemeGalleryDialog {
         }
     }
 
-    private static GradientDrawable makeCardBg(float d, boolean focused, boolean isCurrent, boolean isNeon24) {
+    private static GradientDrawable makeCardBg(float d, boolean focused, boolean isCurrent, boolean isFeatured, int accentColor) {
         int fill;
         int stroke;
         int strokeW;
         if (focused) {
             fill = 0xFF1F2B47;
-            stroke = 0xFFFF2D55;
+            stroke = accentColor;
             strokeW = dp(d, 3);
         } else if (isCurrent) {
             fill = 0xFF152538;
             stroke = 0xFF10B981;
             strokeW = dp(d, 2);
-        } else if (isNeon24) {
-            fill = 0xFF1B1932;
-            stroke = 0xAAFF2D55;
+        } else if (isFeatured) {
+            fill = 0xFF181D34;
+            stroke = (accentColor & 0x00FFFFFF) | 0x88000000;
             strokeW = dp(d, 1.5f);
         } else {
             fill = 0xFF141B2D;

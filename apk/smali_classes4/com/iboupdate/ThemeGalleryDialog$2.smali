@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 191
+    .line 198
     iput-object p1, p0, Lcom/iboupdate/ThemeGalleryDialog$2;->val$dialog:Landroid/app/Dialog;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 194
+    .line 201
     iget-object p1, p0, Lcom/iboupdate/ThemeGalleryDialog$2;->val$dialog:Landroid/app/Dialog;
 
     invoke-virtual {p1}, Landroid/app/Dialog;->dismiss()V
 
-    .line 195
+    .line 202
     return-void
 .end method

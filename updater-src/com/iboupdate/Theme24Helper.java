@@ -45,7 +45,8 @@ public class Theme24Helper {
                 return false;
             }
             View root = ((ViewGroup) content).getChildAt(0);
-            if (root == null || !"t24_root".equals(root.getTag())) {
+            Object tag = (root != null) ? root.getTag() : null;
+            if (!"t24_root".equals(tag) && !"custom_home_root".equals(tag)) {
                 return false;
             }
 
