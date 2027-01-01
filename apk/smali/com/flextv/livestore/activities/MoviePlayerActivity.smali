@@ -3769,6 +3769,38 @@
 
     if-eqz p1, :cond_5
 
+    # ibo_deep_link: retoma direto na posicao guardada, sem dialogo
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object p1
+
+    const-string v2, "ibo_deep_link"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {p1, v2, v3}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-eqz p1, :ibo_normal_movie
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->ly_control:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p1, v2}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->cont_url:Ljava/lang/String;
+
+    invoke-direct {p0, p1, v0, v1}, Lcom/flextv/livestore/activities/MoviePlayerActivity;->playVideo(Ljava/lang/String;J)V
+
+    invoke-direct {p0}, Lcom/flextv/livestore/activities/MoviePlayerActivity;->listTimer()V
+
+    goto :goto_2
+
+    :ibo_normal_movie
+    const-wide/16 v2, 0x0
+
     .line 27
     iget-object p1, p0, Lcom/flextv/livestore/activities/MoviePlayerActivity;->cont_url:Ljava/lang/String;
 

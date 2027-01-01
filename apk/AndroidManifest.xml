@@ -65,6 +65,14 @@
         <activity android:exported="false" android:name="com.flextv.livestore.activities.HomeActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.andyhax.MainActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
         <activity android:exported="false" android:name="com.andyhax.veeepeeen.ui.login.LoginActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar"/>
+        <activity android:exported="true" android:launchMode="singleTop" android:name="com.iboupdate.ResumeDeepLinkActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="resume" android:scheme="iboplayer"/>
+            </intent-filter>
+        </activity>
         <activity android:exported="true" android:name="com.flextv.livestore.MainActivity" android:screenOrientation="landscape" android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

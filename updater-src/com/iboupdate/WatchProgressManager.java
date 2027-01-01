@@ -1,6 +1,9 @@
 package com.iboupdate;
 
 import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.net.Uri;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -331,7 +334,10 @@ public class WatchProgressManager {
             }
         }
         saveMovieState(ctx, movieName, tmdbId, pos, dur, forceEnded);
-        publishMediaSession(ctx, movieName, "IBO Player Pro \u2022 Filme", sLastArtUrl, pos, dur, false);
+        publishMediaSession(ctx, movieName, "IBO Player Pro \u2022 Filme", sLastArtUrl, pos, dur, false,
+                movieMediaId("", tmdbId, movieName),
+                movieResumeUri(movieName, "", tmdbId, "", pos),
+                movieResumeIntent(ctx, movieName, "", tmdbId, "", pos));
     }
 
     public static void saveMovieState(
@@ -433,7 +439,12 @@ public class WatchProgressManager {
                     if (pos >= MIN_SAVE_MS) resumePos = pos;
                 }
                 publishMediaSession(ctx, movie.getName(), "IBO Player Pro \u2022 Filme",
-                        movie.getStream_icon(), resumePos, 0L, true);
+                        movie.getStream_icon(), resumePos, 0L, true,
+                        movieMediaId(movie.getStream_id(), movie.getTmdb_id(), movie.getName()),
+                        movieResumeUri(movie.getName(), movie.getStream_id(),
+                                movie.getTmdb_id(), movie.getCategory_name(), resumePos),
+                        movieResumeIntent(ctx, movie.getName(), movie.getStream_id(),
+                                movie.getTmdb_id(), movie.getCategory_name(), resumePos));
                 return resumePos;
             }
         }
@@ -443,7 +454,12 @@ public class WatchProgressManager {
             resumePos = realmTime;
         }
         publishMediaSession(ctx, movie.getName(), "IBO Player Pro \u2022 Filme",
-                movie.getStream_icon(), resumePos, 0L, true);
+                movie.getStream_icon(), resumePos, 0L, true,
+                movieMediaId(movie.getStream_id(), movie.getTmdb_id(), movie.getName()),
+                movieResumeUri(movie.getName(), movie.getStream_id(),
+                        movie.getTmdb_id(), movie.getCategory_name(), resumePos),
+                movieResumeIntent(ctx, movie.getName(), movie.getStream_id(),
+                        movie.getTmdb_id(), movie.getCategory_name(), resumePos));
         return resumePos;
     }
 
@@ -506,7 +522,11 @@ public class WatchProgressManager {
         }
         updateSeriesInRealm(ctx, seriesName, true, Math.max(0, seasonPos), Math.max(0, episodePos));
         publishMediaSession(ctx, seriesName, buildEpSubtitle(seasonName, episodeTitle),
-                null, 0L, 0L, true);
+                null, 0L, 0L, true,
+                seriesMediaId(seriesName, seasonPos, episodePos),
+                seriesResumeUri(seriesName, seasonName, episodeTitle, seasonPos, episodePos, 0L),
+                seriesResumeIntent(ctx, seriesName, seasonName, episodeTitle,
+                        seasonPos, episodePos, 0L));
     }
 
     public static void onSeriesPlayerRelease(
@@ -539,7 +559,11 @@ public class WatchProgressManager {
         saveEpisodeState(ctx, seriesName, seasonName, episodeTitle, resumeKey,
                 seasonPos, episodePos, totalEpisodesInSeason, pos, dur, forceEnded);
         publishMediaSession(ctx, seriesName, buildEpSubtitle(seasonName, episodeTitle),
-                null, pos, dur, false);
+                null, pos, dur, false,
+                seriesMediaId(seriesName, seasonPos, episodePos),
+                seriesResumeUri(seriesName, seasonName, episodeTitle, seasonPos, episodePos, pos),
+                seriesResumeIntent(ctx, seriesName, seasonName, episodeTitle,
+                        seasonPos, episodePos, pos));
     }
 
     public static void saveEpisodeState(
@@ -1017,7 +1041,10 @@ public class WatchProgressManager {
             final String artUrl,
             final long posMs,
             final long durMs,
-            final boolean playing) {
+            final boolean playing,
+            final String mediaId,
+            final String mediaUri,
+            final Intent resumeIntent) {
         if (ctx == null || title == null || title.trim().length() == 0) return;
         if (Build.VERSION.SDK_INT < 21) return;
         try {
@@ -1027,6 +1054,19 @@ public class WatchProgressManager {
                         | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
             }
             sMediaSession.setActive(true);
+            if (resumeIntent != null) {
+                // Deep link: tocar no card/Now Playing retoma o conteudo exato.
+                // O data URI faz parte da identidade do PendingIntent, por isso
+                // conteudos diferentes nao colidem com o mesmo requestCode.
+                resumeIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                int piFlags = PendingIntent.FLAG_UPDATE_CURRENT
+                        | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+                PendingIntent pi = PendingIntent.getActivity(
+                        ctx.getApplicationContext(), 0, resumeIntent, piFlags);
+                sMediaSession.setSessionActivity(pi);
+            }
 
             final String cleanTitle = title.trim();
             final String cleanSub = (subtitle != null && subtitle.trim().length() > 0)
@@ -1042,7 +1082,7 @@ public class WatchProgressManager {
             sMediaSession.setPlaybackState(ps.build());
 
             Bitmap cachedBmp = (artUrl != null && artUrl.equals(sLastArtUrl)) ? sLastArtBmp : null;
-            updateSessionMetadata(cleanTitle, cleanSub, durMs, artUrl, cachedBmp);
+            updateSessionMetadata(cleanTitle, cleanSub, durMs, artUrl, cachedBmp, mediaId, mediaUri);
 
             if (artUrl != null && (artUrl.startsWith("http://") || artUrl.startsWith("https://"))
                     && !artUrl.equals(sLastArtUrl)) {
@@ -1056,7 +1096,7 @@ public class WatchProgressManager {
                         if (bmp != null && gen == sArtGen) {
                             synchronized (WatchProgressManager.class) {
                                 sLastArtBmp = bmp;
-                                updateSessionMetadata(cleanTitle, cleanSub, durMs, artUrl, bmp);
+                                updateSessionMetadata(cleanTitle, cleanSub, durMs, artUrl, bmp, mediaId, mediaUri);
                             }
                         }
                     }
@@ -1067,7 +1107,8 @@ public class WatchProgressManager {
     }
 
     private static void updateSessionMetadata(
-            String title, String subtitle, long durMs, String artUrl, Bitmap bmp) {
+            String title, String subtitle, long durMs, String artUrl, Bitmap bmp,
+            String mediaId, String mediaUri) {
         if (sMediaSession == null) return;
         try {
             MediaMetadata.Builder mb = new MediaMetadata.Builder()
@@ -1077,6 +1118,12 @@ public class WatchProgressManager {
                     .putString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE, subtitle);
             if (durMs > 0L) {
                 mb.putLong(MediaMetadata.METADATA_KEY_DURATION, durMs);
+            }
+            if (mediaId != null && mediaId.length() > 0) {
+                mb.putString(MediaMetadata.METADATA_KEY_MEDIA_ID, mediaId);
+            }
+            if (mediaUri != null && mediaUri.length() > 0) {
+                mb.putString(MediaMetadata.METADATA_KEY_MEDIA_URI, mediaUri);
             }
             if (artUrl != null && artUrl.length() > 0) {
                 mb.putString(MediaMetadata.METADATA_KEY_ART_URI, artUrl);
@@ -1089,6 +1136,88 @@ public class WatchProgressManager {
             sMediaSession.setMetadata(mb.build());
         } catch (Throwable ignored) {
         }
+    }
+
+
+    // ==================== DEEP LINK "CONTINUE A VER" ====================
+    // Identidade sem credenciais: nunca URL de stream/host/user/pass.
+    // O launcher guarda MEDIA_ID/MEDIA_URI e dispara o sessionActivity
+    // (ou VIEW do MEDIA_URI) -> ResumeDeepLinkActivity -> player exato.
+
+    private static String safe(String v) {
+        return v != null ? v : "";
+    }
+
+    private static String movieMediaId(String streamId, String tmdbId, String name) {
+        if (streamId != null && streamId.trim().length() > 0) {
+            return "movie:" + streamId.trim();
+        }
+        if (tmdbId != null && tmdbId.trim().length() > 0) {
+            return "movie:tmdb:" + tmdbId.trim();
+        }
+        return "movie:" + norm(name);
+    }
+
+    private static String seriesMediaId(String seriesName, int seasonPos, int episodePos) {
+        return "series:" + norm(seriesName)
+                + "|s" + Math.max(0, seasonPos) + "|e" + Math.max(0, episodePos);
+    }
+
+    private static String movieResumeUri(String name, String streamId, String tmdbId,
+                                         String category, long posMs) {
+        return new Uri.Builder().scheme("iboplayer").authority("resume")
+                .appendPath("movie")
+                .appendQueryParameter("name", safe(name))
+                .appendQueryParameter("stream_id", safe(streamId))
+                .appendQueryParameter("tmdb_id", safe(tmdbId))
+                .appendQueryParameter("category_name", safe(category))
+                .appendQueryParameter("pos", String.valueOf(Math.max(0L, posMs)))
+                .build().toString();
+    }
+
+    private static String seriesResumeUri(String seriesName, String seasonName,
+                                          String episodeTitle, int seasonPos,
+                                          int episodePos, long posMs) {
+        return new Uri.Builder().scheme("iboplayer").authority("resume")
+                .appendPath("series")
+                .appendQueryParameter("series_name", safe(seriesName))
+                .appendQueryParameter("season_name", safe(seasonName))
+                .appendQueryParameter("episode_title", safe(episodeTitle))
+                .appendQueryParameter("season_pos", String.valueOf(Math.max(0, seasonPos)))
+                .appendQueryParameter("episode_pos", String.valueOf(Math.max(0, episodePos)))
+                .appendQueryParameter("pos", String.valueOf(Math.max(0L, posMs)))
+                .build().toString();
+    }
+
+    private static Intent movieResumeIntent(Context ctx, String name, String streamId,
+                                            String tmdbId, String category, long posMs) {
+        Intent i = new Intent(ctx, ResumeDeepLinkActivity.class);
+        i.setData(Uri.parse(movieResumeUri(name, streamId, tmdbId, category, posMs)));
+        i.putExtra("kind", "movie");
+        i.putExtra("name", safe(name));
+        i.putExtra("stream_id", safe(streamId));
+        i.putExtra("tmdb_id", safe(tmdbId));
+        i.putExtra("category_name", safe(category));
+        i.putExtra("ibo_deep_link", true);
+        i.putExtra("resume_position_ms", Math.max(0L, posMs));
+        return i;
+    }
+
+    private static Intent seriesResumeIntent(Context ctx, String seriesName,
+                                             String seasonName, String episodeTitle,
+                                             int seasonPos, int episodePos, long posMs) {
+        Intent i = new Intent(ctx, ResumeDeepLinkActivity.class);
+        i.setData(Uri.parse(seriesResumeUri(seriesName, seasonName, episodeTitle,
+                seasonPos, episodePos, posMs)));
+        i.putExtra("kind", "series");
+        i.putExtra("series_name", safe(seriesName));
+        i.putExtra("season_name", safe(seasonName));
+        i.putExtra("episode_title", safe(episodeTitle));
+        i.putExtra("season_pos", Math.max(0, seasonPos));
+        i.putExtra("position", Math.max(0, episodePos));
+        i.putExtra("ibo_deep_link", true);
+        i.putExtra("resume_position_ms", Math.max(0L, posMs));
+        return i;
     }
 
     private static Bitmap fetchArtBitmap(String urlStr) {

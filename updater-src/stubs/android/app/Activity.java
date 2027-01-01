@@ -25,5 +25,7 @@ public class Activity extends Context {
     public void setContentView(int layoutResID) {}
     public <T extends View> T findViewById(int id) { return null; }
     protected void onCreate(Bundle savedInstanceState) {}
+    protected void onNewIntent(Intent intent) {}
+    public void setIntent(Intent intent) {}
     public boolean dispatchKeyEvent(KeyEvent event) { return false; }
 }

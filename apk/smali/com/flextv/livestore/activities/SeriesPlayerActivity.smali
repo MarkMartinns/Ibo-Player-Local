@@ -1987,6 +1987,48 @@
 
     if-eqz p1, :cond_1
 
+    # ibo_deep_link: retoma direto na posicao guardada, sem dialogo
+    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
+
+    move-result-object p1
+
+    const-string v6, "ibo_deep_link"
+
+    const/4 v7, 0x0
+
+    invoke-virtual {p1, v6, v7}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+
+    move-result p1
+
+    if-eqz p1, :ibo_normal_series
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->ly_control:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->recyclerEpisodes:Landroidx/recyclerview/widget/RecyclerView;
+
+    invoke-virtual {p1, v1}, Landroid/view/View;->setFocusable(Z)V
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->btn_play:Landroid/widget/ImageButton;
+
+    invoke-virtual {p1}, Landroid/view/View;->requestFocus()Z
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->contentUrl:Ljava/lang/String;
+
+    invoke-direct {p0, p1, v2, v3}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->playVideo(Ljava/lang/String;J)V
+
+    iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->handler:Landroid/os/Handler;
+
+    iget-object v0, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->hideInfoTicker:Lcom/flextv/livestore/activities/SeriesPlayerActivity$$ExternalSyntheticLambda1;
+
+    invoke-virtual {p1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    invoke-direct {p0}, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->listTimer()V
+
+    goto :goto_1
+
+    :ibo_normal_series
     .line 9
     iget-object p1, p0, Lcom/flextv/livestore/activities/SeriesPlayerActivity;->ly_control:Landroidx/constraintlayout/widget/ConstraintLayout;
 
