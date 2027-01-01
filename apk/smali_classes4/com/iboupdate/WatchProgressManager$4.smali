@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 659
+    .line 674
     iput-object p1, p0, Lcom/iboupdate/WatchProgressManager$4;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onItemChanged()V
     .locals 2
 
-    .line 663
+    .line 678
     :try_start_0
     new-instance v0, Lcom/flextv/livestore/helper/PreferenceHelper;
 
@@ -51,7 +51,7 @@
 
     invoke-direct {v0, v1}, Lcom/flextv/livestore/helper/PreferenceHelper;-><init>(Landroid/content/Context;)V
 
-    .line 664
+    .line 679
     invoke-static {}, Lcom/flextv/livestore/helper/RealmController;->with()Lcom/flextv/livestore/helper/RealmController;
 
     move-result-object v1
@@ -60,23 +60,23 @@
 
     move-result-object v1
 
-    .line 665
+    .line 680
     if-eqz v1, :cond_0
 
-    .line 666
+    .line 681
     invoke-virtual {v0, v1}, Lcom/flextv/livestore/helper/PreferenceHelper;->setSharedPreferenceRecentSeriesNames(Ljava/util/List;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 669
+    .line 684
     :cond_0
     goto :goto_0
 
-    .line 668
+    .line 683
     :catchall_0
     move-exception v0
 
-    .line 670
+    .line 685
     :goto_0
     return-void
 .end method

@@ -4,9 +4,14 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.os.Build;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
@@ -27,6 +32,9 @@ import com.flextv.livestore.models.ResumeSeriesModel;
 import com.flextv.livestore.models.SeriesModel;
 import com.google.android.exoplayer2.ExoPlayer;
 import com.google.android.exoplayer2.Player;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -323,6 +331,7 @@ public class WatchProgressManager {
             }
         }
         saveMovieState(ctx, movieName, tmdbId, pos, dur, forceEnded);
+        publishMediaSession(ctx, movieName, "IBO Player Pro \u2022 Filme", sLastArtUrl, pos, dur, false);
     }
 
     public static void saveMovieState(
@@ -414,26 +423,28 @@ public class WatchProgressManager {
     public static long getMovieResumePosition(Context ctx, MovieModel movie) {
         if (ctx == null || movie == null) return 0L;
         ensureLoaded(ctx);
+        long resumePos = 0L;
         String key = norm(movie.getName());
         synchronized (LOCK) {
             JSONObject o = sMovies.optJSONObject(key);
             if (o != null) {
-                if (o.optBoolean("watched", false)) {
-                    return 0L;
+                if (!o.optBoolean("watched", false)) {
+                    long pos = o.optLong("pos", 0L);
+                    if (pos >= MIN_SAVE_MS) resumePos = pos;
                 }
-                long pos = o.optLong("pos", 0L);
-                if (pos >= MIN_SAVE_MS) {
-                    return pos;
-                }
-                return 0L;
+                publishMediaSession(ctx, movie.getName(), "IBO Player Pro \u2022 Filme",
+                        movie.getStream_icon(), resumePos, 0L, true);
+                return resumePos;
             }
         }
         long realmTime = movie.getTime();
         int realmPro = movie.getPro();
         if (realmTime >= MIN_SAVE_MS && realmPro < WATCHED_PERCENT) {
-            return realmTime;
+            resumePos = realmTime;
         }
-        return 0L;
+        publishMediaSession(ctx, movie.getName(), "IBO Player Pro \u2022 Filme",
+                movie.getStream_icon(), resumePos, 0L, true);
+        return resumePos;
     }
 
     public static boolean isMovieWatched(Context ctx, MovieModel movie) {
@@ -494,6 +505,8 @@ public class WatchProgressManager {
             }
         }
         updateSeriesInRealm(ctx, seriesName, true, Math.max(0, seasonPos), Math.max(0, episodePos));
+        publishMediaSession(ctx, seriesName, buildEpSubtitle(seasonName, episodeTitle),
+                null, 0L, 0L, true);
     }
 
     public static void onSeriesPlayerRelease(
@@ -525,6 +538,8 @@ public class WatchProgressManager {
         }
         saveEpisodeState(ctx, seriesName, seasonName, episodeTitle, resumeKey,
                 seasonPos, episodePos, totalEpisodesInSeason, pos, dur, forceEnded);
+        publishMediaSession(ctx, seriesName, buildEpSubtitle(seasonName, episodeTitle),
+                null, pos, dur, false);
     }
 
     public static void saveEpisodeState(
@@ -974,6 +989,123 @@ public class WatchProgressManager {
                 if (badge != null) badge.setVisibility(View.GONE);
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    // ==================== MEDIASESSION (ANDROID TV) ====================
+
+    private static MediaSession sMediaSession;
+    private static String sLastArtUrl = null;
+    private static Bitmap sLastArtBmp = null;
+    private static int sArtGen = 0;
+
+    private static String buildEpSubtitle(String seasonName, String episodeTitle) {
+        StringBuilder sb = new StringBuilder("IBO Player Pro");
+        if (seasonName != null && seasonName.trim().length() > 0) {
+            sb.append(" \u2022 ").append(seasonName.trim());
+        }
+        if (episodeTitle != null && episodeTitle.trim().length() > 0) {
+            sb.append(" \u2022 ").append(episodeTitle.trim());
+        }
+        return sb.toString();
+    }
+
+    private static synchronized void publishMediaSession(
+            final Context ctx,
+            final String title,
+            final String subtitle,
+            final String artUrl,
+            final long posMs,
+            final long durMs,
+            final boolean playing) {
+        if (ctx == null || title == null || title.trim().length() == 0) return;
+        if (Build.VERSION.SDK_INT < 21) return;
+        try {
+            if (sMediaSession == null) {
+                sMediaSession = new MediaSession(ctx.getApplicationContext(), "IboPlayerProSession");
+                sMediaSession.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS
+                        | MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
+            }
+            sMediaSession.setActive(true);
+
+            final String cleanTitle = title.trim();
+            final String cleanSub = (subtitle != null && subtitle.trim().length() > 0)
+                    ? subtitle.trim() : "IBO Player Pro";
+
+            PlaybackState.Builder ps = new PlaybackState.Builder()
+                    .setActions(PlaybackState.ACTION_PLAY
+                            | PlaybackState.ACTION_PAUSE
+                            | PlaybackState.ACTION_PLAY_PAUSE
+                            | PlaybackState.ACTION_STOP)
+                    .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
+                            Math.max(0L, posMs), playing ? 1.0f : 0.0f);
+            sMediaSession.setPlaybackState(ps.build());
+
+            Bitmap cachedBmp = (artUrl != null && artUrl.equals(sLastArtUrl)) ? sLastArtBmp : null;
+            updateSessionMetadata(cleanTitle, cleanSub, durMs, artUrl, cachedBmp);
+
+            if (artUrl != null && (artUrl.startsWith("http://") || artUrl.startsWith("https://"))
+                    && !artUrl.equals(sLastArtUrl)) {
+                sLastArtUrl = artUrl;
+                sLastArtBmp = null;
+                final int gen = ++sArtGen;
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Bitmap bmp = fetchArtBitmap(artUrl);
+                        if (bmp != null && gen == sArtGen) {
+                            synchronized (WatchProgressManager.class) {
+                                sLastArtBmp = bmp;
+                                updateSessionMetadata(cleanTitle, cleanSub, durMs, artUrl, bmp);
+                            }
+                        }
+                    }
+                }, "ibo-media-art").start();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void updateSessionMetadata(
+            String title, String subtitle, long durMs, String artUrl, Bitmap bmp) {
+        if (sMediaSession == null) return;
+        try {
+            MediaMetadata.Builder mb = new MediaMetadata.Builder()
+                    .putString(MediaMetadata.METADATA_KEY_TITLE, title)
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE, title)
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, subtitle)
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE, subtitle);
+            if (durMs > 0L) {
+                mb.putLong(MediaMetadata.METADATA_KEY_DURATION, durMs);
+            }
+            if (artUrl != null && artUrl.length() > 0) {
+                mb.putString(MediaMetadata.METADATA_KEY_ART_URI, artUrl);
+                mb.putString(MediaMetadata.METADATA_KEY_ALBUM_ART_URI, artUrl);
+            }
+            if (bmp != null) {
+                mb.putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, bmp);
+                mb.putBitmap(MediaMetadata.METADATA_KEY_ART, bmp);
+            }
+            sMediaSession.setMetadata(mb.build());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static Bitmap fetchArtBitmap(String urlStr) {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(urlStr).openConnection();
+            c.setConnectTimeout(4000);
+            c.setReadTimeout(6000);
+            c.setInstanceFollowRedirects(true);
+            InputStream in = c.getInputStream();
+            if (in == null) return null;
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inSampleSize = 2;
+            Bitmap b = BitmapFactory.decodeStream(in, null, opts);
+            in.close();
+            return b;
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 }
