@@ -7,8 +7,8 @@ sdkInfo:
   minSdkVersion: 21
   targetSdkVersion: 33
 versionInfo:
-  versionCode: 52
-  versionName: 5.2
+  versionCode: 53
+  versionName: 5.3
 resourcesInfo:
   packageId: 127
   packageName: com.wctv.ibouser
